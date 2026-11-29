@@ -17,6 +17,10 @@ Open `../../components/BasetoolUiKit/preview.html`. It loads `../../colors_and_t
 `../../krt-components.css` and `app.css`, then the JSX modules. Icons come from the system's
 sprite `assets/krt-icons.svg`, the mark from `assets/basetool-logo.svg`.
 
+React and ReactDOM stay on 18.3.1, the last release that ships the UMD builds a plain `<script>`
+tag loads; React 19 dropped them. `@babel/standalone` follows its newest release.
+Each CDN script carries its Subresource Integrity hash, recomputed with every version change.
+
 ## Flow
 
 Login → dashboard → navigate through the hamburger drawer (the default navigation mode):
