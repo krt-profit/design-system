@@ -732,6 +732,25 @@ input[type="radio"]:checked::after {
 .kv-list.kv-ruled dt, .kv-list.kv-ruled .kv-key,
 .kv-list.kv-ruled dd, .kv-list.kv-ruled .kv-val { padding-bottom: 0.55rem; border-bottom: var(--border-hairline); }
 
+.diff-box {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--space-2) var(--space-4);
+    align-items: baseline;
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--surface-card);
+    border: var(--border-hairline);
+}
+.diff-box dt { color: var(--color-gray-2-text); font-size: var(--fs-sm); }
+.diff-box dd { margin: 0; }
+.diff-box__rows { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.diff-box__row { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); }
+@media (width <= 768px) {
+    .diff-box { grid-template-columns: 1fr; row-gap: var(--space-1); }
+    .diff-box dd + dt { margin-top: var(--space-2); }
+}
+
 .section-title {
     position: relative;
     font-family: var(--font-headline);
@@ -1427,7 +1446,7 @@ a.page-eyebrow:hover {
 }
 .card--inset, .kpi-total, .kpi-card--inset, .alert, .person-row, .drop-zone, .drop-hint,
 .annotation, .tree-note-box, .facts-bar, .markdown-content pre, .multi-select-options,
-.autocomplete-items, .krt-combobox__listbox, .nav-rail-flyout, .nav-lang-menu {
+.autocomplete-items, .krt-combobox__listbox, .nav-rail-flyout, .nav-lang-menu, .diff-box {
     border-radius: var(--radius-tile);
 }
 .btn-icon, .krt-segmented, .pagination .page-btn, .chip-select, .multi-select-header,

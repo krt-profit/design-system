@@ -1,0 +1,33 @@
+<!-- @dsCard group="Components" height=360 width=700 subtitle="Diff box: what a change adds and drops, as a tile inside its box" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; }
+  .meta { margin: 0 0 12px; color: var(--color-gray-2-text); font-size: var(--fs-sm); }
+</style>
+</head>
+<body>
+  <p class="pv-label">Diff-Box — „Neu“ und „Entfällt“ vor dem Anwenden einer Änderung</p>
+  <section class="card" aria-labelledby="dx-title">
+    <div class="card-head"><h2 id="dx-title" class="card-title">Wartende Revision</h2><span class="chip chip--warning">Wartet</span></div>
+    <p class="meta">Stand 28.11.2026 · gelesen vor 2 Stunden · 53 Zeilen</p>
+    <dl class="diff-box">
+      <dt>Neu</dt>
+      <dd>
+        <ul class="diff-box__rows">
+          <li class="diff-box__row"><span>Kraken</span><span aria-hidden="true">→</span><span>Polaris, Ironclad Assault</span></li>
+          <li class="diff-box__row"><span>Hull D</span><span aria-hidden="true">→</span><span>Hull C</span></li>
+        </ul>
+      </dd>
+      <dt>Entfällt</dt>
+      <dd><span class="text-muted">keine Zeile</span></dd>
+      <dt>Wirkung</dt>
+      <dd>Nach dem Anwenden, Stand jetzt: 2 Mitglieder, +1 Loaner, −0 Loaner, davon 0 einer Einsatzeinheit zugeteilt.</dd>
+    </dl>
+  </section>
+  <p class="pv-mono" style="margin-top:14px;">dl.diff-box (Kachel: --surface-card, #2A3038-Rahmen, 8 px) · dt gedämpft --fs-sm · dd › ul.diff-box__rows › li.diff-box__row (alt → neu, Pfeil aria-hidden). Leere Gruppe nennt sich selbst. Keine Erfolgs-/Gefahr-Tönung: die Beschriftung trägt die Bedeutung. ≤ 768 px stehen die Beschriftungen über ihren Zeilen.</p>
+</body>
+</html>
