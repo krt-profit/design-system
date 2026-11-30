@@ -544,6 +544,13 @@ Specimens: `components/KpiCard/preview.html`, `components/BankPatterns/preview.h
 - **Number inputs** keep their up/down buttons as a separate block: `--space-2` (8 px) gap
   between the value and the buttons, a Grau-2 divider, buttons 1.5rem wide, orange on hover.
   The value never touches the buttons. Firefox shows no spinner (arrow keys still work).
+- **Form hint** `.form-hint` — one muted line under the field it explains (`--color-gray-2-text`,
+  `--fs-xs`, `--space-2` above, ≤ 80ch), tied to the field by `aria-describedby`. When the hint
+  explains a state of the chosen value, `.form-hint--status` leads with that state's `.chip` in
+  its own tone (a concept ship: `.chip.chip--warning` „Konzeptschiff", then what follows from it,
+  „Nicht flugbereit: …"); chip and text wrap as one row with a `--space-2` gap. One chip per hint,
+  shown only while the value has that state (the hint carries `hidden` otherwise). It stays a hint:
+  no frame, no fill, never an `.alert`. Specimen: `components/FormHint/preview.html`.
 - **SCU hint** `.scu-hint` + `.scu-hint__bubble` — the inline-help idiom („?" disc → HUD tooltip).
   The bubble opens above the disc with its arrow pointing down; `.scu-hint__bubble--below` opens it
   under the disc, arrow on top, where there is no room above. The bubble overlays the page: no
