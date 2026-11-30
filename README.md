@@ -509,6 +509,20 @@ Specimen: `components/HerkunftPicker/preview.html`.
   `.master-detail--panes`, rule 5) and `.quality-block` / `.quality-row` / `.quality-affects` (quality 0–1000 scales
   only its mapped stats, live ×-factor on the stat chips). Specimen: `components/MasterDetail/preview.html`.
 
+### Tiles inside a box
+
+Blocks a card or a dialog sets into itself. Each is a tile of the surface ladder (Rule 1):
+`--surface-card` on the box, the `#2A3038` frame, `--radius-tile` 8 px.
+
+- **Diff box** `dl.diff-box` — what a change adds and drops before it is applied (a waiting
+  revision of an imported list). One `dt` per group in muted `--fs-sm` — „Neu", „Entfällt", and
+  where it helps „Wirkung" — beside its `dd`; a group of rows holds a `ul.diff-box__rows` with one
+  `li.diff-box__row` per row as the source writes it (`Kraken → Polaris, Ironclad Assault`, the
+  arrow `aria-hidden`). An empty group says so in muted text („keine Zeile") instead of
+  disappearing. The labels carry the meaning: no success or danger tint, because a dropped row is
+  not an error. **≤ 768 px** each label stands above its rows. Specimen:
+  `components/DiffBox/preview.html`.
+
 ### Einsatz overview
 
 The participant-facing overview of an Einsatz, readable in ~10 s:
