@@ -570,6 +570,18 @@ Blocks a card or a dialog sets into itself. Each is a tile of the surface ladder
   disappearing. The labels carry the meaning: no success or danger tint, because a dropped row is
   not an error. **≤ 768 px** each label stands above its rows. Specimen:
   `components/DiffBox/preview.html`.
+- **Row note** `ul.diff-box__notes` — what a diff-box row affects beyond itself, such as the
+  entries made by hand that the change makes redundant. The list closes its `li.diff-box__row` and
+  takes a line of its own under the row's texts, `--space-1` below them; its `aria-label` names
+  what it lists („Betroffene Paar-Einstellungen"). Each `li.diff-box__note` names one entry in
+  muted `--fs-sm`, one step below the row (the setting and its pair: „Nicht gewähren" für
+  Pioneer → Carrack), followed by one `.chip` that says what becomes of it, in the tone of that
+  meaning: `.chip--info` when the change then covers the entry („Artikel deckt danach ab ·
+  Eintrag kann weg"), `.chip--warning` when the entry then has no effect („Greift danach nicht
+  mehr · Eintrag kann weg"); its `title` says it in a full sentence. The tint stays on the chip,
+  the row and the note text keep none. A row without notes has no list. When the line is full, on
+  a phone above all, the chip moves under its text and wraps between its words, so it never
+  reaches past the tile. Specimen: `components/DiffBox/preview.html`.
 - **Choice tiles** `.choice-list` / `.choice-tile` — a list in a dialog whose items each need one
   decision (entries of an import that look like loaners). A tile holds `.choice-tile__name` — a
   white bold `.choice-tile__title` over a muted `--fs-xs` `.choice-tile__sub` that says why the
