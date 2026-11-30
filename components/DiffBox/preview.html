@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components" height=360 width=700 subtitle="Diff box: what a change adds and drops, as a tile inside its box" -->
+<!-- @dsCard group="Components" height=780 width=700 subtitle="Diff box: what a change adds and drops, as a tile inside its box, with notes under a row" -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -7,6 +7,7 @@
 <style>
   body { padding: 18px 20px; }
   .meta { margin: 0 0 12px; color: var(--color-gray-2-text); font-size: var(--fs-sm); }
+  .narrow { max-width: 340px; }
 </style>
 </head>
 <body>
@@ -18,7 +19,12 @@
       <dt>Neu</dt>
       <dd>
         <ul class="diff-box__rows">
-          <li class="diff-box__row"><span>Kraken</span><span aria-hidden="true">→</span><span>Polaris, Ironclad Assault</span></li>
+          <li class="diff-box__row">
+            <span>Kraken</span><span aria-hidden="true">→</span><span>Polaris, Ironclad Assault</span>
+            <ul class="diff-box__notes" aria-label="Betroffene Paar-Einstellungen">
+              <li class="diff-box__note"><span>„Gewähren“ für Kraken → Ironclad Assault</span><span class="chip chip--info" title="Sobald die Revision gilt, gewährt der Artikel das Paar selbst; der eigene Eintrag ändert dann nichts mehr.">Artikel deckt danach ab · Eintrag kann weg</span></li>
+            </ul>
+          </li>
           <li class="diff-box__row"><span>Hull D</span><span aria-hidden="true">→</span><span>Hull C</span></li>
         </ul>
       </dd>
@@ -28,6 +34,22 @@
       <dd>Nach dem Anwenden, Stand jetzt: 2 Mitglieder, +1 Loaner, −0 Loaner, davon 0 einer Einsatzeinheit zugeteilt.</dd>
     </dl>
   </section>
-  <p class="pv-mono" style="margin-top:14px;">dl.diff-box (Kachel: --surface-card, #2A3038-Rahmen, 8 px) · dt gedämpft --fs-sm · dd › ul.diff-box__rows › li.diff-box__row (alt → neu, Pfeil aria-hidden). Leere Gruppe nennt sich selbst. Keine Erfolgs-/Gefahr-Tönung: die Beschriftung trägt die Bedeutung. ≤ 768 px stehen die Beschriftungen über ihren Zeilen.</p>
+
+  <p class="pv-label" style="margin-top:22px;">Zeilenhinweis in schmaler Spalte — der Chip rückt unter seinen Text und bricht zwischen Wörtern um</p>
+  <dl class="diff-box narrow">
+    <dt>Entfällt</dt>
+    <dd>
+      <ul class="diff-box__rows">
+        <li class="diff-box__row">
+          <span>Pioneer</span><span aria-hidden="true">→</span><span>Carrack</span>
+          <ul class="diff-box__notes" aria-label="Betroffene Paar-Einstellungen">
+            <li class="diff-box__note"><span>„Nicht gewähren“ für Pioneer → Carrack</span><span class="chip chip--warning" title="Sobald die Revision gilt, nennt der Artikel das Paar nicht mehr; das Abschalten ändert dann nichts mehr.">Greift danach nicht mehr · Eintrag kann weg</span></li>
+          </ul>
+        </li>
+      </ul>
+    </dd>
+  </dl>
+
+  <p class="pv-mono" style="margin-top:14px;">dl.diff-box (Kachel: --surface-card, #2A3038-Rahmen, 8 px) · dt gedämpft --fs-sm · dd › ul.diff-box__rows › li.diff-box__row (alt → neu, Pfeil aria-hidden). Leere Gruppe nennt sich selbst. Keine Erfolgs-/Gefahr-Tönung: die Beschriftung trägt die Bedeutung. ≤ 768 px stehen die Beschriftungen über ihren Zeilen. Zeilenhinweis: li.diff-box__row › ul.diff-box__notes (aria-label, eigene Zeile, --space-1) › li.diff-box__note (gedämpft --fs-sm) + .chip im Ton der Folge (--info deckt ab, --warning wirkungslos, title = ganzer Satz); der Chip bricht zwischen Wörtern um.</p>
 </body>
 </html>
