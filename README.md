@@ -265,6 +265,7 @@ List-page building blocks (`krt-components.css`, block „LIST PAGE"):
 | `.list-panel` (`__toolbar`, `__search`, `__chips`, `__footer`) | working surface grouping toolbar, table, footer |
 | `.card.card--flush > table.data-table.data-table--stack` | the list table of every list page (see List table) |
 | `.krt-segmented` (`__item`, `__count`) | period/status/view switch; active via `aria-current` / `aria-pressed` / `aria-checked` |
+| `.krt-segmented--stack` | a setting of three or more options whose labels do not share one phone row (a row's setting in a table, a type's override): ≤ 768 px its segments stand in one column at the full width of their line, divided by the control border, so no segment is left alone on a wrapped line |
 | `.btn.is-filtered` + `.filter-count` | filter button with active filters; square count badge |
 | `.filter-chip` (`__remove`) | removable active filter |
 | `.krt-switch` | on/off switch (position + color); a `.count-badge.count-badge--sm` after the label counts the entries it adds |
@@ -427,8 +428,10 @@ rule 6). Specimens: `components/DataTable`, `components/DataTableStack`.
   `--table-stripe-bg`), hover `--control-bg` — also on plain tables.
 - **Relation line** `.cell-relation` — a row whose item grants or points to other items states
   that under its title and sub line: the `arrow-right` icon, then the text in
-  `--color-info-text`, `--fs-xs`, `--space-1` above („Loaner: Idris-P · MPUV Cargo"). One relation
-  line per row; it is information, never a link or an action, and the row link still covers it.
+  `--color-info-text`, `--fs-xs`, `--space-1` above („Loaner: Idris-P · MPUV Cargo"). When the text
+  wraps, the arrow stays beside its first line: the line aligns to the top and the icon is one line
+  box tall (`height: 1lh`). One relation line per row; it is information, never a link or an
+  action, and the row link still covers it.
 - **Hidden entry** `tr.is-hidden-entry` — an entry its holder hid stays out of the list until a
   switch lists hidden entries; then its row carries `.is-hidden-entry`. Its content dims to 0.45,
   the disabled opacity, while the `.chip.chip--muted.row-hidden-chip` „Ausgeblendet" in the first
@@ -448,6 +451,14 @@ rule 6). Specimens: `components/DataTable`, `components/DataTableStack`.
   separated by `·`, `data-label` prefixes its value, a lone chevron centred right; the head is
   visually hidden unless it holds `.sort-header`s, which stay as a sort bar. Nothing scrolls
   sideways. An empty list is an `.empty-state`, never a `colspan` row.
+- **Row actions on a phone** follow the meta line at its end and take a line of their own when it
+  is full; they never sit beside the title. The title keeps the line's full width and wraps only
+  between words, never inside one, and every action keeps its 44 px target.
+- **Row actions on a tablet** (`.data-table--wrap-actions`) — a table whose rows carry different
+  numbers of icon actions lets them wrap at two 44 px targets per line on the tablet class
+  (769–1024 px), so one row with three actions does not widen the action column of every row and
+  push the table past its box. A column whose value the title's sub line can also carry (a
+  location) may fold into that sub line on the same widths.
 
 ### Tree table (nested data)
 
@@ -538,7 +549,11 @@ Specimen: `components/HerkunftPicker/preview.html`.
   `.master-row(.is-active)` / `.detail-pane` (list → detail, ↑/↓ + deeplink; collapses on
   mobile; two boxes side by side, or frameless panes inside one box with
   `.master-detail--panes`, rule 5) and `.quality-block` / `.quality-row` / `.quality-affects` (quality 0–1000 scales
-  only its mapped stats, live ×-factor on the stat chips). Specimen: `components/MasterDetail/preview.html`.
+  only its mapped stats, live ×-factor on the stat chips). A row is a `button` (or a link):
+  `.master-row` itself clears the browser's button look — fill, frame, font, alignment, full width
+  — and keeps a transparent 3 px left bar, so the active bar does not shift the text. A page adds
+  only its own layout to a row, never that reset, and nothing that outranks the row's hover and
+  active fills. Specimen: `components/MasterDetail/preview.html`.
 
 ### Tiles inside a box
 

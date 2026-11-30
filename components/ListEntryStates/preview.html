@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components" height=560 width=860 subtitle="List entries: relation line, switch with count badge, dimmed hidden-entry row" -->
+<!-- @dsCard group="Components" height=900 width=860 subtitle="List entries: relation line, switch with count badge, dimmed hidden-entry row, row actions on a tablet" -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -43,7 +43,30 @@
     </div>
   </section>
   <p class="pv-mono" style="margin-top:14px;">.cell-relation (arrow-right + Text in --color-info-text, --fs-xs, unter Titel und Unterzeile) · .krt-switch + .count-badge.count-badge--sm (bei 0 hidden) · tr.is-hidden-entry: Inhalt auf 0,45, Chip .row-hidden-chip „Ausgeblendet“ und .cell-actions bleiben voll; gedimmt wird der Inhalt des Links, nie der Link oder seine Zelle.</p>
+
+  <p class="pv-label" style="margin-top:22px;">Zeilenaktionen auf dem Tablet — .data-table--wrap-actions</p>
+  <div class="card card--flush">
+    <table class="data-table data-table--stack data-table--wrap-actions">
+      <thead><tr><th>Schiff</th><th>Versicherung</th><th>Einheit</th><th class="cell-actions"><span class="visually-hidden">Aktionen</span></th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="cell-title">Kraken</span><span class="cell-sub">Drake Kraken · Area18</span></td>
+          <td data-label="Versicherung"><span class="chip chip--primary">LTI</span></td>
+          <td data-label="Einheit">IRI</td>
+          <td class="cell-actions"><button type="button" class="btn btn-ghost btn-icon" aria-label="Einheit ändern" title="Einheit ändern"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-users"/></svg></button> <button type="button" class="btn btn-ghost btn-icon" aria-label="Bearbeiten" title="Bearbeiten"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-edit"/></svg></button></td>
+        </tr>
+        <tr>
+          <td><span class="cell-title">Polaris</span><span class="cell-sub">Loaner für Kraken · Area18</span></td>
+          <td data-label="Versicherung"><span class="text-muted">–</span></td>
+          <td data-label="Einheit">IRI</td>
+          <td class="cell-actions"><button type="button" class="btn btn-ghost btn-icon" aria-label="Einheit ändern" title="Einheit ändern"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-users"/></svg></button> <button type="button" class="btn btn-ghost btn-icon" aria-label="Ausblenden" title="Ausblenden"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-eye-off"/></svg></button> <button type="button" class="btn btn-ghost btn-icon" aria-label="Bearbeiten" title="Bearbeiten"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-edit"/></svg></button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="pv-mono" style="margin-top:14px;">769–1024 px: zwei 44-px-Ziele je Zeile in .cell-actions, die dritte Aktion bricht um – eine Zeile mit drei Aktionen verbreitert nicht die Aktionsspalte aller Zeilen. Der Standort steht in der Unterzeile statt in einer eigenen Spalte.</p>
 <svg style="display:none" aria-hidden="true">
+<symbol id="krt-icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="2" fill="none"></circle><path d="M3 20v-1a6 6 0 0 1 12 0v1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"></path><path d="M16 5.5a3.5 3.5 0 0 1 0 7M18 20v-1a6 6 0 0 0-3-5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"></path></symbol>
 <symbol id="krt-icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></symbol>
 <symbol id="krt-icon-edit" viewBox="0 0 24 24"><path d="M14 4l6 6-11 11H3v-6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"></path></symbol>
 <symbol id="krt-icon-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"></path><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"></circle></symbol>
