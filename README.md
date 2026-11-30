@@ -267,9 +267,15 @@ List-page building blocks (`krt-components.css`, block „LIST PAGE"):
 | `.krt-segmented` (`__item`, `__count`) | period/status/view switch; active via `aria-current` / `aria-pressed` / `aria-checked` |
 | `.btn.is-filtered` + `.filter-count` | filter button with active filters; square count badge |
 | `.filter-chip` (`__remove`) | removable active filter |
-| `.krt-switch` | on/off switch (position + color) |
+| `.krt-switch` | on/off switch (position + color); a `.count-badge.count-badge--sm` after the label counts the entries it adds |
 
-Specimen: [`components/ListPanel/preview.html`](components/ListPanel/preview.html).
+**A switch that adds entries to the list** („Ausgeblendete Loaner zeigen") carries their number as
+the existing `.count-badge.count-badge--sm` after its label, with the number spelled out in its
+`title` („2 Loaner ausgeblendet"); at zero the badge carries `hidden`. There is no
+switch-specific badge.
+
+Specimens: [`components/ListPanel/preview.html`](components/ListPanel/preview.html),
+`components/ListEntryStates/preview.html`.
 
 ---
 
@@ -419,6 +425,17 @@ rule 6). Specimens: `components/DataTable`, `components/DataTableStack`.
   orange.
 - Zebra on every second **visible** row (`:nth-child(even of :not([hidden], .detail-row))`,
   `--table-stripe-bg`), hover `--control-bg` — also on plain tables.
+- **Relation line** `.cell-relation` — a row whose item grants or points to other items states
+  that under its title and sub line: the `arrow-right` icon, then the text in
+  `--color-info-text`, `--fs-xs`, `--space-1` above („Loaner: Idris-P · MPUV Cargo"). One relation
+  line per row; it is information, never a link or an action, and the row link still covers it.
+- **Hidden entry** `tr.is-hidden-entry` — an entry its holder hid stays out of the list until a
+  switch lists hidden entries; then its row carries `.is-hidden-entry`. Its content dims to 0.45,
+  the disabled opacity, while the `.chip.chip--muted.row-hidden-chip` „Ausgeblendet" in the first
+  cell (directly or in a line of it) and the controls in `.cell-actions` (the „Einblenden" action,
+  `eye` icon) keep full strength. The rule dims the link's content, never the `a.row-link` or its
+  cell (see Hit area), so the row opens like every other; zebra and hover stay. `tr.is-inert` is
+  not a hidden entry: it dims the whole row of a permission matrix, actions included.
 - **Labelled chip lines** `.chip-line` — a cell that lists related items under more than one
   relation holds one line per relation: a `.chip-line__key` (`--fs-2xs` bold upper-case, 0.08 em,
   muted: „Gewährt", „Loaner für") and then its chips, wrapping; stacked lines keep `--space-1`

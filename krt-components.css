@@ -1165,6 +1165,7 @@ a.page-eyebrow:hover {
 }
 
 .count-badge--sm { font-size: var(--fs-xs); }
+.count-badge[hidden] { display: none; }
 
 .list-panel {
     background-color: var(--surface-panel);
@@ -3944,6 +3945,23 @@ textarea:focus-visible,
     display: block;
     font-size: var(--fs-xs);
     color: var(--color-gray-2-text);
+}
+.data-table .cell-relation {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-top: var(--space-1);
+    color: var(--color-info-text);
+    font-size: var(--fs-xs);
+}
+.data-table .cell-relation .krt-icon {
+    flex: none;
+}
+.data-table tr.is-hidden-entry > td:not(:first-child, .cell-actions),
+.data-table tr.is-hidden-entry > td:first-child > :not(.row-link, .row-hidden-chip, :has(.row-hidden-chip)),
+.data-table tr.is-hidden-entry > td:first-child > :has(> .row-hidden-chip) > :not(.row-hidden-chip),
+.data-table tr.is-hidden-entry > td:first-child > .row-link > * {
+    opacity: 0.45;
 }
 .data-table a.row-link {
     color: inherit;

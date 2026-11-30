@@ -1,0 +1,54 @@
+<!-- @dsCard group="Components" height=560 width=860 subtitle="List entries: relation line, switch with count badge, dimmed hidden-entry row" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; }
+  .list-panel > .card--flush { border: 0; border-radius: 0; }
+</style>
+</head>
+<body>
+  <p class="pv-label">Listeneinträge — Beziehungszeile, Schalter mit Zähler, ausgeblendete Zeile</p>
+  <section class="list-panel" aria-label="Meine Schiffe">
+    <div class="list-panel__toolbar">
+      <label class="krt-switch"><input type="checkbox" role="switch"> Herkunft unbekannt</label>
+      <label class="krt-switch"><input type="checkbox" role="switch" checked> Ausgeblendete Loaner zeigen <span class="count-badge count-badge--sm" title="2 Loaner ausgeblendet">2</span></label>
+    </div>
+    <div class="card card--flush">
+      <table class="data-table data-table--stack">
+        <thead><tr><th>Schiff</th><th>Ort</th><th>Versicherung</th><th class="cell-actions"><span class="visually-hidden">Aktionen</span></th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a class="row-link" href="#"><span class="cell-title">Kraken</span></a><span class="cell-sub">Drake Kraken</span><span class="cell-relation"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-arrow-right"/></svg><span>Loaner: Polaris · Ironclad Assault</span></span></td>
+            <td data-label="Ort">Area18</td>
+            <td data-label="Versicherung"><span class="chip chip--primary">LTI</span></td>
+            <td class="cell-actions"><button type="button" class="btn btn-ghost btn-icon" aria-label="Bearbeiten" title="Bearbeiten"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-edit"/></svg></button> <svg class="krt-icon row-chevron" aria-hidden="true"><use href="#krt-icon-chevron-right"/></svg></td>
+          </tr>
+          <tr>
+            <td><a class="row-link" href="#"><span class="cell-title">Polaris</span></a><span class="cell-sub">Loaner für Kraken</span></td>
+            <td data-label="Ort">Area18</td>
+            <td data-label="Versicherung"><span class="text-muted">–</span></td>
+            <td class="cell-actions"><button type="button" class="btn btn-ghost btn-icon" aria-label="Ausblenden" title="Ausblenden"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-eye-off"/></svg></button> <svg class="krt-icon row-chevron" aria-hidden="true"><use href="#krt-icon-chevron-right"/></svg></td>
+          </tr>
+          <tr class="is-hidden-entry">
+            <td><a class="row-link" href="#"><span class="cell-title">Ironclad Assault</span></a><span class="cell-sub">Loaner für Kraken</span><span class="chip chip--muted row-hidden-chip">Ausgeblendet</span></td>
+            <td data-label="Ort">Area18</td>
+            <td data-label="Versicherung"><span class="text-muted">–</span></td>
+            <td class="cell-actions"><button type="button" class="btn btn-ghost btn-xs"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-eye"/></svg> <span>Einblenden</span></button> <svg class="krt-icon row-chevron" aria-hidden="true"><use href="#krt-icon-chevron-right"/></svg></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <p class="pv-mono" style="margin-top:14px;">.cell-relation (arrow-right + Text in --color-info-text, --fs-xs, unter Titel und Unterzeile) · .krt-switch + .count-badge.count-badge--sm (bei 0 hidden) · tr.is-hidden-entry: Inhalt auf 0,45, Chip .row-hidden-chip „Ausgeblendet“ und .cell-actions bleiben voll; gedimmt wird der Inhalt des Links, nie der Link oder seine Zelle.</p>
+<svg style="display:none" aria-hidden="true">
+<symbol id="krt-icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></symbol>
+<symbol id="krt-icon-edit" viewBox="0 0 24 24"><path d="M14 4l6 6-11 11H3v-6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"></path></symbol>
+<symbol id="krt-icon-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"></path><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"></circle></symbol>
+<symbol id="krt-icon-eye-off" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"></path><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"></circle><path d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></symbol>
+<symbol id="krt-icon-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></symbol>
+</svg>
+</body>
+</html>
