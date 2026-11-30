@@ -1,0 +1,56 @@
+<!-- @dsCard group="Components" height=560 width=760 subtitle="Labelled chip lines in a table cell, and data chips with a source mark (idle, off)" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .states { display: flex; flex-wrap: wrap; gap: 14px 22px; }
+  .state { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+</style>
+</head>
+<body>
+  <p class="pv-label">Beschriftete Chip-Zeilen — eine Zeile je Beziehung</p>
+  <div class="card card--flush">
+    <table class="data-table data-table--stack">
+      <thead><tr><th>Schiffstyp</th><th>Loaner</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="cell-title">Kraken</span><span class="cell-sub">Drake Interplanetary</span></td>
+          <td data-label="Loaner">
+            <span class="chip-line"><span class="chip-line__key">Gewährt</span><span class="chip chip--data"><strong>Polaris</strong> <span>Artikel</span></span><span class="chip chip--data chip--primary"><strong>Ironclad Assault</strong> <span>eigener Eintrag</span></span></span>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="cell-title">Idris-P</span><span class="cell-sub">Aegis Dynamics</span></td>
+          <td data-label="Loaner">
+            <span class="chip-line"><span class="chip-line__key">Gewährt</span><span class="chip chip--data"><strong>Fury</strong> <span>Artikel</span></span></span>
+            <span class="chip-line"><span class="chip-line__key">Loaner für</span><span class="chip chip--data chip--idle"><strong>Polaris</strong> <span>ruht</span></span></span>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="cell-title">Hull D</span><span class="cell-sub">MISC</span></td>
+          <td data-label="Loaner">
+            <span class="chip-line"><span class="chip-line__key">Gewährt</span><span class="chip chip--data chip--off"><strong>Hull C</strong> <span>abgeschaltet</span></span></span>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="cell-title">Avenger Titan</span><span class="cell-sub">Aegis Dynamics</span></td>
+          <td data-label="Loaner"><span class="text-muted">–</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="pv-label">Daten-Chip mit Herkunftsmarke — Zustände</p>
+  <div class="card states">
+    <div class="state"><span class="pv-mono">ohne Marke</span><span class="chip chip--data"><strong>Polaris</strong></span></div>
+    <div class="state"><span class="pv-mono">Quelle</span><span class="chip chip--data"><strong>Polaris</strong> <span>Artikel</span></span></div>
+    <div class="state"><span class="pv-mono">eigener Eintrag</span><span class="chip chip--data chip--primary"><strong>Polaris</strong> <span>eigener Eintrag</span></span></div>
+    <div class="state"><span class="pv-mono">.chip--idle</span><span class="chip chip--data chip--idle"><strong>Polaris</strong> <span>ruht</span></span></div>
+    <div class="state"><span class="pv-mono">.chip--off</span><span class="chip chip--data chip--off"><strong>Polaris</strong> <span>abgeschaltet</span></span></div>
+  </div>
+  <p class="pv-mono">.chip-line (eine je Beziehung, umbrechend) › .chip-line__key (--fs-2xs, fett, GROSS, gedämpft) + Chips · leere Beziehung entfällt, leere Zelle „–“. .chip.chip--data › strong (Name) + Marke (Quelle als Text) · .chip--idle gedämpft, Name gedämpft · .chip--off wie idle, Name durchgestrichen. Die Marke nennt den Zustand immer als Text.</p>
+</body>
+</html>

@@ -315,10 +315,16 @@ label {
 .chip--danger  { color: var(--color-danger-text); border-color: var(--color-danger);      background-color: rgba(163,0,10,0.15); }
 .chip--warning { color: var(--color-warning);     border-color: var(--color-warning);     background-color: rgba(255,210,63,0.12); }
 .chip--info    { color: var(--color-info-text);   border-color: var(--color-info);        background-color: rgba(53,93,220,0.15); }
-.chip--muted   { color: var(--color-gray-2-text);      border-color: var(--color-gray-3);       background-color: transparent; }
+.chip--muted, .chip--idle, .chip--off { color: var(--color-gray-2-text); border-color: var(--color-gray-3); background-color: transparent; }
 
 .chip--data { text-transform: none; letter-spacing: 0; font-weight: var(--fw-regular); }
 .chip--data strong { font-weight: var(--fw-bold); color: var(--color-white); }
+.chip--idle strong, .chip--off strong { color: var(--color-gray-2-text); }
+.chip--off strong { text-decoration: line-through; }
+
+.chip-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+.chip-line + .chip-line { margin-top: var(--space-1); }
+.chip-line__key { font-size: var(--fs-2xs); font-weight: var(--fw-bold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gray-2-text); }
 .chip--item-class-military    { color: var(--krt-item-class-military-text);    border-color: var(--krt-item-class-military);    background-color: color-mix(in srgb, var(--krt-item-class-military) 15%, transparent); }
 .chip--item-class-civilian    { color: var(--krt-item-class-civilian-text);    border-color: var(--krt-item-class-civilian);    background-color: color-mix(in srgb, var(--krt-item-class-civilian) 15%, transparent); }
 .chip--item-class-industrial  { color: var(--krt-item-class-industrial-text);  border-color: var(--krt-item-class-industrial);  background-color: color-mix(in srgb, var(--krt-item-class-industrial) 15%, transparent); }
