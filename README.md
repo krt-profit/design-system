@@ -328,6 +328,15 @@ Specimens: `components/ActionHierarchy/preview.html`, `components/AddLine/previe
 - **`.chip`** — inline data label (order kind, quality, claim, count), 4 px radius. Tone
   variants `--primary/--success/--danger/--warning/--info/--muted` (border + text take
   the hue, faint tint fill), plus `--data` for "key: value" chips (`ALP: 1,200 SCU`).
+- **Source mark on a data chip.** A `.chip--data` that names a related item can say where the
+  relation comes from: the name in `strong`, then the mark as plain text
+  (`<span class="chip chip--data"><strong>Polaris</strong> <span>Artikel</span></span>`). The
+  relation's state sets the look: an active one stays `.chip--data` (one the organisation entered
+  itself over the read source may take `.chip--primary`), an inactive one is `.chip--idle` (the
+  muted tone, its name dimmed to `--color-gray-2-text`), a switched-off one `.chip--off` (idle,
+  its name struck through). The mark always names the state in words („ruht", „abgeschaltet"), so
+  neither the dimming nor the line is the only cue. Who may not see sources gets the chip without
+  a mark. Specimen: `components/ChipLines/preview.html`.
 
 Specimen: `components/CardChip/preview.html`.
 
@@ -410,6 +419,11 @@ rule 6). Specimens: `components/DataTable`, `components/DataTableStack`.
   orange.
 - Zebra on every second **visible** row (`:nth-child(even of :not([hidden], .detail-row))`,
   `--table-stripe-bg`), hover `--control-bg` — also on plain tables.
+- **Labelled chip lines** `.chip-line` — a cell that lists related items under more than one
+  relation holds one line per relation: a `.chip-line__key` (`--fs-2xs` bold upper-case, 0.08 em,
+  muted: „Gewährt", „Loaner für") and then its chips, wrapping; stacked lines keep `--space-1`
+  apart. A relation without items leaves its line out, and a cell without any shows a muted „–"
+  (`.text-muted`). Specimen: `components/ChipLines/preview.html`.
 - A table inside a padded `.card` sits on `--surface-inset`, never on the card's gray; inside
   `.card--flush` it has no margin, frame or fill of its own, and its head and last visible row
   take the card's corners (Rule 5).
