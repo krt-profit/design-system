@@ -541,6 +541,14 @@ Specimens: `components/KpiCard/preview.html`, `components/BankPatterns/preview.h
   and **searchable combobox** `.krt-combobox*` (type-to-filter with `<mark>` matches,
   flip-up `--above`, notice rows, `__option--clear`, `__label`).
   Specimen: `components/FilterSearch/preview.html`.
+- **Chip picker** `.chip-picker` — several values from a long list (the ship types a text names):
+  the chosen values as `li.chip.chip--data.chip-picker__chip` in a `ul.chip-picker__chips` that
+  names what they belong to (`aria-label`), each with an icon-only `.chip-picker__remove`
+  (`close`, `aria-label` + `title` „… entfernen"; the same 22 px button as `.filter-chip__remove`),
+  then a `.krt-combobox` that adds one. The search takes the rest of the row (at least 14rem) and
+  wraps under the chips when they fill it; with nothing chosen it stands alone. The chips are
+  values, not filters, so they are `.chip--data`, never the orange `.filter-chip`. Adding or
+  removing a value updates the chips in place. Specimen: `components/ChipPicker/preview.html`.
 - **Number inputs** keep their up/down buttons as a separate block: `--space-2` (8 px) gap
   between the value and the buttons, a Grau-2 divider, buttons 1.5rem wide, orange on hover.
   The value never touches the buttons. Firefox shows no spinner (arrow keys still work).
