@@ -1,0 +1,49 @@
+<!-- @dsCard group="Components" height=420 width=700 subtitle="Chip picker: chosen values as removable data chips plus a search to add one" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; }
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+  .card + .card { margin-top: 0; }
+  .text-cap { margin: 0 0 8px; color: var(--color-white); font-weight: var(--fw-bold); }
+  .krt-combobox__listbox { position: static; box-shadow: none; }
+</style>
+</head>
+<body>
+  <p class="pv-label">Chip-Auswahl — gewählte Werte als Daten-Chips, daneben die Suche</p>
+  <div class="stack">
+    <div class="card">
+      <p class="text-cap">Hull D</p>
+      <div class="chip-picker">
+        <ul class="chip-picker__chips" aria-label="Zugeordnete Schiffstypen für „Hull D“">
+          <li class="chip chip--data chip-picker__chip"><span>Hull C</span><button type="button" class="chip-picker__remove" aria-label="Hull C entfernen" title="Hull C entfernen"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-close"/></svg></button></li>
+          <li class="chip chip--data chip-picker__chip"><span>Hull A</span><button type="button" class="chip-picker__remove" aria-label="Hull A entfernen" title="Hull A entfernen"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-close"/></svg></button></li>
+        </ul>
+        <div class="krt-combobox">
+          <input class="krt-combobox__input" type="text" placeholder="Schiffstyp suchen …" aria-label="Schiffstyp für „Hull D“ hinzufügen">
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="text-cap">Idris-P</p>
+      <div class="chip-picker">
+        <ul class="chip-picker__chips" aria-label="Zugeordnete Schiffstypen für „Idris-P“"></ul>
+        <div class="krt-combobox">
+          <input class="krt-combobox__input" type="text" value="idr" aria-label="Schiffstyp für „Idris-P“ hinzufügen">
+          <ul class="krt-combobox__listbox" role="listbox">
+            <li class="krt-combobox__option krt-combobox__option--active" role="option"><mark>Idr</mark>is-P</li>
+            <li class="krt-combobox__option" role="option"><mark>Idr</mark>is-M</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="pv-mono" style="margin-top:14px;">.chip-picker › ul.chip-picker__chips › li.chip.chip--data.chip-picker__chip + .chip-picker__remove (close, aria-label + title) · danach .krt-combobox (Rest der Zeile, ≥ 14rem). Werte, keine Filter: nie .filter-chip.</p>
+<svg style="display:none" aria-hidden="true">
+<symbol id="krt-icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"></path></symbol>
+</svg>
+</body>
+</html>
