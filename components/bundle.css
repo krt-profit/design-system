@@ -308,6 +308,7 @@ label {
     background-color: var(--color-surface-input);
     white-space: nowrap;
 }
+.chip[hidden] { display: none; }
 .chip .krt-icon { width: 0.9em; height: 0.9em; }
 
 .chip--primary { color: var(--color-accent-light); border-color: var(--color-primary);     background-color: rgba(231, 126, 35,0.10); }

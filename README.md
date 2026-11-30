@@ -334,7 +334,9 @@ Specimens: `components/ActionHierarchy/preview.html`, `components/AddLine/previe
   head and the tabs after it.
 - **`.chip`** — inline data label (order kind, quality, claim, count), 4 px radius. Tone
   variants `--primary/--success/--danger/--warning/--info/--muted` (border + text take
-  the hue, faint tint fill), plus `--data` for "key: value" chips (`ALP: 1,200 SCU`).
+  the hue, faint tint fill), plus `--data` for "key: value" chips (`ALP: 1,200 SCU`). A chip
+  that shows only in some states is hidden with the `hidden` attribute, which `.chip[hidden]`
+  honours in every tone and as `--data`; a page adds no rule of its own for it.
 - **Source mark on a data chip.** A `.chip--data` that names a related item can say where the
   relation comes from: the name in `strong`, then the mark as plain text
   (`<span class="chip chip--data"><strong>Polaris</strong> <span>Artikel</span></span>`). The
