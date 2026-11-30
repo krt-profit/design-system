@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components" height=560 width=390 subtitle="Listentabelle am Handy (≤ 768 px): Titel + Status in Zeile 1, übrige Zellen als Meta-Zeile, Chevron rechts" -->
+<!-- @dsCard group="Components" height=1180 width=390 subtitle="Listentabelle am Handy (≤ 768 px): Titel + Status in Zeile 1, übrige Zellen als Meta-Zeile, Aktionen an ihrem Ende, Chevron rechts" -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -45,5 +45,54 @@
   </div>
   <p class="pv-mono">Der Kopf ist nur für Screenreader da – außer er enthält .sort-header: dann bleibt eine Sortierleiste mit den sortierbaren Köpfen. data-label setzt „Start: …“ vor die Zelle, „·“ trennt die Meta-Werte (nicht vor .cell-block, .stack-line-end oder Blockinhalt). Ein einzelnes Chevron sitzt mittig rechts. Nichts scrollt seitwärts.</p>
   <p class="pv-mono">Ein Tipp auf Meta-Zeile, Status oder Chevron öffnet die Zeile; nur Bedienelemente in .cell-actions („Anmelden“) fangen ihn selbst.</p>
+
+  <p class="pv-label">Zeilenaktionen am Ende der Meta-Zeile</p>
+  <div class="card card--flush">
+    <table class="data-table data-table--stack">
+      <thead><tr><th>Schiff</th><th>Versicherung</th><th>Einheit</th><th class="cell-actions"><span class="visually-hidden">Aktionen</span></th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="cell-title">Langstreckenaufklärer Morgenröte der Zweiten Flotte</span><span class="cell-sub">Drake Kraken</span><span class="cell-relation"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-arrow-right"></use></svg><span>Loaner: Polaris · Ironclad Assault · Ironclad</span></span></td>
+          <td data-label="Versicherung"><span class="chip chip--primary">LTI</span></td>
+          <td data-label="Einheit">IRI</td>
+          <td class="cell-actions"><button type="button" class="btn btn-ghost btn-icon" aria-label="Einheit ändern" title="Einheit ändern"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-users"></use></svg></button> <button type="button" class="btn btn-ghost btn-icon" aria-label="Bearbeiten" title="Bearbeiten"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-edit"></use></svg></button></td>
+        </tr>
+        <tr>
+          <td><span class="cell-title">Polaris</span><span class="cell-sub">Loaner für Kraken</span></td>
+          <td data-label="Versicherung"><span class="text-muted">–</span></td>
+          <td data-label="Einheit">IRI</td>
+          <td class="cell-actions"><button type="button" class="btn btn-ghost btn-icon" aria-label="Einheit ändern" title="Einheit ändern"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-users"></use></svg></button> <button type="button" class="btn btn-ghost btn-icon" aria-label="Ausblenden" title="Ausblenden"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-eye-off"></use></svg></button> <button type="button" class="btn btn-ghost btn-icon" aria-label="Bearbeiten" title="Bearbeiten"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-edit"></use></svg></button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="pv-mono">Der Titel behält die volle Breite und bricht nur zwischen Wörtern; die Aktionen in .cell-actions folgen der Meta-Zeile an ihrem Ende und rücken in eine eigene Zeile, wenn sie voll ist. Jede Aktion bleibt 44 px groß.</p>
+
+  <p class="pv-label">Einstellung mit drei Optionen (.krt-segmented--stack)</p>
+  <div class="card card--flush">
+    <table class="data-table data-table--stack">
+      <thead><tr><th>Loaner</th><th>Quelle</th><th>Einstellung</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="chip chip--data"><strong>Polaris</strong></span></td>
+          <td data-label="Quelle"><span class="chip">Artikel</span></td>
+          <td class="cell-block" data-label="Einstellung" style="flex-basis: 100%;">
+            <div class="krt-segmented krt-segmented--sm krt-segmented--stack" role="group" aria-label="Einstellung: Kraken – Polaris">
+              <button type="button" class="krt-segmented__item" aria-pressed="true">Automatisch</button>
+              <button type="button" class="krt-segmented__item" aria-pressed="false">Gewähren</button>
+              <button type="button" class="krt-segmented__item" aria-pressed="false">Nicht gewähren</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="pv-mono">Passen die Beschriftungen nicht in eine Handyzeile, stehen die Segmente untereinander in voller Zeilenbreite, getrennt durch den Control-Rahmen – kein Segment bleibt allein in einer umbrochenen Zeile. Über 768 px bleibt es ein Segment-Schalter in einer Zeile.</p>
+<svg style="display:none" aria-hidden="true">
+<symbol id="krt-icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></symbol>
+<symbol id="krt-icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="2" fill="none"></circle><path d="M3 20v-1a6 6 0 0 1 12 0v1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"></path><path d="M16 5.5a3.5 3.5 0 0 1 0 7M18 20v-1a6 6 0 0 0-3-5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"></path></symbol>
+<symbol id="krt-icon-edit" viewBox="0 0 24 24"><path d="M14 4l6 6-11 11H3v-6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"></path></symbol>
+<symbol id="krt-icon-eye-off" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"></path><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"></circle><path d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></symbol>
+</svg>
 </body>
 </html>

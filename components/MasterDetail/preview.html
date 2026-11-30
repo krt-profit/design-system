@@ -40,11 +40,11 @@
   <div class="card card--flush">
     <div class="master-detail master-detail--panes">
       <div class="master-list" style="max-height:132px;">
-        <div class="master-row is-active" tabindex="0"><span>Quantainium</span><span>Q 812</span></div>
-        <div class="master-row" tabindex="0"><span>Laranite</span><span>Q 640</span></div>
-        <div class="master-row" tabindex="0" hidden><span>Taranite</span><span>Q 590</span></div>
-        <div class="master-row" tabindex="0"><span>Agricium</span><span>Q 455</span></div>
-        <div class="master-row" tabindex="0"><span>Bexalite</span><span>Q 300</span></div>
+        <button type="button" class="master-row is-active"><span>Quantainium</span><span>Q 812</span></button>
+        <button type="button" class="master-row"><span>Laranite</span><span>Q 640</span></button>
+        <button type="button" class="master-row" hidden><span>Taranite</span><span>Q 590</span></button>
+        <button type="button" class="master-row"><span>Agricium</span><span>Q 455</span></button>
+        <button type="button" class="master-row"><span>Bexalite</span><span>Q 300</span></button>
       </div>
       <div class="detail-pane">
         <div class="quality-block">
@@ -54,7 +54,7 @@
       </div>
     </div>
   </div>
-  <p class="pv-mono" style="margin-top:12px;">.master-detail--panes in einer Box: Panes ohne Radius und Füllung · Liste = Scroll-Liste, füllt die Höhe, innerer Radius nur in den Box-Ecken, die sie füllt · Zeilen ohne Radius, die letzte sichtbare ohne Linie.</p>
+  <p class="pv-mono" style="margin-top:12px;">.master-detail--panes in einer Box: Panes ohne Radius und Füllung · Liste = Scroll-Liste, füllt die Höhe, innerer Radius nur in den Box-Ecken, die sie füllt · Zeilen ohne Radius, die letzte sichtbare ohne Linie · Zeilen als button: .master-row löscht Füllung, Rahmen und Schrift des Browsers selbst, die Seite ergänzt nur ihr Layout.</p>
   <script>
     document.querySelectorAll('[data-ing]').forEach(sl => {
       const id = sl.dataset.ing, maxf = parseFloat(sl.dataset.maxf);
