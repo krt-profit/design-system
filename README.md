@@ -522,6 +522,22 @@ Blocks a card or a dialog sets into itself. Each is a tile of the surface ladder
   disappearing. The labels carry the meaning: no success or danger tint, because a dropped row is
   not an error. **≤ 768 px** each label stands above its rows. Specimen:
   `components/DiffBox/preview.html`.
+- **Choice tiles** `.choice-list` / `.choice-tile` — a list in a dialog whose items each need one
+  decision (entries of an import that look like loaners). A tile holds `.choice-tile__name` — a
+  white bold `.choice-tile__title` over a muted `--fs-xs` `.choice-tile__sub` that says why the
+  item is listed — and then the decision: a `.krt-segmented` of radios with the safe choice checked
+  (it wraps inside the tile instead of scrolling), or one `.btn-xs` action (`.btn-quiet-danger`
+  with `trash` for a deletion). The control moves under the name when the dialog is narrow. Each
+  list follows a `.form-label-sm` caption and a `.form-hint`, and scrolls past 21rem so several
+  lists fit one dialog. No tile carries a `.btn--cta`; the dialog's foot keeps its one primary
+  action.
+- **Help card** `.card.card--inset.help-card` — the advice a dialog gives before the user acts
+  (the export settings an import needs), below the dialog's lead sentence: a `.help-card__title`
+  (white bold, the `info` icon left of the text) and a `ul.help-card__list` in `--fs-sm`. It is
+  advice, not a status: no tint and no alert frame. A warning about the user's data goes into an
+  `.alert` instead.
+
+Specimen of both: `components/DialogTiles/preview.html`.
 
 ### Einsatz overview
 

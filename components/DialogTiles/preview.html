@@ -1,0 +1,72 @@
+<!-- @dsCard group="Components" height=640 width=860 subtitle="Dialog tiles: help card before an action, choice tiles for one decision per item" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; }
+  .row { display: grid; grid-template-columns: 1fr 1.35fr; gap: 14px; align-items: start; }
+  .stage { background: rgba(0,0,0,0.55); padding: 16px; display: flex; justify-content: center; border: 1px solid var(--color-gray-3); }
+  .krt-modal { max-width: none; }
+  .krt-modal-body > p:first-child { margin: 0; }
+  .krt-modal-body .form-label-sm { margin: 0; }
+  .krt-modal-body .form-label-sm:not(:first-child) { margin-top: var(--space-4); }
+  .krt-modal-body .form-hint { margin: var(--space-1) 0 0; }
+  .choice-list { margin-top: var(--space-2); }
+</style>
+</head>
+<body>
+  <p class="pv-label">Hilfekarte im Dialog · Auswahlkacheln — je Eintrag eine Entscheidung</p>
+  <div class="row">
+    <div class="stage"><div class="krt-modal" role="dialog" aria-labelledby="dt-start">
+      <div class="krt-modal-head"><h2 id="dt-start">Hangar importieren</h2><button type="button" class="btn btn-ghost btn-icon" aria-label="Schließen" title="Schließen"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-close"/></svg></button></div>
+      <div class="krt-modal-body">
+        <p>Importiere deine Schiffe aus einer Exportdatei.</p>
+        <div class="card card--inset help-card">
+          <p class="help-card__title"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-info"/></svg> <span>Exporteinstellungen</span></p>
+          <ul class="help-card__list">
+            <li>CCU Game: „Apply: Saved CCU Chains“ ausschalten, sonst stehen geplante Upgrades als Schiffe in der Datei.</li>
+            <li>Fleetyards: im Hangar-Filter „Loaner: Ausblenden“ lassen.</li>
+            <li>CCU Game führt Loaner wie eigene Schiffe auf. Das Basetool erkennt sie und fragt nach.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="krt-modal-foot"><button type="button" class="btn btn-ghost">Abbrechen</button><button type="button" class="btn btn--cta"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-upload"/></svg> Datei wählen</button></div>
+    </div></div>
+    <div class="stage"><div class="krt-modal" role="dialog" aria-labelledby="dt-result">
+      <div class="krt-modal-head"><h2 id="dt-result">Import-Ergebnis</h2><button type="button" class="btn btn-ghost btn-icon" aria-label="Schließen" title="Schließen"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-close"/></svg></button></div>
+      <div class="krt-modal-body">
+        <p class="form-label-sm">Mögliche Loaner</p>
+        <p class="form-hint">Laut Loaner-Matrix Loaner deiner Schiffe in der Datei.</p>
+        <div class="choice-list">
+          <div class="choice-tile">
+            <div class="choice-tile__name"><span class="choice-tile__title">Polaris</span><span class="choice-tile__sub">Laut Matrix Loaner für Kraken</span></div>
+            <div class="krt-segmented" role="radiogroup" aria-label="Polaris">
+              <label class="krt-segmented__item"><input type="radio" name="dt-polaris" value="skip" checked><span>Als Loaner überspringen</span></label>
+              <label class="krt-segmented__item"><input type="radio" name="dt-polaris" value="own"><span>Als eigenes Schiff importieren</span></label>
+            </div>
+          </div>
+        </div>
+        <p class="form-label-sm">Im Hangar, vermutlich frühere Loaner</p>
+        <p class="form-hint">Ein früherer Import hat diese Schiffe ohne Pledge-Nummer angelegt.</p>
+        <div class="choice-list">
+          <div class="choice-tile">
+            <div class="choice-tile__name"><span class="choice-tile__title">Ohne Namen</span><span class="choice-tile__sub">MPUV Cargo · Area18</span></div>
+            <button type="button" class="btn btn-quiet-danger btn-xs"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-trash"/></svg> <span>Löschen</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="krt-modal-foot"><button type="button" class="btn btn--cta"><svg class="krt-icon" aria-hidden="true"><use href="#krt-icon-check"/></svg> Übernehmen</button></div>
+    </div></div>
+  </div>
+  <p class="pv-mono" style="margin-top:14px;">.card.card--inset.help-card (__title mit info-Icon, ul.__list --fs-sm): Rat vor der Aktion, kein Status, keine Tönung · .choice-list › .choice-tile (Kachel, 8 px) › .choice-tile__name (__title weiß fett, __sub gedämpft) + .krt-segmented mit Radios (bricht um) oder eine .btn-xs. Keine Kachel trägt .btn--cta; die eine CTA bleibt im Dialogfuß.</p>
+<svg style="display:none" aria-hidden="true">
+<symbol id="krt-icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"></path></symbol>
+<symbol id="krt-icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"></circle><path d="M12 11v6M12 7v0.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></symbol>
+<symbol id="krt-icon-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 14h8l1-14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></symbol>
+<symbol id="krt-icon-upload" viewBox="0 0 24 24"><path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M7 8l5-5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><path d="M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></symbol>
+<symbol id="krt-icon-check" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></symbol>
+</svg>
+</body>
+</html>
