@@ -1,0 +1,40 @@
+<!-- @dsCard group="Components" height=380 width=700 subtitle="Form hint under a field, and the status variant that leads with a chip" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; }
+  .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .demo .card + .card { margin-top: 0; }
+  .demo .form-group { margin-bottom: 0; }
+  .demo .form-hint { margin-bottom: 0; }
+  .demo select, .demo input { width: 100%; }
+</style>
+</head>
+<body>
+  <p class="pv-label">Formularhinweis — gedämpft unter dem Feld, das er erklärt</p>
+  <div class="demo">
+    <div class="card">
+      <div class="form-group">
+        <label for="fh-name">Schiffsname</label>
+        <input id="fh-name" type="text" value="Iron Mule" aria-describedby="fh-name-hint">
+        <p class="form-hint" id="fh-name-hint">Optional. Ohne Namen zeigt die Liste den Schiffstyp.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="form-group">
+        <label for="fh-type">Schiffstyp</label>
+        <select id="fh-type" aria-describedby="fh-type-hint"><option>Anvil Pegasus</option></select>
+        <p class="form-hint form-hint--status" id="fh-type-hint">
+          <span class="chip chip--warning">Konzeptschiff</span>
+          <span>Nicht flugbereit: zählt nirgends mit und kann keinem Einsatz zugeteilt werden.</span>
+          <span>Gewährt Loaner: Polaris.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <p class="pv-mono" style="margin-top:14px;">.form-hint (--color-gray-2-text, --fs-xs, --space-2 darüber, ≤ 80ch) · .form-hint--status: ein .chip in der Tonart des Zustands vorn, Chip und Text umbrechen als eine Zeile. Ein Chip je Hinweis; kein Alert.</p>
+</body>
+</html>

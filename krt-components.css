@@ -448,6 +448,21 @@ input::placeholder, textarea::placeholder { color: var(--color-gray-2-text); fon
 }
 .form-label-sm { font-size: 0.9rem; }
 
+.form-hint {
+    max-width: var(--measure);
+    margin-top: var(--space-2);
+    color: var(--color-gray-2-text);
+    font-size: var(--fs-xs);
+}
+.form-hint--status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+.form-hint--status[hidden],
+.form-hint--status > [hidden] { display: none; }
+
 input[type="number"] { -moz-appearance: textfield; }
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
