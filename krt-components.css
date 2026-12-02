@@ -19,6 +19,7 @@
     text-decoration: none;
 }
 .btn:hover { background-color: var(--color-accent-light); color: var(--color-bg-black); }
+.btn[hidden] { display: none; }
 
 .btn--cta {
     box-shadow: var(--glow-primary);
@@ -725,6 +726,7 @@ input[type="radio"]:checked::after {
     margin-top: 0.4rem;
     display: flex; gap: 0.35rem; align-items: flex-start;
 }
+.field-error[hidden] { display: none; }
 
 ::-webkit-scrollbar { width: 12px; height: 12px; }
 ::-webkit-scrollbar-track {

@@ -305,6 +305,9 @@ Specimens: [`components/ListPanel/preview.html`](components/ListPanel/preview.ht
   dashed gray frame of a computed field; neither label carries a „+" character. After either
   button the new row scrolls to the middle of its scroll area (no animation under
   `prefers-reduced-motion`) and its first editable control takes the focus.
+- **A button or field error that shows only in some states** (a retry, an undo, a step-dependent
+  action, a validation message) is hidden with the `hidden` attribute, which `.btn[hidden]` (in
+  every variant) and `.field-error[hidden]` honour; a page adds no rule of its own for it.
 - **Form labels are neutral** (`--color-gray-1`); the input values are the brightest thing in a form.
 - **Panel headers** use `.panel-header`: bar fill, one orange left bar, light heading;
   orange only for the chevron and the active state.
