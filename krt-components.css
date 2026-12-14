@@ -247,6 +247,7 @@
 .chip--data strong { font-weight: var(--fw-bold); color: var(--color-white); }
 .chip--idle strong, .chip--off strong { color: var(--color-gray-2-text); }
 .chip--off strong { text-decoration: line-through; }
+.chip--external { color: var(--color-gray-2-text); border-style: dashed; }
 
 .chip-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
 .chip-line + .chip-line { margin-top: var(--space-1); }
