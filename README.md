@@ -295,16 +295,17 @@ Specimens: [`components/ListPanel/preview.html`](components/ListPanel/preview.ht
 | `.btn-quiet-danger` | control fill + border, muted text → red on hover | destructive — Delete |
 
 - **A list the user builds row by row** (the materials and items of an order, the goods of a
-  refinery order) offers its add action at both ends. Below the last row sits a full-width
-  `.btn.btn-outline.btn-add-line`: the orange outline of `.btn-outline`, `border-style: dashed` at
-  rest and `solid` on hover, on `color-mix(in srgb, var(--color-primary) 6%, transparent)` (hover
-  takes the outline's 12 % tint), the `plus` icon left of the label („Material hinzufügen"). Its
-  compact twin closes the section head: `.btn.btn-outline.btn-xs` with `plus` and a short label
-  („Material"), whose accessible name and `title` are the full label. Neither takes the filled
-  CTA orange, which stays the form's one primary action, nor the gray look of the fields or the
-  dashed gray frame of a computed field; neither label carries a „+" character. After either
-  button the new row scrolls to the middle of its scroll area (no animation under
-  `prefers-reduced-motion`) and its first editable control takes the focus.
+  refinery order, the entries of a Lager booking) offers its add action at both ends. Below the
+  last row sits a full-width `.btn.btn-outline.btn-add-line`: the orange outline of
+  `.btn-outline`, `border-style: dashed` at rest and `solid` on hover, on
+  `color-mix(in srgb, var(--color-primary) 6%, transparent)` (hover takes the outline's 12 %
+  tint), the `plus` icon left of the label („Material hinzufügen"). Its compact twin closes the
+  section head: `.btn.btn-outline.btn-xs` with `plus` and a short label („Material"), whose
+  accessible name and `title` are the full label. Neither takes the filled CTA orange, which
+  stays the form's one primary action, nor the gray look of the fields or the dashed gray frame
+  of a computed field; neither label carries a „+" character. After either button the new row
+  scrolls to the middle of its scroll area (no animation under `prefers-reduced-motion`) and its
+  first editable control takes the focus.
 - **A button or field error that shows only in some states** (a retry, an undo, a step-dependent
   action, a validation message) is hidden with the `hidden` attribute, which `.btn[hidden]` (in
   every variant) and `.field-error[hidden]` honour; a page adds no rule of its own for it.
@@ -741,6 +742,7 @@ confirm dialog. A new icon is a new `<symbol>` in the sprite, never an icon libr
 | Ausbuchen (`inventory.bookout`) | `bookout` | icon-only in a row |
 | Hinzufügen, Neuer Eintrag, Schiff hinzufügen | `plus` | icon + text |
 | Material hinzufügen / Item hinzufügen (`orders.create.addMaterial`, `orders.create.item.add`) | `plus` | icon + text: `.btn-add-line` below the list, `.btn-xs` „Material" / „Item" in the section head |
+| Weiteren Eintrag hinzufügen (`inventory.input.entry.add`) | `plus` | icon + text: `.btn-add-line` below the list, `.btn-xs` „Eintrag" in the section head |
 | Zurück (`general.back`) | `arrow-left` | icon + text |
 | Details (`general.details`) | `eye` | icon + text, or icon-only in a row |
 | Öffnen (external) | `external-link` | icon + text |
