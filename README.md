@@ -455,6 +455,11 @@ rule 6). Specimens: `components/DataTable`, `components/DataTableStack`.
   „Weniger anzeigen" while open; the chips wrap in a `.chip-line`. The chip takes the pointer,
   the body font and a stronger primary tint on hover and focus, and the dense touch height on
   touch and narrow screens. Specimen: `components/ChipLines/preview.html`.
+- **External chip** `.chip--external` — a person a view lists beyond the scope it is narrowed
+  to, because they share their data with every unit, keeps the plain chip with a dashed border
+  and the muted text colour. A `title` says why, and a `.visually-hidden` text after the name
+  („kein Einheitsmitglied“) names it for screen readers, so the dash is never the only cue.
+  Specimen: `components/ChipLines/preview.html`.
 - A table inside a padded `.card` sits on `--surface-inset`, never on the card's gray; inside
   `.card--flush` it has no margin, frame or fill of its own, and its head and last visible row
   take the card's corners (Rule 5).

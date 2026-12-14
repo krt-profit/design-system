@@ -50,6 +50,7 @@
     <div class="state"><span class="pv-mono">eigener Eintrag</span><span class="chip chip--data chip--primary"><strong>Polaris</strong> <span>eigener Eintrag</span></span></div>
     <div class="state"><span class="pv-mono">.chip--idle</span><span class="chip chip--data chip--idle"><strong>Polaris</strong> <span>ruht</span></span></div>
     <div class="state"><span class="pv-mono">.chip--off</span><span class="chip chip--data chip--off"><strong>Polaris</strong> <span>abgeschaltet</span></span></div>
+    <div class="state"><span class="pv-mono">.chip--external</span><span class="chip chip--external" title="Über die Ruf-Freigabe sichtbar, kein Mitglied der gewählten Einheit.">Zoe<span class="visually-hidden"> (kein Einheitsmitglied)</span></span></div>
   </div>
   <p class="pv-label">Mehr-Chip — die ersten vier, der Rest in der Zeile darunter</p>
   <div class="card card--flush">
@@ -63,7 +64,7 @@
           <td data-label="Mitglieder"><span class="chip-line"><span class="chip">Ada</span><span class="chip">Bob</span><span class="chip">Cy</span><span class="chip">Dee</span><button type="button" class="chip chip--primary chip-more" aria-expanded="true" aria-controls="pv-more-0">Weniger anzeigen</button></span></td>
         </tr>
         <tr id="pv-more-0">
-          <td colspan="4"><span class="chip-line"><span class="chip">Eve</span><span class="chip">Fay</span></span></td>
+          <td colspan="4"><span class="chip-line"><span class="chip">Eve</span><span class="chip">Fay</span><span class="chip chip--external" title="Über die Ruf-Freigabe sichtbar, kein Mitglied der gewählten Einheit.">Zoe<span class="visually-hidden"> (kein Einheitsmitglied)</span></span></span></td>
         </tr>
         <tr>
           <td><span class="cell-title">Crusader Security</span><span class="cell-sub">Security</span></td>
@@ -77,6 +78,6 @@
       </tbody>
     </table>
   </div>
-  <p class="pv-mono">.chip-line (eine je Beziehung, umbrechend) › .chip-line__key (--fs-2xs, fett, GROSS, gedämpft) + Chips · leere Beziehung entfällt, leere Zelle „–“. .chip.chip--data › strong (Name) + Marke (Quelle als Text) · .chip--idle gedämpft, Name gedämpft · .chip--off wie idle, Name durchgestrichen. Die Marke nennt den Zustand immer als Text. button.chip.chip--primary.chip-more „+ n weitere“ / „Weniger anzeigen“ › aria-expanded + aria-controls, die Zeile darunter mit hidden.</p>
+  <p class="pv-mono">.chip-line (eine je Beziehung, umbrechend) › .chip-line__key (--fs-2xs, fett, GROSS, gedämpft) + Chips · leere Beziehung entfällt, leere Zelle „–“. .chip.chip--data › strong (Name) + Marke (Quelle als Text) · .chip--idle gedämpft, Name gedämpft · .chip--off wie idle, Name durchgestrichen. Die Marke nennt den Zustand immer als Text. button.chip.chip--primary.chip-more „+ n weitere“ / „Weniger anzeigen“ › aria-expanded + aria-controls, die Zeile darunter mit hidden. .chip--external gestrichelt und gedämpft, für jemanden außerhalb der gewählten Einheit › title + .visually-hidden „ (kein Einheitsmitglied)“.</p>
 </body>
 </html>
