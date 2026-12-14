@@ -327,6 +327,11 @@ label {
 .chip-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
 .chip-line + .chip-line { margin-top: var(--space-1); }
 .chip-line__key { font-size: var(--fs-2xs); font-weight: var(--fw-bold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gray-2-text); }
+.chip-more { cursor: pointer; font-family: var(--font-body); }
+.chip-more:hover, .chip-more:focus-visible { background-color: color-mix(in srgb, var(--color-primary) 20%, transparent); }
+@media (width <= 1024px), (pointer: coarse) {
+    .chip-more { min-height: var(--touch-target-dense); }
+}
 .chip--item-class-military    { color: var(--krt-item-class-military-text);    border-color: var(--krt-item-class-military);    background-color: color-mix(in srgb, var(--krt-item-class-military) 15%, transparent); }
 .chip--item-class-civilian    { color: var(--krt-item-class-civilian-text);    border-color: var(--krt-item-class-civilian);    background-color: color-mix(in srgb, var(--krt-item-class-civilian) 15%, transparent); }
 .chip--item-class-industrial  { color: var(--krt-item-class-industrial-text);  border-color: var(--krt-item-class-industrial);  background-color: color-mix(in srgb, var(--krt-item-class-industrial) 15%, transparent); }
