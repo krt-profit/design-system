@@ -449,6 +449,12 @@ rule 6). Specimens: `components/DataTable`, `components/DataTableStack`.
   muted: „Gewährt", „Loaner für") and then its chips, wrapping; stacked lines keep `--space-1`
   apart. A relation without items leaves its line out, and a cell without any shows a muted „–"
   (`.text-muted`). Specimen: `components/ChipLines/preview.html`.
+- **More chip** `.chip-more` — a cell that lists people or items as chips shows the first four and
+  then a `<button class="chip chip--primary chip-more">` „+ n weitere" with `aria-expanded` and
+  `aria-controls`. It opens the rest in a details row below (`hidden` toggled) and reads
+  „Weniger anzeigen" while open; the chips wrap in a `.chip-line`. The chip takes the pointer,
+  the body font and a stronger primary tint on hover and focus, and the dense touch height on
+  touch and narrow screens. Specimen: `components/ChipLines/preview.html`.
 - A table inside a padded `.card` sits on `--surface-inset`, never on the card's gray; inside
   `.card--flush` it has no margin, frame or fill of its own, and its head and last visible row
   take the card's corners (Rule 5).
