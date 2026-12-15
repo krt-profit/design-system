@@ -679,7 +679,7 @@ Specimens: `components/KpiCard/preview.html`, `components/BankPatterns/preview.h
   Specimen: `components/Toast/preview.html`.
 - **Loading** `.krt-loading-indicator` + `.krt-spinner`; **presence** `.krt-presence-indicator`
   (pulsing dot + count) and the fixed `.krt-livesync-pill` (bottom right, above the footer and
-  the tab bar, raised by `--krt-livesync-pill-lift` over a sticky form action bar) — awareness only,
+  the tab bar, raised by `--krt-form-actions-height` over a sticky form action bar) — awareness only,
   never blocks input. Specimen: `components/Presence/preview.html`.
 - **Rendered Markdown** `.markdown-content` for server-rendered user prose.
   Specimen: `components/MarkdownContent/preview.html`.
@@ -706,6 +706,11 @@ Specimens: `components/KpiCard/preview.html`, `components/BankPatterns/preview.h
 - **Footer** `.krt-footer` (+ `-links/-meta/-github/-version`) — fixed, bar surface, one row;
   legal links, Handbuch, Star-Citizen-Links, GitHub mark, build version. `<main>` reserves
   `--krt-footer-height`. Hidden on phones while the tab bar shows.
+- **Scroll reservation** — the root's `scroll-padding-block` keeps whatever a page scrolls
+  into view, focuses or jumps to clear of the chrome: `--krt-header-height` at the top;
+  `--krt-footer-height` + `--krt-tabbar-height` + `--krt-form-actions-height` (the tallest
+  sticky form action bar on the page) at the bottom. An element's own `scroll-margin` holds
+  only the gap beyond that.
 - **Fan-Kit band** `.krt-fankit-band/-logo/-trademark` — Star Citizen Fan Kit compliance at
   the end of the home `<main>`; logo unchanged, trademark notice ≥ 10 pt.
   Asset: `assets/made-by-the-community.png`.
