@@ -8,9 +8,9 @@ The **DAS KARTELL design system** — the visual source of truth for the *Profit
 the squadron-management app of the „DAS KARTELL" Star Citizen organisation. A dark, sci-fi
 „technical HUD" brand: house orange `#E77E23` on the blue-gray surfaces of das-kartell.org's
 Design 3.0 (canvas `#0D0F12`, boxes `#1A1E24`, tiles `#20252C`, bars `#14171C`), **Lato** as the
-single typeface (headlines bold + UPPERCASE), radii by role (boxes 10 px, tiles 8 px, controls
-6 px, inner elements 4 px), corner-bracket HUD frames, and a fixed department colour system whose
-values are prescribed and never altered.
+single typeface (headings bold in sentence case, box titles UPPERCASE), radii by role (boxes
+10 px, tiles 8 px, controls 6 px, inner elements 4 px), corner-bracket HUD frames, and a fixed
+department colour system whose values are prescribed and never altered.
 
 `README.md` is the source of truth for colours, typography and components; `SKILL.md` is the skill
 entry point. This repository is consumed by the `basetool` repo as a **git submodule** at

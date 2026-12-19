@@ -33,6 +33,8 @@
     --color-surface-input: #14171C;
     --color-control: #2F3640;
     --color-gray-2-text: #9AA1AB;
+    --color-link: #A8AEB7;
+    --surface-card: #20252C;
     --radius-sm: 4px;
     --radius-control: 6px;
     --radius-box: 10px;
@@ -41,6 +43,10 @@
     --color-success: #239E33;
     --color-warning: #FFD23F;
     --color-info: #355DDC;
+    --color-danger-text: #EA8C8C;
+    --color-success-text: #63B981;
+    --color-warning-text: #D6B23C;
+    --color-info-text: #7BACE7;
 
     --font-headline: 'Lato', sans-serif;
     --font-body: 'Lato', sans-serif;

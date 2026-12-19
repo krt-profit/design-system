@@ -13,8 +13,8 @@
   --color-bg-dark-gray: #1a1e24;
   --color-surface-input: #14171c;
   --color-control: #2f3640;
-  --color-control-hover: #353c48;
-  --color-count-badge: #2f394c;
+  --color-control-hover: #454e5a;
+  --color-count-badge: #3a424d;
   --color-dept-raumueberlegenheit: #37bbc0;
   --color-dept-forschung: #355ddc;
   --color-dept-sub-radar: #a3000a;
@@ -87,14 +87,17 @@
   --krt-item-class-stealth-text: #d9b5cb;
   --krt-item-class-competition: #449c80;
   --krt-item-class-competition-text: #91d2bc;
-  --color-danger-text: #ff7a70;
-  --color-info-text: #8fb2f5;
-  --color-success-text: #4ccb5c;
+  --color-danger-text: #ea8c8c;
+  --color-info-text: #7bace7;
+  --color-success-text: #63b981;
+  --color-warning-text: #d6b23c;
   --color-gray-2-text: #9aa1ab;
+  --color-text-strong: #eceef0;
+  --color-link: #a8aeb7;
   --action-primary: var(--color-primary);
   --action-emphasis: var(--color-primary);
   --action-neutral: var(--color-gray-2);
-  --data-fg: var(--color-white);
+  --data-fg: var(--color-text-strong);
   --surface-canvas: var(--color-canvas);
   --surface-panel: var(--color-gray-4);
   --surface-inset: var(--color-surface-input);
@@ -113,7 +116,7 @@
   --control-fg: var(--color-gray-1);
   --control-selected-bg: rgba(231, 126, 35, 0.26);
   --control-selected-border: var(--color-primary);
-  --control-selected-fg: var(--color-white);
+  --control-selected-fg: var(--color-text-strong);
   --color-danger-hover: #d41a25;
   --color-success-hover: #2ebc3d;
   --glow-primary: 0 0 5px rgba(231, 126, 35, 0.3);
@@ -185,9 +188,9 @@
   --z-toast: 9999;
   --z-confirm: 10000;
 }
-.headline-h1 { font-family: var(--font-headline); font-size: 2rem; font-weight: 700; letter-spacing: 0.05em; }
-.headline-h2 { font-family: var(--font-headline); font-size: 1.5rem; font-weight: 700; letter-spacing: 0.05em; }
-.headline-h3 { font-family: var(--font-headline); font-size: 1.17rem; font-weight: 700; letter-spacing: 0.05em; }
+.headline-h1 { font-family: var(--font-headline); font-size: 2rem; font-weight: 700; }
+.headline-h2 { font-family: var(--font-headline); font-size: 1.5rem; font-weight: 700; }
+.headline-h3 { font-family: var(--font-headline); font-size: 1.17rem; font-weight: 700; }
 .text-body { font-family: var(--font-body); font-size: 1rem; font-weight: 300; line-height: 1.5; }
 .text-sm { font-family: var(--font-body); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.05em; }
 .text-xs { font-family: var(--font-body); font-size: 0.8rem; font-weight: 700; }
