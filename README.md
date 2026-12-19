@@ -354,7 +354,9 @@ Specimens: `components/ActionHierarchy/preview.html`, `components/AddLine/previe
 - **Box title (Design 3.0).** `.card-head`, a leading `.card-title` and `.section-title` are a
   title bar: 0.8125 rem bold upper-case, 0.08 em tracking, `--color-title`, a `#2A3038` rule
   below and a 36 × 2 px orange mark at its left end.
-- **Headings (Design 3.0).** `h1`–`h6`, the page title included, are Lato Bold in Grau 1, in
+- **Headings (Design 3.0).** `h1`–`h6`, the page title and the titles of the dialog
+  (`.krt-modal-head h2`), the confirm dialog (`.krt-confirm-title`) and the toast
+  (`.notification-toast h4`) included, are Lato Bold in Grau 1, in
   sentence case and without tracking, as on das-kartell.org (the website's 600 is not in the Lato
   set; the browser takes Bold). Orange stays for actions and marks; box and section titles stay
   upper-case.
