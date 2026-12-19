@@ -1,0 +1,133 @@
+<!-- @dsCard group="Components" height=980 width=760 subtitle="Group bands: one tile per group with its fields, value lines with holders, the step meter and the empty choice" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+</style>
+</head>
+<body>
+  <p class="pv-label">Felder je Gruppe — Fortschritt im Kopf, Stufenanzeige unter einem erfassten Wert</p>
+  <section class="list-panel">
+    <div class="group-bands">
+      <section class="group-band" aria-labelledby="pv-band-crusader">
+        <div class="group-band__head">
+          <h2 class="group-band__name" id="pv-band-crusader">Crusader Security</h2>
+          <span class="chip chip--muted" title="1 von 2 Bereichen erfasst">1 / 2 erfasst</span>
+        </div>
+        <div class="group-band__body">
+          <div class="band-block">
+            <div class="band-block__top">
+              <label class="band-block__label" for="pv-security">Security</label>
+              <time class="band-block__meta" datetime="2026-12-14T17:30:00Z" title="Aktualisiert 14.12.2026 18:30">14.12.2026</time>
+            </div>
+            <select id="pv-security" class="select--placeholder">
+              <option value="">Nicht erfasst</option>
+              <option>Applicant</option>
+              <option>Junior Contractor</option>
+              <option>Contractor</option>
+              <option selected>Senior Contractor</option>
+              <option>Veteran Contractor</option>
+              <option>Master Contractor</option>
+              <option>Elite Security Contractor</option>
+            </select>
+            <span class="step-meter" role="img" aria-label="Stufe 4 von 7" title="Stufe 4 von 7"><span class="step-meter__step is-reached"></span><span class="step-meter__step is-reached"></span><span class="step-meter__step is-reached"></span><span class="step-meter__step is-reached"></span><span class="step-meter__step"></span><span class="step-meter__step"></span><span class="step-meter__step"></span></span>
+          </div>
+          <div class="band-block">
+            <div class="band-block__top">
+              <label class="band-block__label" for="pv-hauling">Hauling</label>
+            </div>
+            <select id="pv-hauling" class="select--placeholder">
+              <option value="" selected>Nicht erfasst</option>
+              <option>Trainee</option>
+              <option>Rookie</option>
+              <option>Junior</option>
+              <option>Member</option>
+              <option>Experienced</option>
+              <option>Senior</option>
+              <option>Master</option>
+            </select>
+          </div>
+        </div>
+      </section>
+      <section class="group-band" aria-labelledby="pv-band-bhg">
+        <div class="group-band__head">
+          <h2 class="group-band__name" id="pv-band-bhg">Bounty Hunters Guild</h2>
+          <span class="chip chip--success" title="1 von 1 Bereichen erfasst">1 / 1 erfasst</span>
+        </div>
+        <div class="group-band__body">
+          <div class="band-block">
+            <div class="band-block__top">
+              <label class="band-block__label" for="pv-bounty">Bounty Hunting</label>
+              <time class="band-block__meta" datetime="2026-12-02T09:05:00Z" title="Aktualisiert 02.12.2026 10:05">02.12.2026</time>
+            </div>
+            <select id="pv-bounty" class="select--placeholder">
+              <option value="">Nicht erfasst</option>
+              <option>Applicant</option>
+              <option selected>Probationary Guild Member</option>
+              <option>Junior Guild Member</option>
+              <option>Guild Member</option>
+              <option>Senior Guild Member</option>
+              <option>Veteran Guild Member</option>
+              <option>Guild Steward</option>
+            </select>
+            <span class="step-meter" role="img" aria-label="Stufe 2 von 7" title="Stufe 2 von 7"><span class="step-meter__step is-reached"></span><span class="step-meter__step is-reached"></span><span class="step-meter__step"></span><span class="step-meter__step"></span><span class="step-meter__step"></span><span class="step-meter__step"></span><span class="step-meter__step"></span></span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <p class="pv-label">Wertezeilen je Block — höchste Stufe zuerst, die ersten vier Träger, der Rest hinter „+ n weitere“</p>
+  <section class="list-panel">
+    <div class="group-bands" style="--band-min: 20rem">
+      <section class="group-band" aria-labelledby="pv-band-unit">
+        <div class="group-band__head">
+          <h2 class="group-band__name" id="pv-band-unit">Covalex Shipping</h2>
+        </div>
+        <div class="group-band__body">
+          <div class="band-block">
+            <span class="band-block__label">Courier</span>
+            <ul class="band-lines">
+              <li class="band-line">
+                <div class="band-line__top">
+                  <span class="band-line__value">Sr. Runner</span>
+                  <span class="count-badge count-badge--sm" title="6 Mitglieder">6</span>
+                </div>
+                <span class="step-meter" role="img" aria-label="Stufe 4 von 4" title="Stufe 4 von 4"><span class="step-meter__step is-reached"></span><span class="step-meter__step is-reached"></span><span class="step-meter__step is-reached"></span><span class="step-meter__step is-reached"></span></span>
+                <div class="chip-line"><span class="chip">Ada</span><span class="chip">Bob</span><span class="chip">Cy</span><span class="chip">Dee</span><button type="button" class="chip chip--primary chip-more" aria-expanded="true" aria-controls="pv-more-0">Weniger anzeigen</button></div>
+                <div class="chip-line" id="pv-more-0"><span class="chip">Eve</span><span class="chip chip--external" title="Über die Ruf-Freigabe sichtbar, kein Mitglied der gewählten Einheit.">Zoe<span class="visually-hidden"> (kein Einheitsmitglied)</span></span></div>
+              </li>
+              <li class="band-line">
+                <div class="band-line__top">
+                  <span class="band-line__value">Runner</span>
+                  <span class="count-badge count-badge--sm" title="5 Mitglieder">5</span>
+                </div>
+                <span class="step-meter" role="img" aria-label="Stufe 3 von 4" title="Stufe 3 von 4"><span class="step-meter__step is-reached"></span><span class="step-meter__step is-reached"></span><span class="step-meter__step is-reached"></span><span class="step-meter__step"></span></span>
+                <div class="chip-line"><span class="chip">Gus</span><span class="chip">Hal</span><span class="chip">Ivy</span><span class="chip">Jo</span><button type="button" class="chip chip--primary chip-more" aria-expanded="false" aria-controls="pv-more-1">+ 1 weitere</button></div>
+                <div class="chip-line" id="pv-more-1" hidden><span class="chip">Kim</span></div>
+              </li>
+            </ul>
+          </div>
+          <div class="band-block">
+            <span class="band-block__label">Standing</span>
+            <ul class="band-lines">
+              <li class="band-line">
+                <div class="band-line__top">
+                  <span class="band-line__value">Liked</span>
+                  <span class="count-badge count-badge--sm" title="2 Mitglieder">2</span>
+                </div>
+                <span class="step-meter" role="img" aria-label="Stufe 4 von 5" title="Stufe 4 von 5"><span class="step-meter__step is-reached"></span><span class="step-meter__step is-reached"></span><span class="step-meter__step is-reached"></span><span class="step-meter__step is-reached"></span><span class="step-meter__step"></span></span>
+                <div class="chip-line"><span class="chip">Lu</span><span class="chip">Max</span></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+  <p class="pv-mono">.group-bands › section.group-band (Kachel, aria-labelledby) › .group-band__head (h2.group-band__name + ein .chip „x / y erfasst“, muted → success) + .group-band__body (auto-fill, --band-min 15rem). .band-block › .band-block__top (label.band-block__label + .band-block__meta: Datum, Zeitstempel im title) + Steuerelement + .step-meter. ul.band-lines › li.band-line › .band-line__top (.band-line__value + .count-badge--sm) + .step-meter + .chip-line (vier + .chip-more) + versteckte .chip-line. .step-meter › .step-meter__step(.is-reached), role="img" „Stufe x von y“, nur für gesetzte Werte. select.select--placeholder: leere Option kursiv in Grau 2. ≤ 1024 px Kopf über dem Körper, ≤ 768 px Abstände --space-3.</p>
+</body>
+</html>

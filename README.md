@@ -442,7 +442,9 @@ on the server. Specimens: `components/AppHeader`, `components/NavDrawer`, `compo
 ### List table
 
 Every list page renders `.card.card--flush > table.data-table.data-table--stack` (REQ-UI-027
-rule 6). Specimens: `components/DataTable`, `components/DataTableStack`.
+rule 6). Specimens: `components/DataTable`, `components/DataTableStack`. A list whose items fall
+into named groups, each with its own small set of fields (the standings of one faction), uses
+group bands instead (see *Group bands*).
 
 - Rows ≥ 56 px (`.data-table--compact` 44 px). The first column is an `a.row-link` with
   `.cell-title` (bright bold) and `.cell-sub` (muted, `--fs-xs`) — the whole row is the link and
@@ -647,6 +649,45 @@ Blocks a card or a dialog sets into itself. Each is a tile of the surface ladder
 
 Specimen of both: `components/DialogTiles/preview.html`.
 
+### Group bands (one tile per group)
+
+A list of named groups, each holding its own few fields or values (the factions of the reputation
+page and their standings), inside the list's box (a `.list-panel` or a `.card.card--flush`), in
+place of its table. Use it where a table would repeat the group's name on every row, so the eye
+could not tell where one group ends.
+
+- **Bands** `.group-bands` > `section.group-band` (`aria-labelledby` its name) — one tile per
+  group (`--surface-card`, hairline frame, `--radius-tile`), `--space-2` apart. On the mouse
+  classes the head is a column on the left (11–15rem) and the body fills the rest; **≤ 1024 px**
+  the head is one line above the body, the name left and its chip right.
+- **Head** `.group-band__head` — the group's name as an `h2.group-band__name` (bright bold,
+  `--fs-body`, never truncated) and, where the group has a state of its own, one `.chip` under the
+  name: how many of its fields are filled („2 / 4 erfasst", `.chip--muted`, `.chip--success` once
+  all are). No chip where the group has no such state.
+- **Body** `.group-band__body` — an auto-fill grid of the group's blocks, 15rem minimum; a page
+  widens it with `--band-min` on the bands when its blocks carry more. A group with fewer blocks
+  keeps the same tracks, so the fields of all bands line up in columns.
+- **Field block** `.band-block` — one field of the group: `.band-block__top` with the
+  `label.band-block__label` (muted bold, `for` its control) and, at the right end, a muted
+  `--fs-xs` `.band-block__meta` (when it was last changed: the date, the full time stamp in its
+  `title`); then the control at full width, then an optional step meter. The label line wraps
+  before the meta reaches into the label.
+- **Value lines** `ul.band-lines` > `li.band-line` — a read-only block lists values instead of a
+  control (who holds which standing): a `.band-block__label` span names the block, then one line
+  per value, highest first, a hairline between lines. A line holds `.band-line__top` — the value
+  as `.band-line__value` (bright bold) and its count as a `.count-badge.count-badge--sm` — then
+  its step meter and a `.chip-line` of holders, which ends in the `.chip-more` toggle when more
+  holders are hidden; the hidden ones follow in a second `.chip-line` with `hidden`.
+- **Step meter** `.step-meter` > `.step-meter__step` (`.is-reached`) — where a value sits on a
+  fixed ladder of steps: one segment per step, 3 px high, 2 px apart, house orange up to the
+  reached step, Grau 3 beyond. It is the stepped sibling of the continuous `.tree-gauge`. It carries
+  `role="img"` and an `aria-label` / `title` „Stufe 3 von 7", and shows only for a value that is
+  set: an empty field has no meter rather than an empty one.
+- **≤ 768 px** the padding around the bands and inside each band shrinks to `--space-3`; the
+  blocks stack.
+
+Specimen: `components/GroupBands/preview.html`.
+
 ### Einsatz overview
 
 The participant-facing overview of an Einsatz, readable in ~10 s:
@@ -687,6 +728,10 @@ Specimens: `components/KpiCard/preview.html`, `components/BankPatterns/preview.h
   wraps under the chips when they fill it; with nothing chosen it stands alone. The chips are
   values, not filters, so they are `.chip--data`, never the orange `.filter-chip`. Adding or
   removing a value updates the chips in place. Specimen: `components/ChipPicker/preview.html`.
+- **Empty choice** `select.select--placeholder` — a select whose empty option (`value=""`) means
+  „no value yet" („Nicht erfasst") shows that option like an input's placeholder while it is
+  chosen: Grau 2 text, italic. The open list keeps every option upright in Grau 1. A select whose
+  empty option is a real choice („Alle") stays without the class.
 - **Number inputs** keep their up/down buttons as a separate block: `--space-2` (8 px) gap
   between the value and the buttons, a Grau-2 divider, buttons 1.5rem wide, orange on hover.
   The value never touches the buttons. Firefox shows no spinner (arrow keys still work).
