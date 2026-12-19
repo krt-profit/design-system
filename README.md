@@ -23,13 +23,13 @@ only typeface, the surfaces and radii of the website's **Design 3.0** (boxes 10 
   `messages_en.properties`, Keycloak theme in `keycloak-theme/krt-theme/`. Navigation rules:
   `docs/specs/ui-design-system.md` REQ-UI-026 / REQ-UI-032, page patterns REQ-UI-027.
 - **GitHub — `krt-profit/design-system`** · this project.
-- **das-kartell.org — Design 3.0** (WoltLab style „Das Kartell - 3.0", individual CSS
-  „Entwurf 4", status 11.11.2026, test forum only and awaiting sign-off by the
-  Organisationsleitung). Surfaces, text colours, border, box/tile/control radii, the box title
-  with its 36 px orange mark, tinted labels and the tile hover come from its style colour set
-  (ACP) and section 10 of its individual CSS; the values are copied, not measured. Until the
-  sign-off the live forum still runs style 2.0. Never derive colours from screenshots: with
-  Windows HDR on, the Snipping Tool lifts dark grays and the orange.
+- **das-kartell.org — Design 3.0** (WoltLab style „Das Kartell - 3.0", live on the forum; its
+  documentation stands at „Entwurf 6", status 12.11.2026, and the live individual CSS goes beyond
+  it in places). Surfaces, text colours, border, box/tile/control radii, the box title with its
+  36 px orange mark, the label hues, notices, the button hover, text fields, form labels, the
+  count badge, links and headings were measured on the live forum on 19.12.2026 (computed styles
+  and the served stylesheet), not copied from the documentation. Never derive colours from
+  screenshots: with Windows HDR on, the Snipping Tool lifts dark grays and the orange.
 - **Corporate Design Manual V2** (`uploads/KRT_Styleguide_V2.pdf`, *Restricted —
   internal use only*). Authoritative for the logo, the typeface and the
   **Bereichsfarben** (department colors).
@@ -64,11 +64,11 @@ All values live in [`tokens.json`](tokens.json) → [`tokens.css`](tokens.css).
 
 | Role | Token | Hex | Use |
 | :-- | :-- | :-- | :-- |
-| Hausfarbe (house orange) | `--color-primary` | `#E77E23` | CTA fill, headings, links, focus, HUD brackets, 2 px header/table rule; the same orange the website uses |
+| Hausfarbe (house orange) | `--color-primary` | `#E77E23` | CTA fill, focus, HUD brackets, box-title mark, 2 px header/table rule, standalone links, link hover; the same orange the website uses |
 | Zierfarbe hell | `--color-accent-light` | `#EEB64B` | hover of every orange element; orange-family text on control fills |
 | Zierfarbe dunkel | `--color-accent-dark` | `#C45C00` | admin-mode chrome, deep accents (not as text) |
 | Schwarz | `--color-bg-black` | `#000000` | text on orange (7.4 : 1) and on the light department fills, shadows — **not** a page background |
-| Weiß | `--color-white` | `#FFFFFF` | data values, selected-control text, text on dark fills |
+| Weiß | `--color-white` | `#FFFFFF` | text on coloured fills (danger/success buttons, filled department tags) and on the hovered control, the focus ring on the orange CTA |
 
 **Text on orange is always dark.** White on `#E77E23` reaches only 2.8 : 1 and is not allowed.
 
@@ -79,20 +79,22 @@ From the Design 3.0 style colour set (ACP, RGB in brackets).
 | Role | Token | Hex | Use |
 | :-- | :-- | :-- | :-- |
 | Canvas | `--color-canvas` → `--surface-canvas` | `#0D0F12` (13,15,18) | page background, page head |
-| Leiste (bar) | `--color-surface-input` → `--surface-bar`, `--surface-inset` | `#14171C` (20,23,28) | header, footer, drawer, tab bar, table head, input fields; the sunken third level |
+| Leiste (bar) | `--color-surface-input` → `--surface-bar`, `--surface-inset` | `#14171C` (20,23,28) | header, footer, drawer, tab bar, table head, the fill of text fields and selects; the sunken third level |
 | Box (Grau 4) | `--color-gray-4` / `--color-bg-dark-gray` → `--surface-panel` | `#1A1E24` (26,30,36) | cards, tables, `.list-panel`, modals, toasts |
 | Kachel (tile) | `--surface-card` | `#20252C` | a tile inside a box: `.card--inset`, KPI tiles, list tiles |
 | Kachel-Hover | `--surface-card-hover` → `--table-row-hover` | `#272D35` | tile hover; row hover of a table on a box |
-| Control | `--color-control` → `--control-bg` | `#2F3640` (47,54,64) | resting fill of every non-CTA control |
-| Control hover | `--color-control-hover` → `--control-bg-hover` | `#353C48` | hover fill of controls (control × 1.12, the 3.0 button hover) |
+| Control | `--color-control` → `--control-bg` | `#2F3640` (47,54,64) | resting fill of every non-CTA button-like control |
+| Control hover | `--color-control-hover` → `--control-bg-hover` | `#454E5A` | hover fill of non-CTA buttons and segments, with white text (the 3.0 button hover) |
 | Tabellen-Zebra | `--table-stripe-bg` | `#1E2329` | every second visible row of a table on a box |
 | Zebra / Hover auf Kachel | `--table-stripe-tile` / `--table-row-hover-tile` | `#242930` / `#2C323A` | the same for a table that sits on a tile |
 | Rahmen (Grau 3) | `--color-gray-3` → `--surface-raised` | `#2A3038` (42,48,56) | box and tile frames, row dividers, title rules; `.btn-secondary` fill |
 | Control-Rand (Grau 2) | `--color-gray-2` → `--control-border` | `#8F9399` | border of every control (5.4 : 1 on a box, 4.0 : 1 on a control fill), scrollbar thumb, status dots |
-| Zähler-Badge | `--color-count-badge` | `#2F394C` | title counter `.count-badge`, white digits 11.6 : 1 |
-| Text (Grau 1) | `--color-gray-1` | `#D7DADE` (215,218,222) | body text, labels, table text |
+| Zähler-Badge | `--color-count-badge` | `#3A424D` | title counter `.count-badge`, digits `#ECEEF0` 8.7 : 1 |
+| Text (Grau 1) | `--color-gray-1` | `#D7DADE` (215,218,222) | body text, headings, table text, option labels |
 | Box-Titel | `--color-title` | `#C9CED5` | upper-case box and section titles |
-| Gedämpfter Text | `--color-gray-2-text` | `#9AA1AB` (154,161,171) | hints, placeholders, field caps, units, inactive tabs |
+| Gedämpfter Text | `--color-gray-2-text` | `#9AA1AB` (154,161,171) | form labels, hints, placeholders, field caps, units, inactive tabs |
+| Helle Schrift | `--color-text-strong` → `--data-fg` | `#ECEEF0` | data and KPI values, active navigation and tabs, selected-control text, count digits (3.0 `--krt-text-100`) |
+| Link im Fließtext | `--color-link` | `#A8AEB7` (168,174,183) | links in running text, always underlined; orange on hover |
 
 Contrast of the text tokens:
 
@@ -100,18 +102,33 @@ Contrast of the text tokens:
 | :-- | --: | --: | --: | --: | --: |
 | `#D7DADE` text | 13.7 | 12.8 | 11.9 | 11.0 | 8.7 |
 | `#9AA1AB` muted | 7.4 | 6.9 | 6.4 | 5.9 | 4.7 |
-| `#FFFFFF` data | 19.2 | 18.0 | 16.7 | 15.4 | 12.2 |
+| `#ECEEF0` strong | 16.5 | 15.4 | 14.4 | 13.3 | 10.5 |
+| `#A8AEB7` link | 8.6 | 8.0 | 7.5 | 6.9 | 5.5 |
 | `#E77E23` orange | 6.8 | 6.3 | 5.9 | 5.4 | 4.3 (bold/large only; small text takes `--color-accent-light`, 6.6) |
 
-Muted text is not used on the control-hover fill (4.3 : 1) — hovered controls switch
-their text to Grau 1 or white.
+Muted text is not used on the control-hover fill (3.2 : 1) — hovered buttons and segments
+switch their text to white (8.4 : 1).
 
-**Deliberate departures from Design 3.0.** The website draws controls without a visible
-frame (fill `#2F3640` on a box is 1.4 : 1); the Basetool keeps the `#8F9399` control border,
-because its many inputs need 3 : 1 (WCAG 1.4.11). The website's tinted label style is used for
-status labels with the Basetool text tints; department tags stay filled, because Sub-Radar,
-Forschung and Marinekorps fall to 2.0–2.7 : 1 as tinted text. Navigation and the HUD corner
-brackets stay Basetool-specific.
+**Deliberate departures from Design 3.0.**
+
+- **Control border.** The website draws buttons without a visible frame (fill `#2F3640` on a
+  box is 1.4 : 1) and text fields with a `#3A424D` border (1.65 : 1 on a box); the Basetool
+  keeps the `#8F9399` control border, because its many inputs need 3 : 1 (WCAG 1.4.11).
+- **Text on orange stays dark.** The website's light text on orange buttons reaches 2.4 : 1,
+  white on orange 2.9 : 1.
+- **Links in running text are underlined.** The website's link gray is only 1.6 : 1 against the
+  body text and needs a second cue (WCAG 1.4.1).
+- **Lato** stays the one typeface (Corporate Design Manual); the website renders in the system
+  font.
+- **Upper case** stays on buttons, box and section titles, table heads and navigation; the
+  website sets its buttons in sentence case.
+- **Page surface.** On wide screens the website sets its content in a centred `#14171C`
+  container with a frame, a large soft shadow and a gradient behind it; the Basetool keeps the
+  flat `#0D0F12` canvas (the ACP page value) across the full width for its navigation and tables.
+- **Department tags stay filled**, because Sub-Radar, Forschung and Marinekorps fall to
+  2.0–2.7 : 1 as tinted text. Navigation stays Basetool-specific; the HUD corner brackets are the
+  Basetool's frame mark (the website uses corner brackets only around the image of its
+  alert-status notice).
 
 ### Bereichsfarben (departments)
 
@@ -135,10 +152,12 @@ to Raumüberlegenheit / Forschung / Marinekorps.
 
 ### Status
 
-Fills and borders reuse the department values: danger `#A3000A`, success `#239E33`,
-warning `#FFD23F`, info `#355DDC`. **As text** use the text tints:
-`--color-danger-text` `#FF7A70`, `--color-success-text` `#4CCB5C`,
-`--color-info-text` `#8FB2F5` (all ≥ 6.5 : 1 on a box, ≥ 6.0 : 1 on a tile).
+Fills reuse the department values: danger `#A3000A` (`.btn-danger`), success `#239E33`
+(`.btn-success`, meters, status dots), warning `#FFD23F`, info `#355DDC`. **As text, label tint
+and notice stripe** use the Design 3.0 label hues, tuned to one lightness:
+`--color-success-text` `#63B981`, `--color-info-text` `#7BACE7`, `--color-danger-text` `#EA8C8C`,
+`--color-warning-text` `#D6B23C` (6.9–8.2 : 1 on a box, 6.3–7.6 : 1 on a tile, ≥ 5.0 : 1 on their
+own 14 % tint).
 
 ### Planet-system tints
 
@@ -222,13 +241,15 @@ Specimen: `components/SurfaceLadder/preview.html`.
 
 **Rule 2 — every control has a fill and a visible border.** `--control-bg` `#2F3640`,
 `--control-border` `#8F9399` (5.4 : 1 on a box, 5.8 : 1 on the bar), text
-`--control-fg` = Grau 1. Applies to `.btn-ghost`, `.btn-quiet-danger`, inputs/selects,
-checkbox/radio, pagination, `.chip-select`, `.krt-segmented`, `.krt-switch`. The
-frame colour `#2A3038` is decoration only (rows, box frames), never a control border.
+`--control-fg` = Grau 1. Applies to `.btn-ghost`, `.btn-quiet-danger`, checkbox/radio,
+pagination, `.chip-select`, `.krt-segmented`, `.krt-switch`. Text fields and selects sink into
+the bar fill `--surface-inset` `#14171C` (as on das-kartell.org) and keep the same border. A
+hovered button or segment fills to `--control-bg-hover` `#454E5A` with white text. The frame
+colour `#2A3038` is decoration only (rows, box frames), never a control border.
 
 **Rule 3 — selection is not a CTA.** A selected segment/view is never filled orange.
 Selected = `--control-selected-bg` (orange tint) + orange border + 3 px orange underline
-+ white bold text. The underline is the color-independent cue.
++ bright bold text (`--control-selected-fg`). The underline is the color-independent cue.
 
 **Rule 4 — muted text is `--color-gray-2-text`.** Grau 2 is a border color, never text.
 
@@ -261,7 +282,7 @@ List-page building blocks (`krt-components.css`, block „LIST PAGE"):
 | Class | Purpose |
 | :-- | :-- |
 | `.page-head` (`__main`) + `.page-eyebrow` · `.page-title` · `.page-actions` | page head: area (or back link), title with favourite star / start-page toggle / count, one CTA; `.tab-nav` follows (see Navigation) |
-| `.count-badge` | total next to the title — filled `#2F394C`, white digits |
+| `.count-badge` | total next to the title — filled `#3A424D`, digits `#ECEEF0` |
 | `.list-panel` (`__toolbar`, `__search`, `__chips`, `__footer`) | working surface grouping toolbar, table, footer |
 | `.card.card--flush > table.data-table.data-table--stack` | the list table of every list page (see List table) |
 | `.krt-segmented` (`__item`, `__count`) | period/status/view switch; active via `aria-current` / `aria-pressed` / `aria-checked` |
@@ -283,7 +304,7 @@ Specimens: [`components/ListPanel/preview.html`](components/ListPanel/preview.ht
 ## Action hierarchy
 
 **The filled orange accent marks the ONE primary action per context.** Orange is for
-**action + identity** (logo, headings) — never for plain data values or every label.
+**action + identity** (logo, focus, marks) — never for headings, plain data values or every label.
 
 | Class | Look | Use |
 | :-- | :-- | :-- |
@@ -309,10 +330,13 @@ Specimens: [`components/ListPanel/preview.html`](components/ListPanel/preview.ht
 - **A button or field error that shows only in some states** (a retry, an undo, a step-dependent
   action, a validation message) is hidden with the `hidden` attribute, which `.btn[hidden]` (in
   every variant) and `.field-error[hidden]` honour; a page adds no rule of its own for it.
-- **Form labels are neutral** (`--color-gray-1`); the input values are the brightest thing in a form.
+- **Form labels are muted** (`--color-gray-2-text`, as on das-kartell.org); the input values are
+  the brightest thing in a form. A label that wraps a checkbox or radio names an option and stays
+  Grau 1.
 - **Panel headers** use `.panel-header`: bar fill, one orange left bar, light heading;
   orange only for the chevron and the active state.
-- **Data values** (names, frequencies, IDs) use `.data-value` — white on a bar chip.
+- **Data values** (names, frequencies, IDs) use `.data-value` — `--data-fg` `#ECEEF0` on a bar
+  chip.
 - Named tokens: `--action-primary`, `--action-emphasis`, `--action-neutral`, `--data-fg`.
 
 Specimens: `components/ActionHierarchy/preview.html`, `components/AddLine/preview.html`.
@@ -329,16 +353,23 @@ Specimens: `components/ActionHierarchy/preview.html`, `components/AddLine/previe
   `.kv-list`, `.section-title`.
 - **Box title (Design 3.0).** `.card-head`, a leading `.card-title` and `.section-title` are a
   title bar: 0.8125 rem bold upper-case, 0.08 em tracking, `--color-title`, a `#2A3038` rule
-  below and a 36 × 2 px orange mark at its left end. Page titles (`h1`) stay orange.
-- **Status labels (Design 3.0).** `.status-pill` and `.status-badge` show their colour as
-  text, a 38 % frame and a 14 % fill (`color-mix` with `currentColor`); the text uses the
-  Basetool text tints (`#8FB2F5`, `#4CCB5C`, `#FF7A70`; on the tinted fill ≥ 5.2 : 1 on a box,
-  ≥ 4.8 : 1 on a tile). Alerts (`.alert` + `-success`, `-warning`, `-danger` or `-info`) carry a
-  1 px tinted frame on an 8 px tile instead of the 4 px left bar; a page shows them below its page
-  head and the tabs after it.
+  below and a 36 × 2 px orange mark at its left end.
+- **Headings (Design 3.0).** `h1`–`h6`, the page title included, are Lato Bold in Grau 1, in
+  sentence case and without tracking, as on das-kartell.org (the website's 600 is not in the Lato
+  set; the browser takes Bold). Orange stays for actions and marks; box and section titles stay
+  upper-case.
+- **Status labels (Design 3.0).** `.status-pill`, `.status-badge` and the status chips show
+  their colour as text, a 38 % frame and a 14 % fill (`color-mix` with `currentColor`); the text
+  uses the label hues (`#63B981`, `#7BACE7`, `#EA8C8C`, `#D6B23C`; on the tinted fill ≥ 5.4 : 1
+  on a box, ≥ 5.0 : 1 on a tile).
+- **Alerts (Design 3.0 notices).** `.alert` + `-success`, `-warning`, `-danger` or `-info` is a
+  tile `#20252C` with a 1 px `#2A3038` frame, a 4 px stripe in the status hue on the left
+  (≥ 6.3 : 1 on the tile) and Grau 1 text, 8 px radius; a bare `.alert` has no stripe colour of
+  its own. A page shows alerts below its page head and the tabs after it.
 - **`.chip`** — inline data label (order kind, quality, claim, count), 4 px radius. Tone
-  variants `--primary/--success/--danger/--warning/--info/--muted` (border + text take
-  the hue, faint tint fill), plus `--data` for "key: value" chips (`ALP: 1,200 SCU`). A chip
+  variants `--primary/--success/--danger/--warning/--info/--muted`; the status tones follow the
+  status-label style above, `--primary` is accent text in an orange frame on an orange tint, and
+  `--data` is for "key: value" chips (`ALP: 1,200 SCU`). A chip
   that shows only in some states is hidden with the `hidden` attribute, which `.chip[hidden]`
   honours in every tone and as `--data`; a page adds no rule of its own for it.
 - **Source mark on a data chip.** A `.chip--data` that names a related item can say where the
@@ -372,7 +403,7 @@ on the server. Specimens: `components/AppHeader`, `components/NavDrawer`, `compo
   Handel (`swap`), Staffel (`users`), + Kartellbank (`bank`) for bank staff; ~9 links, sibling
   pages are tabs of one page. Group heads upper-case 0.7 rem / 0.12 em with a 16 px icon, links in
   normal case (Lato 400, 0.9 rem) — an approved exception to „navigation is upper-case". Current
-  page: `.nav-link.is-active` + `aria-current="page"` (bar fill, white bold, 3 px inset orange
+  page: `.nav-link.is-active` + `aria-current="page"` (bar fill, bright bold, 3 px inset orange
   bar); its group is always open (`.nav-group.is-active`, orange head).
 - **Favourites** (star `.nav-star` in the page head, max 12) form the top group; one the active
   unit does not offer is `.is-unavailable` with „In … nicht verfügbar". **„Anpassen"**
@@ -412,7 +443,7 @@ Every list page renders `.card.card--flush > table.data-table.data-table--stack`
 rule 6). Specimens: `components/DataTable`, `components/DataTableStack`.
 
 - Rows ≥ 56 px (`.data-table--compact` 44 px). The first column is an `a.row-link` with
-  `.cell-title` (white bold) and `.cell-sub` (muted, `--fs-xs`) — the whole row is the link and
+  `.cell-title` (bright bold) and `.cell-sub` (muted, `--fs-xs`) — the whole row is the link and
   shows the focus ring; numbers `.num`, status `.cell-status`, actions `.cell-actions`
   (`.btn-xs` ghost / success / quiet-danger, never `.btn--cta`), a `.row-chevron` at the end; no
   column holding only „Öffnen".
@@ -552,7 +583,7 @@ Specimen: `components/HerkunftPicker/preview.html`.
 
 ### Mission page (tabs, modal, assign board)
 
-- **`.tab-nav` / `.tab` / `.tab-count`** — page tabs on the bar surface (active = white +
+- **`.tab-nav` / `.tab` / `.tab-count`** — page tabs on the bar surface (active = bright +
   3 px orange underline; `role="tablist"`, arrow keys, `?tab=` / `#tab=` deeplink) and
   **`.facts-bar`** — quick-fact strip under a sticky page head. Specimen: `components/TabNav/preview.html`.
 - **`.krt-modal*`** — modal on the panel surface (orange top edge + HUD corner brackets on a
@@ -599,7 +630,7 @@ Blocks a card or a dialog sets into itself. Each is a tile of the surface ladder
   reaches past the tile. Specimen: `components/DiffBox/preview.html`.
 - **Choice tiles** `.choice-list` / `.choice-tile` — a list in a dialog whose items each need one
   decision (entries of an import that look like loaners). A tile holds `.choice-tile__name` — a
-  white bold `.choice-tile__title` over a muted `--fs-xs` `.choice-tile__sub` that says why the
+  bright bold `.choice-tile__title` over a muted `--fs-xs` `.choice-tile__sub` that says why the
   item is listed — and then the decision: a `.krt-segmented` of radios with the safe choice checked
   (it wraps inside the tile instead of scrolling), or one `.btn-xs` action (`.btn-quiet-danger`
   with `trash` for a deletion). The control moves under the name when the dialog is narrow. Each
@@ -608,7 +639,7 @@ Blocks a card or a dialog sets into itself. Each is a tile of the surface ladder
   action.
 - **Help card** `.card.card--inset.help-card` — the advice a dialog gives before the user acts
   (the export settings an import needs), below the dialog's lead sentence: a `.help-card__title`
-  (white bold, the `info` icon left of the text) and a `ul.help-card__list` in `--fs-sm`. It is
+  (bright bold, the `info` icon left of the text) and a `ul.help-card__list` in `--fs-sm`. It is
   advice, not a status: no tint and no alert frame. A warning about the user's data goes into an
   `.alert` instead.
 
@@ -685,7 +716,7 @@ Specimens: `components/KpiCard/preview.html`, `components/BankPatterns/preview.h
   Specimen: `components/MarkdownContent/preview.html`.
 - **Status banner** `.krt-maintenance-banner` (`__text`, `__reload`) — one fixed notice centred
   under the header on the topmost layer, so it stays above an open dialog; `role="status"`. It is an
-  alert in shape (1 px tinted frame, 15 % tint on the box surface, 8 px tile radius) with a plain dark
+  alert in shape (tile, `#2A3038` frame, 4 px stripe in the state's hue, 8 px radius) with a plain dark
   separation shadow like the live-sync pill, sentence-case text and a ghost icon-only close. Its
   `data-state` picks the tint: `down` warning with the `warning` icon (the tool is unreachable,
   input stays), `back` success without an icon (it answers again, hides itself), `updated` info with
@@ -778,8 +809,9 @@ Specimens: `components/IconSet/preview.html`, `components/Iconography/preview.ht
   - 500 → *"System Malfunction — Critical system failure detected. Technical personnel notified."*
   - Error CTA: *"Return to Base."*
 - **Person.** Addresses the user as **you**. Confirmations are matter-of-fact: *"Ship successfully added."*
-- **Casing.** Labels, table headers, nav, buttons and headings are **UPPERCASE**; sentence
-  case for body/help text. Status enums: `PLANNED`, `ACTIVE`, `COMPLETED`, `CANCELLED`.
+- **Casing.** Buttons, box and section titles, table headers, small field caps and nav group
+  heads are **UPPERCASE**; headings (`h1`–`h6`), form labels and body/help text use sentence
+  case. Status enums: `PLANNED`, `ACTIVE`, `COMPLETED`, `CANCELLED`.
 - **Buttons.** Imperative verbs. Destructive actions always confirm ("Really delete ship?").
 - **Bilingual & domain-loaded.** German is primary; Staffel, Spezialkommando/SK, Auftrag,
   Raffinerie, Lager keep their German names. Star Citizen jargon is assumed (SCU, UEX, LTI).
@@ -792,30 +824,36 @@ Specimens: `components/IconSet/preview.html`, `components/Iconography/preview.ht
 ## Visual foundations
 
 - **Palette.** `#0D0F12` canvas, `#1A1E24` boxes, `#20252C` tiles, `#14171C` bars, text
-  `#D7DADE`. One accent — house orange `#E77E23` — for headings, links, focus and the primary
-  action.
+  `#D7DADE`. One accent — house orange `#E77E23` — for the primary action, focus, standalone
+  links and the box-title mark; headings are Grau 1, links in running text gray and underlined.
   Department/semantic hues appear only as tags, row tints and status.
-- **Type.** One typeface: **Lato**. Headlines uppercase, bold 700/900, tracking `0.05em`,
-  orange. Body Lato Light 300, Bold 700 for emphasis/labels, Grau 1.
+- **Type.** One typeface: **Lato**. Headings bold 700 in Grau 1, sentence case, no tracking.
+  Body Lato Light 300, Bold 700 for emphasis/labels, Grau 1.
 - **Backgrounds.** Flat canvas; no photographic heroes in-app. Optional technical markers:
   a faint orange 24 px HUD grid, a soft radial orange bloom (login). The `.greeting`
   banner fades panel → transparent; gradients are otherwise avoided.
 - **Containers.** `.list-panel` / `.card` are boxes (`#1A1E24`, `#2A3038` frame, 10 px), tiles
   inside them `#20252C` at 8 px, box titles a title bar with a 36 px orange mark (Design 3.0).
   The signature **`.hud-box`** keeps its two diagonal orange corner brackets (top-left,
-  bottom-right, 18 px, following the rounded corner) — a Basetool mark the website does not have.
+  bottom-right, 18 px, following the rounded corner) — the Basetool's frame mark; the website
+  uses corner brackets only around the image of its alert-status notice.
 - **Radius.** 10 px boxes, 8 px tiles, 6 px controls, 4 px inner elements (see Rule 5); pills
   only for squadron badges and the bell; circles for radio and dots; square table cells and
   accent bars.
 - **Borders.** Frames and dividers `1px #2A3038`; control borders `1px #8F9399`; accent
   borders `1px #E77E23`; table heads and the page header on a **2 px orange** rule; box titles
-  on a `#2A3038` rule with a 36 × 2 px orange mark; alerts and status labels with a tinted
-  1 px frame.
+  on a `#2A3038` rule with a 36 × 2 px orange mark; status labels with a tinted 1 px frame;
+  alerts with a `#2A3038` frame and a 4 px stripe in the status hue on the left.
 - **Elevation.** No soft drop shadows for depth. The only glow is the orange bloom —
   `--glow-primary` (focus, CTA) and `--glow-primary-lg` (toasts, modals). Drawers and
   dropdowns use plain dark shadows for separation.
-- **Hover.** Orange elements lighten to `#EEB64B`; controls fill to `#353C48`; tiles and
-  table rows on a box fill to `#272D35` (on a tile `#2C323A`); navigation links turn orange.
+- **Hover.** Orange elements lighten to `#EEB64B`; non-CTA buttons and segments fill to
+  `#454E5A` with white text; tiles and table rows on a box fill to `#272D35` (on a tile
+  `#2C323A`); navigation links and links in running text turn orange.
+- **Links.** A link in running text (a paragraph, hint, alert or rendered Markdown) is
+  `--color-link` `#A8AEB7` and underlined, orange on hover; the underline is the cue that colour
+  alone cannot give (1.6 : 1 against Grau 1). Standalone links, navigation and row links keep
+  their component style.
 - **Focus.** `:focus-visible` → 2 px orange outline, 2 px offset (white on the orange CTA).
 - **Motion.** `0.2s` color/background transitions; sidebar drawer `0.4s
   cubic-bezier(0.4,0,0.2,1)`; toast translate + fade `0.5s`. No bounces or parallax;

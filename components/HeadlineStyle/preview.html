@@ -1,19 +1,24 @@
-<!-- @dsCard group="Type" height=210 width=700 subtitle="Lato bold · uppercase · +0.05em (no separate display face)" -->
+<!-- @dsCard group="Type" height=230 width=700 subtitle="Lato bold · Grau 1 · sentence case (Design 3.0)" -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <link rel="stylesheet" href="../../preview/_card.css">
 <style>
-  .disp { font-family: var(--font-headline); font-weight: 700; color: var(--color-primary); text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.05; margin: 0; }
-  .big { font-size: 2.6rem; }
-  .mid { font-size: 1.4rem; color: var(--color-gray-1); }
+  .stack h1, .stack h2, .stack h3 { margin: 0; line-height: 1.15; }
+  .stack h2 { margin-top: 10px; }
+  .stack h3 { margin-top: 8px; }
+  .box { margin-top: 14px; background: var(--color-bg-dark-gray); border: 1px solid var(--color-gray-3); border-radius: var(--radius-box); padding: 12px 16px; }
 </style>
 </head>
 <body>
-  <p class="pv-label">Headline — Lato Bold · uppercase · +0.05em</p>
-  <p class="disp big">DAS KARTELL</p>
-  <p class="disp mid" style="margin-top:14px;">Profit Basetool · Hangar · Refinery</p>
-  <p class="pv-mono" style="margin-top:16px;">One typeface: Lato. Headlines = weight 700/900 + UPPERCASE + tracking — no separate display face.</p>
+  <p class="pv-label">Headings — Lato Bold · Grau 1 · sentence case · no tracking</p>
+  <div class="stack">
+    <h1>Mission control</h1>
+    <h2>Next mission</h2>
+    <h3>Participants</h3>
+  </div>
+  <div class="box"><div class="card-title">Box title stays upper-case</div></div>
+  <p class="pv-mono" style="margin-top:12px;">One typeface: Lato. Headings as on das-kartell.org; orange stays for actions and the box-title mark.</p>
 </body>
 </html>

@@ -18,7 +18,7 @@ In-repo theme: `keycloak-theme/krt-theme/` (`login/` + `account/`), parent
 ## Principles
 
 1. **One identity across the redirect.** Same orange `#E77E23`, `#0D0F12` canvas (Design 3.0),
-   Lato throughout (headlines = bold + UPPERCASE), 10 px card / 6 px control corners, HUD
+   Lato throughout (headings bold in sentence case), 10 px card / 6 px control corners, HUD
    corner brackets. A user bounced to Keycloak for SSO should not notice a visual seam.
 2. **Override PatternFly, don't fight it twice.** Neutralise PF with its own CSS
    variables (`--pf-*--BackgroundColor`, `--pf-global--primary-color--100`, …) AND
@@ -29,13 +29,14 @@ In-repo theme: `keycloak-theme/krt-theme/` (`login/` + `account/`), parent
    menu-toggle fills. Replace with KRT surfaces + hairlines + brackets.
 4. **Action hierarchy applies here too.** Exactly one filled orange primary per
    screen (Sign in / Submit / Save). Secondary/Cancel = orange **outline**.
-   Links = orange text. Don't fill two buttons.
+   Standalone links = orange text; a link inside a sentence is gray and underlined. Don't fill
+   two buttons.
 5. **Semantics, not brand color, for state.** Validation errors are
-   `--color-danger` (red), success `--color-success`. **Never** show errors in the
+   `--color-danger-text` (red), success `--color-success-text`. **Never** show errors in the
    brand orange.
 6. **Accessibility.** Keep a visible keyboard focus state (orange border/glow);
-   never strip focus to nothing. Maintain 44px targets. Labels stay readable
-   light-gray, uppercase.
+   never strip focus to nothing. Maintain 44px targets. Labels stay readable:
+   muted `#9AA1AB` (6.4 : 1 on the card), uppercase.
 
 ---
 
@@ -48,11 +49,11 @@ In-repo theme: `keycloak-theme/krt-theme/` (`login/` + `account/`), parent
 - `max-width: 450px`, `padding: 40px`, centered; `border-radius: 10px` (`--radius-box`); the
   brackets follow the rounded corners.
 
-**Headline** — `#kc-page-title` / `h1`: Lato bold, uppercase, `+0.05em`, orange,
-centered. Optional brand mark (`krt.webp`, ~84px) above it.
+**Headline** — `#kc-page-title` / `h1`: Lato bold, Grau 1 `#D7DADE`, sentence case, no
+tracking, centered (as the app's headings). Optional brand mark (`krt.webp`, ~84px) above it.
 
-**Inputs** — `#2F3640` fill, `1px #8F9399` border, `2px #E77E23` bottom border, 6 px radius,
-Lato, `#D7DADE` text. Focus: border → orange + `0 0 8px rgba(231, 126, 35,0.25)`.
+**Inputs** — `#14171C` fill (the bar, as the app's text fields), `1px #8F9399` border,
+`2px #E77E23` bottom border, 6 px radius, Lato, `#D7DADE` text. Focus: border → orange + `0 0 8px rgba(231, 126, 35,0.25)`.
 Placeholder: italic `#9AA1AB`.
 
 **Buttons**
@@ -65,13 +66,17 @@ Placeholder: italic `#9AA1AB`.
 **Checkbox / radio** — 2 px radius (radio round), `#2F3640` fill, orange border, orange tick
 on check (black checkmark). 18px.
 
-**Labels** — `#D7DADE`, uppercase, `0.85em`, `+1px` tracking. Not orange.
+**Labels** — muted `#9AA1AB`, uppercase, `0.85em`, `+1px` tracking. Not orange.
 
 **Errors** — field: red bottom border + `var(--glow-danger)`. Message
-(`#input-error`, `.kc-feedback-text`, alert-error): `--color-danger`, with a `⚠`
-glyph. Success/info alerts use `--color-success` / `--color-info` left-border tint.
+(`#input-error`, `.kc-feedback-text`): `--color-danger-text`, with a `⚠` glyph.
 
-**Links** (`#kc-info a`, reset/register): orange, hover → accent-light / underline.
+**Alerts** — the app's notice: tile `#20252C`, `1px #2A3038` frame, a 4 px stripe on the left in
+`--color-danger-text` / `--color-warning-text` / `--color-success-text` / `--color-info-text`,
+Grau 1 text, 8 px radius.
+
+**Links** — standalone links (reset password, back to login): orange, hover → accent-light. A
+link inside a sentence (`#kc-registration`, `#kc-info`): `#A8AEB7`, underlined, orange on hover.
 
 **Locale selector** — top-right; surface fill + hairline + orange bottom-border;
 dropdown is a dark hairline menu, items hover to orange fill / black text.

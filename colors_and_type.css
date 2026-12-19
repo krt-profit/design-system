@@ -22,9 +22,7 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-headline);
-    color: var(--color-primary);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-display);
+    color: var(--color-gray-1);
     font-weight: var(--fw-bold);
     margin: 0 0 0.5em;
 }
@@ -41,17 +39,27 @@ a {
 }
 a:hover { color: var(--color-accent-light); }
 
+:where(p, dd, blockquote, figcaption, .form-hint, .alert, .markdown-content) a:not([class]) {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+:where(p, dd, blockquote, figcaption, .form-hint, .alert, .markdown-content) a:not([class]):hover {
+    color: var(--color-primary);
+}
+
 strong, b { font-weight: var(--fw-bold); }
 code, kbd, samp { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
 
 label {
     display: block;
-    color: var(--color-gray-1);
+    color: var(--color-gray-2-text);
     font-family: var(--font-body);
     font-weight: var(--fw-bold);
     font-size: var(--fs-sm);
     margin-bottom: 0.5rem;
 }
+label:has(input:is([type="checkbox"], [type="radio"])) { color: var(--color-gray-1); }
 
 ::selection { background: var(--color-primary); color: var(--color-bg-black); }
 
