@@ -909,7 +909,11 @@ A ship's loadout: one table of slots, the calculated values beside it.
   dialog, the same panel is a bar at the bottom edge, above the tab bar and the save bar:
   `button.value-panel__toggle` (52 px, `aria-expanded`, `aria-controls`) shows damage and shield and
   opens the body upwards, at most 62 % of the screen high. Beside the table the button is hidden and
-  the body always open.
+  the body always open. In a dialog the bar ends the body, which drops its bottom padding. The
+  script publishes the bar's height without the opened values as `--krt-value-bar-height`: on the
+  root for a page, on the `.krt-modal-body` for a dialog, 0 while the panel stands beside the
+  table (see Scroll reservation). The opened values close with Escape and when the focus moves
+  into the table, so they never cover the focused part.
 
 Specimens: `components/SlotTable/preview.html`, `components/ValuePanel/preview.html`.
 
@@ -982,7 +986,8 @@ Specimens: `components/KpiCard/preview.html`, `components/BankPatterns/preview.h
   Specimen: `components/Toast/preview.html`.
 - **Loading** `.krt-loading-indicator` + `.krt-spinner`; **presence** `.krt-presence-indicator`
   (pulsing dot + count) and the fixed `.krt-livesync-pill` (bottom right, above the footer and
-  the tab bar, raised by `--krt-form-actions-height` over a sticky form action bar) — awareness only,
+  the tab bar, raised by `--krt-form-actions-height` over a sticky form action bar and by
+  `--krt-value-bar-height` over the value bar) — awareness only,
   never blocks input. Specimen: `components/Presence/preview.html`.
 - **Rendered Markdown** `.markdown-content` for server-rendered user prose.
   Specimen: `components/MarkdownContent/preview.html`.
@@ -1012,7 +1017,8 @@ Specimens: `components/KpiCard/preview.html`, `components/BankPatterns/preview.h
 - **Scroll reservation** — the root's `scroll-padding-block` keeps whatever a page scrolls
   into view, focuses or jumps to clear of the chrome: `--krt-header-height` at the top;
   `--krt-footer-height` + `--krt-tabbar-height` + `--krt-form-actions-height` (the tallest
-  sticky form action bar on the page) at the bottom. An element's own `scroll-margin` holds
+  sticky form action bar on the page) + `--krt-value-bar-height` (the value bar of a loadout) at
+  the bottom. An element's own `scroll-margin` holds
   only the gap beyond that.
 - **Fan-Kit band** `.krt-fankit-band/-logo/-trademark` — Star Citizen Fan Kit compliance at
   the end of the home `<main>`; logo unchanged, trademark notice ≥ 10 pt.
