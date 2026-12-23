@@ -782,9 +782,31 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   and `ul.place-list` › `button.master-row`: symbol, `.place-list__main` with a muted
   `.place-list__sub`, then an optional `.place-list__value` or stock sign. The open place is
   `.is-active` with `aria-current="true"`.
+- **Map menu** `.map-menu` — top left on the stage, one ghost button with the `layers` icon, the
+  **name of the current view** and a chevron, so the chosen view is readable while the menu is
+  closed. It opens `.map-menu__panel` (`--z-popover`): *Darstellung* as a small segmented control
+  (Aufsicht · Schema · 3D), *Ebenen* and *Hintergrund* as switches, each group under a
+  `.map-menu__title`. A choice takes effect at once and leaves the menu open.
+- **Map controls** `.map-controls` — bottom right, a column of 44 × 44 px ghost icon buttons: one
+  level up (`chevron-up`), `plus`, `minus`, `reset`. Never orange: the map's one accent is the
+  selection.
+- **On the map** — `.map-top` stacks what stands under the menu: `.map-top__row` for menu, filter
+  button and `.filter-chip`s (opaque here, their remove button 44 px on touch), then notes.
+  `.map-bottom` holds messages left of the controls. Both let the pointer through between their
+  parts, so the map under them stays draggable.
+- **Note** `.map-note` — one short sentence and at most one `button.map-note__action` (link style,
+  44 px on touch). It is the **message with an action** after a step the reader may want to take back
+  („Zeigt nur Orte, die Agricium kaufen. Rückgängig", `role="status"`), stays until the next step
+  and never covers the controls. With a `.krt-spinner` it says what still loads („Pyro wird noch
+  geladen", `role="status"`). As `.alert.map-note` it is a notice in its hue: danger with `role="alert"`
+  for map data that failed („… konnte nicht geladen werden. Erneut versuchen"), warning for a
+  limited map, info for a place that is gone.
+- **Changed map data** — `.krt-livesync-pill` inside `.map-bottom`: „Neue Kartendaten zeigen" with
+  the `reset` icon, centred over the messages. The map changes only when it is pressed.
 
 Specimens: `components/MapSymbols/preview.html`, `components/MapBodies/preview.html`,
-`components/PlaceMap/preview.html`, `components/MapPage/preview.html`.
+`components/PlaceMap/preview.html`, `components/MapPage/preview.html`,
+`components/MapControls/preview.html`.
 ### Einsatz overview
 
 The participant-facing overview of an Einsatz, readable in ~10 s:
