@@ -5896,3 +5896,26 @@ button.route-stop:hover {
         flex-basis: 100%;
     }
 }
+
+:is(
+    .map-note,
+    .map-top,
+    .map-bottom,
+    .place-head,
+    .count-tiles,
+    .count-tile,
+    .slot-row,
+    .slot-detail__actions,
+    .slot-detail__fields,
+    .value-panel,
+    .value-line,
+    .route-stop,
+    .route-warning,
+    .route-flight,
+    .route-flight__actions,
+    .route-maps,
+    .route-map,
+    .route-map__note
+)[hidden] {
+    display: none;
+}
