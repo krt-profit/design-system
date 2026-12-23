@@ -791,7 +791,9 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   `.map-page__body`. The head and the tabs stay in place as long as three rows of 44 px fit under
   them; where they do not, in a low sheet or column, the body keeps that height, or all the room
   under the grip, and the whole panel scrolls, the head first. The head is what `peek` leaves
-  visible.
+  visible. The position of the scroll outlives a change of content or height, so the script sets the
+  `scrollTop` of the panel and of its body to 0 when another place opens, and that of the panel when
+  the sheet goes to `peek`; otherwise the name can stand above the sheet or behind the grip.
 - **Place list** — `.map-page__body.map-page__body--flush` with one `h3.place-list__title` per
   **celestial body**, named after it, and `ul.place-list` › `button.master-row`: symbol,
   `.place-list__main` with the kind as its muted `.place-list__sub`, then an optional
