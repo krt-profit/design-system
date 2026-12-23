@@ -4465,6 +4465,7 @@ th[aria-sort='descending'] .sort-header__mark::before {
     .map-symbol,
     .map-stock {
         --map-halo: Canvas;
+        --map-star: CanvasText;
 
         color: CanvasText;
     }
@@ -4495,6 +4496,7 @@ th[aria-sort='descending'] .sort-header__mark::before {
 
     .map-group__count,
     .map-label,
+    .is-selected > .map-label,
     .map-label__count,
     .map-leader__dot {
         fill: CanvasText;
