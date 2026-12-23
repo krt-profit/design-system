@@ -5164,7 +5164,7 @@ th[aria-sort='descending'] .sort-header__mark::before {
 .slot-row.is-stale > .slot-row__main {
     box-shadow: inset 3px 0 0 var(--color-warning-text);
 }
-.slot-group > .slot-list > li:last-child > .slot-row:last-child > .slot-row__main {
+.slot-group .slot-row:nth-last-child(1 of :not([hidden])):not(li:has(~ li:not([hidden])) *) > .slot-row__main {
     border-bottom-left-radius: calc(var(--radius-box) - 1px);
 }
 .slot-row > .btn {
@@ -5247,7 +5247,7 @@ th[aria-sort='descending'] .sort-header__mark::before {
     background-color: var(--surface-card);
     border-top: var(--border-hairline);
 }
-.slot-group > .slot-list > li:last-child > .slot-detail:last-child {
+.slot-group .slot-detail:nth-last-child(1 of :not([hidden])):not(li:has(~ li:not([hidden])) *) {
     border-radius: 0 0 calc(var(--radius-box) - 1px) calc(var(--radius-box) - 1px);
 }
 .slot-detail__actions {
