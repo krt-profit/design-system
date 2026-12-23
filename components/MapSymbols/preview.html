@@ -1,0 +1,82 @@
+<!-- @dsCard group="Components" height=1180 width=760 subtitle="Starmap symbols: eight kinds of place, body and system marks, crate signs, marker states, groups, names and lines" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--space-2) var(--space-4); margin: 0; padding: var(--space-4); list-style: none; font-size: var(--fs-sm); }
+  .legend li { display: flex; align-items: center; gap: var(--space-2); }
+  .legend--gray { filter: grayscale(1); }
+  .grounds { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-2); }
+  .ground { display: flex; flex-wrap: wrap; gap: 6px; padding: var(--space-3); border-radius: var(--radius-tile); }
+  .field { background: var(--surface-canvas); border: var(--border-hairline); border-radius: var(--radius-tile); }
+  .field svg { display: block; width: 100%; height: auto; }
+  .field svg text { user-select: none; }
+</style>
+</head>
+<body>
+  <p class="pv-label">Arten von Orten — die Form allein sagt die Art, alle in Grau 1</p>
+  <ul class="card legend">
+    <li><svg class="map-symbol" aria-hidden="true"><use href="../../assets/krt-map-symbols.svg#krt-map-landing"/></svg>Landezone</li>
+    <li><svg class="map-symbol" aria-hidden="true"><use href="../../assets/krt-map-symbols.svg#krt-map-gateway"/></svg>Gateway</li>
+    <li><svg class="map-symbol" aria-hidden="true"><use href="../../assets/krt-map-symbols.svg#krt-map-station"/></svg>Station</li>
+    <li><svg class="map-symbol" aria-hidden="true"><use href="../../assets/krt-map-symbols.svg#krt-map-outpost"/></svg>Außenposten</li>
+    <li><svg class="map-symbol" aria-hidden="true"><use href="../../assets/krt-map-symbols.svg#krt-map-lagrange"/></svg>Lagrange-Punkt</li>
+    <li><svg class="map-symbol" aria-hidden="true"><use href="../../assets/krt-map-symbols.svg#krt-map-asteroid"/></svg>Asteroidenbasis</li>
+    <li><svg class="map-symbol" aria-hidden="true"><use href="../../assets/krt-map-symbols.svg#krt-map-installation"/></svg>Anlage</li>
+    <li><svg class="map-symbol" aria-hidden="true"><use href="../../assets/krt-map-symbols.svg#krt-map-special"/></svg>Besonderer Ort</li>
+    <li><svg class="map-symbol" aria-hidden="true"><use href="../../assets/krt-map-symbols.svg#krt-map-system"/></svg>System</li>
+    <li><svg class="map-symbol map-body map-body--star" aria-hidden="true"><use href="../../assets/krt-map-symbols.svg#krt-map-body"/></svg>Stern</li>
+    <li><svg class="map-symbol map-body" style="--map-tone: var(--krt-planet-arccorp-stripe)" aria-hidden="true"><use href="../../assets/krt-map-symbols.svg#krt-map-body"/></svg>Planet</li>
+    <li><svg class="map-symbol map-body map-body--moon" style="--map-tone: var(--krt-planet-arccorp-stripe)" aria-hidden="true"><use href="../../assets/krt-map-symbols.svg#krt-map-body"/></svg>Mond</li>
+    <li><svg class="map-stock" aria-hidden="true"><use href="../../assets/krt-map-symbols.svg#krt-map-stock-own"/></svg>Eigener Bestand</li>
+    <li><svg class="map-stock" aria-hidden="true"><use href="../../assets/krt-map-symbols.svg#krt-map-stock-unit"/></svg>Bestand der Einheit</li>
+  </ul>
+
+  <p class="pv-label">Über Oberflächen — der dunkle Saum trägt das Symbol, auch über dem hellsten Eis; rechts ausgewählt</p>
+  <div class="grounds" id="grounds"></div>
+
+  <p class="pv-label">Marker — normal, ausgewählt, Tastaturzeiger, mit Bestand, Gruppe; Namen, Führungslinie und Verbindungen</p>
+  <div class="field">
+    <svg viewBox="0 0 700 300" role="img" aria-label="Marker, Gruppen, Namen und Linien der Sternenkarte">
+      <g class="map-starfield" id="stars" aria-hidden="true"></g>
+      <circle class="map-orbit" cx="120" cy="150" r="96"/>
+      <g class="map-body" style="--map-tone: var(--krt-planet-hurston-stripe)"><circle class="map-body__disc" cx="120" cy="150" r="16"/></g>
+      <text class="map-label map-label--body" x="120" y="184" text-anchor="middle">Hurston</text>
+      <g class="map-marker" transform="translate(188 82)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-station" x="-11" y="-11" width="22" height="22"/><text class="map-label" x="15" y="4">Everus Harbor</text></g>
+      <g class="map-marker is-selected" transform="translate(320 60)"><circle class="map-marker__disc" r="14"/><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-landing" x="-11" y="-11" width="22" height="22"/><text class="map-label" x="19" y="4">Lorville</text></g>
+      <g class="map-marker is-cursor" transform="translate(320 122)"><circle class="map-marker__cursor" r="16"/><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-outpost" x="-11" y="-11" width="22" height="22"/><text class="map-label" x="21" y="4">HDMS-Edmond</text></g>
+      <g class="map-marker" transform="translate(320 184)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-lagrange" x="-11" y="-11" width="22" height="22"/><use class="map-stock" href="../../assets/krt-map-symbols.svg#krt-map-stock-own" x="5" y="-18" width="15" height="15"/><use class="map-stock" href="../../assets/krt-map-symbols.svg#krt-map-stock-unit" x="18" y="-18" width="15" height="15"/><text class="map-label" x="15" y="9">HUR-L1</text></g>
+      <g class="map-marker" transform="translate(320 246)"><circle class="map-group__disc" r="12.5"/><text class="map-group__count">14</text><use class="map-stock" href="../../assets/krt-map-symbols.svg#krt-map-stock-unit" x="7" y="-21" width="15" height="15"/><text class="map-label" x="19" y="5">Außenposten <tspan class="map-label__count">· 14</tspan></text></g>
+      <line class="map-leader" x1="470" y1="70" x2="510" y2="40"/><circle class="map-leader__dot" cx="470" cy="70" r="2"/><text class="map-label" x="514" y="44">Kudre Ore</text>
+      <circle class="map-system" cx="500" cy="130" r="20"/><circle class="map-system" cx="650" cy="130" r="20"/><line class="map-jump" x1="524" y1="130" x2="626" y2="130"/>
+      <text class="map-label map-label--body" x="500" y="168" text-anchor="middle">Stanton</text><text class="map-label map-label--body" x="650" y="168" text-anchor="middle">Pyro</text>
+      <path class="map-branch map-branch--trunk" d="M470 215H680"/><path class="map-branch" d="M520 215V240H560M610 215V240H650"/>
+      <use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-station" x="555" y="229" width="22" height="22"/><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-gateway" x="645" y="229" width="22" height="22"/>
+    </svg>
+  </div>
+
+  <p class="pv-label">Ohne Farbe — dieselben Zeichen in Graustufen</p>
+  <div class="card legend legend--gray" id="gray"></div>
+
+  <p class="pv-mono">svg.map-symbol (22 px) › use #krt-map-&lt;art&gt; aus assets/krt-map-symbols.svg; auf der Karte use.map-symbol in g.map-marker (.is-selected | .is-cursor) mit .map-marker__disc (r 14) und .map-marker__cursor (r 16). .map-stock › #krt-map-stock-own | -unit oben rechts, 13 px versetzt. .map-group__disc + __count. .map-label (--body, __count), .map-leader + __dot, .map-orbit, .map-equator, .map-system, .map-jump, .map-branch (--trunk), .map-starfield.</p>
+
+  <script>
+    const SPRITE = '../../assets/krt-map-symbols.svg#krt-map-';
+    const KINDS = ['landing', 'gateway', 'station', 'outpost', 'lagrange', 'asteroid', 'installation', 'special'];
+    const mark = (kind, state = '') => `<svg class="map-symbol ${state}" aria-hidden="true"><use href="${SPRITE}${kind}"/></svg>`;
+
+    document.getElementById('grounds').innerHTML = ['--color-canvas', '--krt-body-ice-4', '--krt-body-desert-3', '--krt-body-temperate-2']
+      .map((token) => `<div class="ground" style="background: color-mix(in srgb, var(${token}) 62%, black)">${KINDS.map((kind) => mark(kind)).join('')}${mark('landing', 'is-selected')}${mark('lagrange', 'is-selected')}</div>`)
+      .join('');
+    document.getElementById('gray').innerHTML = KINDS.map((kind) => mark(kind)).join('');
+    document.getElementById('stars').innerHTML = Array.from({ length: 40 }, (_, i) => {
+      const at = (step) => (i * step) % 1;
+      return `<circle cx="${(at(0.618) * 700).toFixed(1)}" cy="${(at(0.7548) * 300).toFixed(1)}" r="${(0.4 + 0.45 * at(0.37)).toFixed(2)}" fill-opacity="${(0.18 + 0.3 * at(0.53)).toFixed(2)}"/>`;
+    }).join('');
+  </script>
+</body>
+</html>

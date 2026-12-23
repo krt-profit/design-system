@@ -4398,3 +4398,165 @@ th[aria-sort='descending'] .sort-header__mark::before {
         stroke: none;
     }
 }
+
+.map-symbol,
+.map-stock {
+    --map-halo: var(--color-canvas);
+
+    flex: none;
+    width: 22px;
+    height: 22px;
+    color: var(--color-gray-1);
+}
+.map-stock {
+    width: 15px;
+    height: 15px;
+    color: var(--color-text-strong);
+}
+.map-symbol.is-selected,
+.is-selected > .map-symbol {
+    color: var(--color-primary);
+}
+.map-marker__disc,
+.map-marker__cursor {
+    display: none;
+    stroke-width: 2px;
+}
+.map-marker__disc {
+    fill: color-mix(in srgb, var(--color-canvas) 70%, transparent);
+    stroke: var(--color-primary);
+}
+.map-marker__cursor {
+    fill: none;
+    stroke: var(--color-text-strong);
+    stroke-dasharray: 4 3;
+}
+.map-marker.is-selected > .map-marker__disc,
+.map-marker.is-cursor > .map-marker__cursor {
+    display: inline;
+}
+.map-group__disc {
+    fill: var(--surface-card);
+    stroke: var(--color-gray-1);
+    stroke-width: 1.4px;
+}
+.map-group__count {
+    fill: var(--color-text-strong);
+    font-family: var(--font-body);
+    font-size: var(--fs-2xs);
+    font-weight: var(--fw-bold);
+    font-variant-numeric: tabular-nums;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+.map-label {
+    fill: var(--color-gray-1);
+    stroke: var(--color-canvas);
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    font-family: var(--font-body);
+    font-size: var(--fs-2xs);
+    font-weight: var(--fw-regular);
+}
+.map-label--body {
+    font-size: var(--fs-xs);
+}
+.map-label--body,
+.is-selected > .map-label {
+    fill: var(--color-text-strong);
+    font-weight: var(--fw-bold);
+}
+.map-label__count {
+    fill: var(--color-gray-2-text);
+    font-weight: var(--fw-regular);
+}
+.map-leader {
+    stroke: var(--color-gray-2);
+    stroke-width: 1px;
+}
+.map-leader__dot {
+    fill: var(--color-gray-2);
+}
+.map-orbit {
+    fill: none;
+    stroke: var(--control-bg);
+    stroke-width: 1px;
+}
+.map-equator {
+    fill: none;
+    stroke: var(--color-canvas);
+    stroke-width: 1.2px;
+    stroke-dasharray: 5 5;
+    stroke-opacity: 0.55;
+}
+.map-system {
+    fill: color-mix(in srgb, var(--surface-bar) 85%, transparent);
+    stroke: var(--color-gray-2);
+    stroke-width: 1.2px;
+}
+.map-jump {
+    fill: none;
+    stroke: var(--color-gray-2);
+    stroke-width: 2px;
+    stroke-dasharray: 2 6;
+    stroke-linecap: round;
+}
+.map-branch {
+    fill: none;
+    stroke: color-mix(in srgb, var(--color-gray-2) 62%, var(--color-canvas));
+    stroke-width: 1.4px;
+}
+.map-branch--trunk {
+    stroke-width: 2px;
+}
+.map-starfield {
+    fill: var(--color-gray-2);
+}
+@media (forced-colors: active) {
+    .map-symbol,
+    .map-stock {
+        --map-halo: Canvas;
+
+        color: CanvasText;
+    }
+
+    .map-symbol.is-selected,
+    .is-selected > .map-symbol {
+        color: Highlight;
+    }
+
+    .map-marker__disc,
+    .map-group__disc,
+    .map-system {
+        fill: Canvas;
+        stroke: CanvasText;
+    }
+
+    .map-marker__disc {
+        stroke: Highlight;
+    }
+
+    .map-marker__cursor,
+    .map-leader,
+    .map-orbit,
+    .map-jump,
+    .map-branch {
+        stroke: CanvasText;
+    }
+
+    .map-group__count,
+    .map-label,
+    .map-label__count,
+    .map-leader__dot {
+        fill: CanvasText;
+    }
+
+    .map-label {
+        stroke: Canvas;
+    }
+
+    .map-starfield {
+        display: none;
+    }
+}

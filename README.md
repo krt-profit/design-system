@@ -724,9 +724,37 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   surface from the four `--krt-body-<type>-*` steps, seeded by the body's id, so the same body always
   looks the same; planets and moons are dimmed to 62 % so symbols and names stay readable, a star
   keeps its light. `components/MapBodies/surface.js` is the reference painter.
-- **Forced colours** — bodies become outlined discs in `CanvasText`.
+- **Place symbols** `.map-symbol` › `<use href="#krt-map-<kind>"/>` from the sprite
+  `assets/krt-map-symbols.svg` (its own file, so only pages with a map or place list carry it) — one
+  shape per kind, all in Grau 1, told apart by shape alone: `landing` (Landezone), `gateway`,
+  `station`, `outpost` (Außenposten), `lagrange`, `asteroid` (Asteroidenbasis), `installation`
+  (Anlage), `special` (Besonderer Ort). A canvas-coloured halo carries them over any painted
+  surface. `#krt-map-system` marks a system, `#krt-map-body` on `.map-symbol.map-body` a star,
+  planet or moon. The same 22 px symbol stands on the map, in lists, filters and search results;
+  beside its name it is `aria-hidden`.
+- **Marker** `g.map-marker` — a `use.map-symbol` (`x="-11" y="-11" width="22" height="22"`) with its
+  `.map-label`. `.is-selected` turns the symbol orange on the `.map-marker__disc` (radius 14) and
+  its name bold; `.is-cursor` shows the keyboard cursor `.map-marker__cursor` (radius 16), a dashed
+  light ring, so the cursor and the selection never look alike. The marker nearest to a tap within
+  22 px takes it, so every marker has a 44 px touch area.
+- **Stock signs** `.map-stock` — a small crate at the marker's top right, `#krt-map-stock-own` filled
+  for the member's own stock and `#krt-map-stock-unit` outlined for the org unit's, 13 px apart when
+  both show. No number. Groups and bodies carry the signs of what they hold.
+- **Group** — crowded markers of one kind stand as `.map-group__disc` (radius 12.5) with the
+  `.map-group__count` in it. Landing zones, gateways, stations and measuring points are never grouped.
+- **Names and lines** — `.map-label` (`--body` for stars, planets and moons, a muted
+  `.map-label__count` tspan for a count), `.map-leader` + `.map-leader__dot` to a name set aside,
+  `.map-orbit`, `.map-equator`, `.map-system` (the disc of a system in the overview), `.map-jump`
+  (dotted, between systems), `.map-branch` (`--trunk`) for the connectors of the Schema view.
+- **Star field** `.map-starfield` — the one exception to the flat canvas: Grau 2 dots behind the
+  map area only, one per about 5,200 px², radius 0.4–0.85 px, 18–48 % opacity, smaller and darker
+  than any marker. It does not move by itself, is `aria-hidden`, absent under forced colours and can
+  be switched off.
+- **Forced colours** — bodies become outlined discs, symbols and lines take `CanvasText`, the
+  selection `Highlight`.
 
-Specimen: `components/MapBodies/preview.html`.
+Specimens: `components/MapSymbols/preview.html`, `components/MapBodies/preview.html`.
+
 ### Einsatz overview
 
 The participant-facing overview of an Einsatz, readable in ~10 s:
@@ -915,7 +943,7 @@ Specimens: `components/IconSet/preview.html`, `components/Iconography/preview.ht
   Department/semantic hues appear only as tags, row tints and status.
 - **Type.** One typeface: **Lato**. Headings bold 700 in Grau 1, sentence case, no tracking.
   Body Lato Light 300, Bold 700 for emphasis/labels, Grau 1.
-- **Backgrounds.** Flat canvas; no photographic heroes in-app. Optional technical markers:
+- **Backgrounds.** Flat canvas (the starmap alone lays a star field on it); no photographic heroes in-app. Optional technical markers:
   a faint orange 24 px HUD grid, a soft radial orange bloom (login). The `.greeting`
   banner fades panel → transparent; gradients are otherwise avoided.
 - **Containers.** `.list-panel` / `.card` are boxes (`#1A1E24`, `#2A3038` frame, 10 px), tiles
@@ -1022,7 +1050,7 @@ theme**, which mirrors the tokens in `keycloak/krt-keycloak-tokens.css`.
 | `krt-components.css` | component CSS |
 | `components/<Name>/preview.html` | specimen cards; helper styles in `preview/_card.css` |
 | `fonts/` | Lato Thin → Black, each + italic (WOFF2 + TTF) |
-| `assets/` | brand mark, lockup, favicon, Basetool logo (SVG + PNG 16/32/64/512), icon sprite, Fan-Kit logo |
+| `assets/` | brand mark, lockup, favicon, Basetool logo (SVG + PNG 16/32/64/512), icon sprite, starmap symbol sprite, Fan-Kit logo |
 | `keycloak/` | Keycloak theme token mirror and notes |
 | `ui_kits/basetool/` | interactive recreation of the app in Design 3.0 with the current shell (header, drawer, page heads, list tables; see its README) |
 | `uploads/KRT_Styleguide_V2.pdf` | Corporate Design Manual (logo, typeface, department colours) |
