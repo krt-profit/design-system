@@ -1,0 +1,73 @@
+<!-- @dsCard group="Components" height=980 width=900 subtitle="Routes and measurements on the starmap: the line in its states, badges, ship sign, warnings, the exit mark, a measurement in front" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .states { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; font-size: var(--fs-xs); }
+  .states li { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3); border: var(--border-hairline); border-radius: var(--radius-tile); }
+  .states svg { width: 100%; height: 40px; }
+  .field { overflow-x: auto; background: var(--surface-canvas); border: var(--border-hairline); border-radius: var(--radius-tile); }
+  .field svg { display: block; min-width: 700px; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+  <p class="pv-label">Linie und Nummern je Zustand — Strichart und Stärke sagen dasselbe wie die Helligkeit</p>
+  <ul class="states">
+    <li><svg viewBox="0 0 180 40" aria-hidden="true"><g class="map-path"><path class="map-path__halo" d="M10 20H130"/><path class="map-path__line" d="M10 20H130"/><path class="map-path__arrow" d="M65 15L75 20L65 25"/></g><g class="map-badge" transform="translate(156 20)"><rect class="map-badge__box" x="-10" y="-8.5" width="20" height="17" rx="4"/><text class="map-badge__text">2</text></g></svg>Geplant</li>
+    <li><svg viewBox="0 0 180 40" aria-hidden="true"><g class="map-path"><path class="map-path__line is-current" d="M10 20H130"/></g><use class="map-ship" href="../../assets/krt-map-symbols.svg#krt-map-ship" x="57" y="10" width="26" height="20"/><g class="map-badge is-current" transform="translate(156 20)"><rect class="map-badge__box" x="-10" y="-8.5" width="20" height="17" rx="4"/><text class="map-badge__text">2</text></g></svg>Jetzt</li>
+    <li><svg viewBox="0 0 180 40" aria-hidden="true"><g class="map-path"><path class="map-path__line is-done" d="M10 20H130"/><path class="map-path__arrow is-done" d="M65 15L75 20L65 25"/></g><g class="map-badge is-done" transform="translate(156 20)"><rect class="map-badge__box" x="-10" y="-8.5" width="20" height="17" rx="4"/><text class="map-badge__text">1</text></g></svg>Erledigt</li>
+    <li><svg viewBox="0 0 180 40" aria-hidden="true"><g class="map-path"><path class="map-path__line is-unknown" d="M10 20H130"/></g><g class="map-badge is-unknown" transform="translate(156 20)"><rect class="map-badge__box" x="-10" y="-8.5" width="20" height="17" rx="4"/><text class="map-badge__text">4</text></g></svg>Lage unbekannt</li>
+    <li><svg viewBox="0 0 180 40" aria-hidden="true"><g class="map-path"><path class="map-path__line is-through" d="M10 20H130"/></g><g class="map-badge is-through" transform="translate(156 20)"><rect class="map-badge__box" x="-10" y="-8.5" width="20" height="17" rx="4"/><text class="map-badge__text">3</text></g></svg>Durch den Globus (3D)</li>
+    <li><svg viewBox="0 0 180 40" aria-hidden="true"><g class="map-path map-path--measure"><path class="map-path__line" d="M10 20H130"/></g><g class="map-badge map-badge--measure" transform="translate(156 20)"><rect class="map-badge__box" x="-10" y="-8.5" width="20" height="17" rx="4"/><text class="map-badge__text">B</text></g></svg>Messung</li>
+  </ul>
+
+  <p class="pv-label">Route — Hin- und Rückweg nebeneinander, mehrere Stopps an einem Ort, Umweg, Gefahr, Weiterflug in ein anderes System</p>
+  <div class="field" data-scrolls>
+    <svg viewBox="0 0 860 300" role="img" aria-label="Route durch Stanton mit fünf Stopps">
+      <g class="map-path">
+        <path class="map-path__halo" d="M120 144L330 74M330 82L120 152M330 78L520 200M520 200L700 90"/>
+        <path class="map-path__line is-done" d="M120 144L330 74"/>
+        <path class="map-path__line" d="M330 82L120 152"/>
+        <path class="map-path__line is-current" d="M330 78L520 200"/>
+        <path class="map-path__line" d="M520 200L700 90"/>
+        <path class="map-path__arrow" d="M-5 -5L5 0L-5 5" transform="translate(225 117) rotate(162)"/>
+        <path class="map-path__arrow" d="M-5 -5L5 0L-5 5" transform="translate(610 145) rotate(-31)"/>
+        <circle class="map-path__point" cx="655" cy="117" r="3"/>
+      </g>
+      <g class="map-marker" transform="translate(120 148)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-landing" x="-11" y="-11" width="22" height="22"/><text class="map-label" y="28" text-anchor="middle">Lorville</text></g>
+      <g class="map-marker" transform="translate(330 78)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-station" x="-11" y="-11" width="22" height="22"/><text class="map-label" x="-14" y="-12" text-anchor="end">Everus Harbor</text></g>
+      <g class="map-marker" transform="translate(520 200)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-outpost" x="-11" y="-11" width="22" height="22"/><text class="map-label" y="28" text-anchor="middle">HDMS-Edmond</text></g>
+      <g class="map-marker" transform="translate(700 90)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-gateway" x="-11" y="-11" width="22" height="22"/><text class="map-label" y="28" text-anchor="middle">Pyro-Gateway</text></g>
+      <g class="map-marker is-aside" transform="translate(420 250)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-lagrange" x="-11" y="-11" width="22" height="22"/><text class="map-label" x="15" y="4">HUR-L2</text></g>
+      <g class="map-marker is-aside" transform="translate(230 240)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-asteroid" x="-11" y="-11" width="22" height="22"/><text class="map-label" x="15" y="4">Grim HEX</text></g>
+      <g class="map-badge" transform="translate(140 130)"><rect class="map-badge__box" x="-16" y="-8.5" width="32" height="17" rx="4"/><text class="map-badge__text">1 · 3</text></g>
+      <g class="map-badge is-done" transform="translate(352 62)"><rect class="map-badge__box" x="-10" y="-8.5" width="20" height="17" rx="4"/><text class="map-badge__text">2</text></g>
+      <g class="map-badge is-current" transform="translate(542 184)"><rect class="map-badge__box" x="-10" y="-8.5" width="20" height="17" rx="4"/><text class="map-badge__text">4</text></g>
+      <use class="map-warning" href="../../assets/krt-map-symbols.svg#krt-map-warning" x="556" y="174" width="20" height="20"/>
+      <use class="map-ship" href="../../assets/krt-map-symbols.svg#krt-map-ship" x="-13" y="-10" width="26" height="20" transform="translate(425 139) rotate(33)"/>
+      <use class="map-warning" href="../../assets/krt-map-symbols.svg#krt-map-warning" x="598" y="116" width="20" height="20"/>
+      <text class="map-path__label" x="440" y="170">4:10 min · 28,4 Gm</text>
+      <g class="map-exit" role="button" tabindex="0" transform="translate(760 48)" aria-label="Weiter nach Pyro, Stopp 5"><rect class="map-exit__hit" x="-88" y="-22" width="176" height="44"/><rect class="map-exit__box" x="-88" y="-11" width="176" height="22" rx="4"/><text class="map-exit__text">weiter nach Pyro · Stopp 5 ›</text></g>
+    </svg>
+  </div>
+
+  <p class="pv-label">Messung vor einer offenen Route — weiß, gestrichelt, mit Buchstaben; die Route tritt zurück</p>
+  <div class="field" data-scrolls>
+    <svg viewBox="0 0 860 170" role="img" aria-label="Messung über drei Punkte, 61,2 Gm">
+      <g class="map-path is-behind"><path class="map-path__line" d="M80 40L420 130L780 50"/></g>
+      <g class="map-path map-path--measure"><path class="map-path__halo" d="M120 130L400 50L700 130"/><path class="map-path__line" d="M120 130L400 50L700 130"/></g>
+      <use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-station" x="109" y="119" width="22" height="22"/><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-lagrange" x="389" y="39" width="22" height="22"/><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-landing" x="689" y="119" width="22" height="22"/>
+      <g class="map-badge map-badge--measure" transform="translate(140 114)"><rect class="map-badge__box" x="-10" y="-8.5" width="20" height="17" rx="4"/><text class="map-badge__text">A</text></g>
+      <g class="map-badge map-badge--measure" transform="translate(420 34)"><rect class="map-badge__box" x="-10" y="-8.5" width="20" height="17" rx="4"/><text class="map-badge__text">B</text></g>
+      <g class="map-badge map-badge--measure" transform="translate(720 114)"><rect class="map-badge__box" x="-10" y="-8.5" width="20" height="17" rx="4"/><text class="map-badge__text">C</text></g>
+      <text class="map-path__label" x="250" y="112">22,8 Gm</text><text class="map-path__label" x="560" y="112">38,4 Gm</text>
+    </svg>
+  </div>
+
+  <p class="pv-mono">g.map-path (--measure, .is-behind) › .map-path__halo, __line, __arrow (.is-current | .is-done | .is-unknown | .is-through), __point, __label. g.map-badge (--measure, gleiche Zustände) › __box + __text. use.map-ship, use.map-warning. g.map-exit[role=button] › __hit (44 px hoch) + __box + __text. Orte neben der Route: .map-marker.is-aside.</p>
+</body>
+</html>

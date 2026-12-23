@@ -14,4 +14,6 @@
 
   <symbol id="krt-map-stock-own" viewBox="-2 -8 15 15"><path d="M0 -3L2 -6H9L11 -3V5H0Z" fill="currentColor" stroke="var(--map-halo)" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke"></path><path d="M0 -3H11M5.5 -3V0" stroke="var(--map-halo)" stroke-width="1.2" fill="none"></path></symbol>
   <symbol id="krt-map-stock-unit" viewBox="-2 -8 15 15"><path d="M0 -3L2 -6H9L11 -3V5H0Z" fill="var(--map-halo)" stroke="var(--map-halo)" stroke-width="4" stroke-linejoin="round"></path><path d="M0 -3L2 -6H9L11 -3V5H0Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"></path><path d="M0 -3H11M5.5 -3V0" stroke="currentColor" stroke-width="1.2" fill="none"></path></symbol>
+  <symbol id="krt-map-ship" viewBox="-13 -10 26 20"><path d="M11 0L-8 -7.5L-4 0L-8 7.5Z" fill="currentColor" stroke="var(--map-halo)" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"></path></symbol>
+  <symbol id="krt-map-warning" viewBox="-10 -10 20 20"><path d="M0 -8L8 6.5H-8Z" fill="currentColor" stroke="var(--map-halo)" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"></path><path d="M0 -3V1.4M0 4.2V4.3" stroke="var(--map-halo)" stroke-width="1.8" stroke-linecap="round" fill="none"></path></symbol>
 </svg>

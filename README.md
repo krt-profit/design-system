@@ -816,8 +816,34 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 Specimens: `components/MapSymbols/preview.html`, `components/MapBodies/preview.html`,
 `components/PlaceMap/preview.html`, `components/MapPage/preview.html`,
 `components/MapControls/preview.html`, `components/MapFeedback/preview.html`.
-### Loadouts
+### Routes and measuring
 
+A trade route and a measurement on the starmap, and the list that says the same in words.
+
+- **Path** `g.map-path` — `.map-path__halo` (canvas, below everything) then `.map-path__line` per leg.
+  A route is solid light blue (`--color-info-text`), so it never reads as the orange selection;
+  `--measure` is a dashed white line. `.map-path__arrow` in the middle of a leg gives its direction,
+  `.map-path__point` marks a quantum waypoint, `.map-path__label` carries „4:10 min · 28,4 Gm". A way
+  there and back runs as two parallel lines, each on the right in flight direction.
+- **States** — on lines, arrows and badges alike: `.is-current` (thicker line, white frame on the
+  badge), `.is-done` (muted, still 3:1 on the canvas), `.is-unknown` for a place whose position is not
+  known (dotted, badge as a dashed outline) and `.is-through` for what lies behind the globe in 3D
+  (dashed and muted).
+- **Badge** `g.map-badge` › `rect.map-badge__box` (17 px high, corner 4) + `text.map-badge__text` — at
+  the top right corner of the symbol: numbers for the stops of a route („1 · 5", from four on
+  „1 · 5 · +2"), letters on white with `--measure` for measuring points.
+- **Signs** — `use.map-ship` (`#krt-map-ship`, 26 × 20) at the current stop or in the middle of the
+  current leg, turned in flight direction; `use.map-warning` (`#krt-map-warning`, 20 × 20) beside a
+  stop with danger and over a leg with a detour. The list says in words what the sign warns of.
+- **Exit mark** `g.map-exit` (`role="button"`, `tabindex="0"`, `aria-label`) — where the path leaves
+  the system: „weiter nach Pyro · Stopp 3 ›" in a 22 px `.map-exit__box` with a 44 px high
+  `.map-exit__hit`. It leads to the next system.
+- **Step back** — beside an open route other places carry `.map-marker.is-aside`: 45 % and no name,
+  still selectable. A measurement begun over a route puts `.is-behind` on the route's path and badges.
+
+Specimen: `components/MapPaths/preview.html`.
+
+### Loadouts
 A ship's loadout: one table of slots, the calculated values beside it.
 
 - **Slot table** `.slot-table` — one `section.slot-group` per category (Waffen, Raketen und Torpedos,
