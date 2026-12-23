@@ -718,10 +718,10 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   `--krt-star` and stands on a `.map-body__glow` ring, whose radius is the disc's + 3. Every body
   has a light edge in Grau 2 text (`#9AA1AB`, 7.4:1 on the canvas), so a dark planet stays visible.
 - **Surfaces** — from a radius of 26 px a body shows its painted surface instead of the disc, framed
-  by a 3 px `.map-body__ring` in its hue and the 1 px `.map-body__edge`. The browser paints the
-  surface from the four `--krt-body-<type>-*` steps, seeded by the body's id, so the same body always
-  looks the same; planets and moons are dimmed to 62 % so symbols and names stay readable, a star
-  keeps its light. `components/MapBodies/surface.js` is the reference painter.
+  by a 3 px `.map-body__ring` in its hue and, outside it, the 1 px `.map-body__edge` (radius + 3.5).
+  The browser paints the surface from the four `--krt-body-<type>-*` steps, seeded by the body's id,
+  so the same body always looks the same; planets and moons are dimmed to 62 % so symbols and names
+  stay readable, a star keeps its light. `components/MapBodies/surface.js` is the reference painter.
 - **Place symbols** `.map-symbol` › `<use href="#krt-map-<kind>"/>` from the sprite
   `assets/krt-map-symbols.svg` (its own file, so only pages with a map or place list carry it) — one
   shape per kind, all in Grau 1, told apart by shape alone: `landing` (Landezone), `gateway`,
@@ -747,8 +747,9 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   `.map-label__count` tspan for a count), `.map-leader` + `.map-leader__dot` to a name set aside,
   `.map-orbit`, `.map-equator`, `.map-system` (the disc of a system in the overview), `.map-jump`
   (dotted, between systems), `.map-branch` (`--trunk`) for the connectors of the Schema view. A name
-  beside a mark starts 5 px beyond the outermost ring of it, so nothing touches its first letter: the
-  glow of a star (6.5 px beyond the disc), the light edge of a painted body (4 px), else the disc.
+  beside a mark starts 5 px beyond its outermost ring, so nothing touches its first letter: the glow
+  of a star (6.5 px beyond the disc), the light edge of a painted body (4 px), the disc of a small
+  one; at a marker the 22 px symbol, its ring when it is selected or under the cursor.
 - **Star field** `.map-starfield` — the one exception to the flat canvas: Grau 2 dots behind the
   map area only, one per about 5,200 px², radius 0.4–0.85 px, 18–48 % opacity, smaller and darker
   than any marker. It does not move by itself, is `aria-hidden`, absent under forced colours and can
