@@ -4560,3 +4560,44 @@ th[aria-sort='descending'] .sort-header__mark::before {
         display: none;
     }
 }
+
+.place-name {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: 0;
+}
+.place-map {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-target-dense);
+    height: var(--touch-target-dense);
+    margin-block: calc(-1 * var(--space-1));
+    border-radius: var(--radius-control);
+    color: var(--color-gray-2-text);
+    transition:
+        background-color 0.2s,
+        color 0.2s;
+}
+.place-map:hover {
+    background-color: var(--control-bg);
+    color: var(--color-accent-light);
+}
+.place-map .krt-icon {
+    width: 17px;
+    height: 17px;
+}
+@media (width <= 1024px), (pointer: coarse) {
+    .place-map {
+        width: var(--touch-target);
+        height: var(--touch-target);
+        margin-inline-start: calc(-1 * var(--space-2));
+    }
+
+    .place-map .krt-icon {
+        width: 19px;
+        height: 19px;
+    }
+}

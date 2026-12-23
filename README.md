@@ -752,8 +752,14 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   be switched off.
 - **Forced colours** — bodies become outlined discs, symbols and lines take `CanvasText`, the
   selection `Highlight`.
+- **Link to the map** `.place-name` › the name, then `a.place-map` with the `starmap` icon — wherever
+  a place that is linked to the starmap is named: tables, details, orders, missions. The name stays
+  plain text; only the icon leads to the map, labelled „… auf der Sternenkarte zeigen" (`aria-label`
+  and `title`). Muted, orange on hover, 32 × 32 px with a mouse and 44 × 44 px on touch without
+  making its line taller. A place without a link carries no icon.
 
-Specimens: `components/MapSymbols/preview.html`, `components/MapBodies/preview.html`.
+Specimens: `components/MapSymbols/preview.html`, `components/MapBodies/preview.html`,
+`components/PlaceMap/preview.html`.
 
 ### Einsatz overview
 
@@ -908,6 +914,8 @@ confirm dialog. A new icon is a new `<symbol>` in the sprite, never an icon libr
 | Herunterladen / Import | `download` / `upload` | icon + text |
 | Sammelübersicht | `list` | icon + text |
 | Entfernen (clear a field) | `minus` | icon + text |
+| Ort auf der Sternenkarte zeigen | `starmap` | icon-only behind the name (`.place-map`) |
+| Kartenansicht und Ebenen | `layers` | icon + name of the view |
 | Schließen (dialog ✕) | `close` | icon-only |
 
 Specimens: `components/IconSet/preview.html`, `components/Iconography/preview.html`.

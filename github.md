@@ -17,7 +17,7 @@ Related repository (read-only source for this design system):
 | krt-components.css navigation rules · components/AppHeader · NavDrawer · NavRail · MobileTabBar · QuickAccess | basetool: kernel/styles.css `body > header`, `.sidebar` / `.nav-*`, `.nav-rail*`, `.mobile-tab*`, `.palette*`, `.notification-bell*`; templates `kernel/fragments/header.html`, `sidebar.html`, `nav-entries.html`, `nav-favourites.html`, `nav-rail.html`, `mobile-nav.html`, `palette.html` |
 | components/PageHead · `.page-head` · `.tab-nav` | basetool: kernel/styles.css `.page-head*` / `.page-eyebrow` / `.page-title` / `.page-actions`, `.tab-nav`; `kernel/fragments/page-head.html` (`pageHead`, `tabsKey`), `nav-start-page.html` |
 | krt-components.css `.data-table*` / `.sort-header*` · components/DataTable · DataTableStack | basetool: kernel/styles.css `.data-table*`, `.sort-header*` |
-| krt-components.css `.map-*` · components/Map* | basetool: kernel/styles.css (component layer), starmap page |
+| krt-components.css `.map-*` · components/Map* · PlaceMap | basetool: kernel/styles.css (component layer), starmap page |
 | assets/krt-map-symbols.svg | basetool: sprite fragment of the starmap page |
 | assets/krt-icons.svg | basetool: `templates/kernel/fragments/icons.html` (sprite) |
 
