@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components" height=2700 width=1280 subtitle="Starmap page: three columns, one column and the bottom sheet, with the place list and the head of the details" -->
+<!-- @dsCard group="Components" height=3040 width=1280 subtitle="Starmap page: three columns, one column and the bottom sheet, with the place list and the head of the details" -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -12,6 +12,8 @@
   .frame--phone { width: 392px; }
   .frame--phone .map-page { height: 640px; }
   .frame--column { width: 822px; }
+  .frame--landscape { width: 669px; }
+  .frame--landscape .map-page { height: 288px; }
   .phones { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 </style>
 </head>
@@ -29,6 +31,9 @@
     <div class="frame frame--phone" data-frame="full"></div>
     <div class="frame frame--phone" data-frame="list"></div>
   </div>
+
+  <p class="pv-label">Handy im Querformat — die Knöpfe stehen oben rechts neben dem Menü, die Meldung darunter</p>
+  <div class="frame frame--landscape" data-frame="half"></div>
 
   <p class="pv-mono">.map-page (Container „map-page“, volle Höhe zwischen Kopf und Fußleiste) › .map-page__bar (h1.map-page__title, nav.map-crumbs › .map-crumbs__step) + .map-page__grid › .map-page__stage (.map-page__canvas) + aside.map-page__panel--list + aside.map-page__panel--detail[hidden]. Blatt: data-sheet="peek | half | full", button.map-page__grip; bei „full“ sind .map-top, .map-controls und .map-bottom ausgeblendet. Kopf .place-head, Zeilen .place-list › .master-row.</p>
 

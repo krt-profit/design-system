@@ -4820,20 +4820,33 @@ th[aria-sort='descending'] .sort-header__mark::before {
     min-height: var(--touch-target);
 }
 @container map-page (width < 768px) and (height < 520px) {
+    .map-top {
+        top: var(--space-1);
+    }
+
     .map-controls {
+        bottom: var(--space-1);
         flex-direction: row;
     }
 
     .map-bottom {
         right: var(--space-3);
-        bottom: calc(var(--touch-target) + 2 * var(--space-3));
+        bottom: calc(var(--touch-target) + 2 * var(--space-1));
     }
 }
 @container map-page (568px <= width < 768px) and (height < 520px) {
+    .map-top {
+        right: calc(4 * var(--touch-target) + 3 * var(--space-2) + 2 * var(--space-3));
+    }
+
+    .map-controls {
+        top: var(--space-1);
+        bottom: auto;
+    }
+
     .map-bottom {
-        right: 50%;
         bottom: var(--space-1);
-        gap: var(--space-1);
+        flex-flow: row wrap;
     }
 }
 @container map-page (width < 768px) {

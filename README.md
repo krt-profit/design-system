@@ -770,13 +770,16 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   - **Below 768 px** — list and details share one bottom sheet with a Grau 2 upper edge, box corners
     and a `button.map-page__grip`. `data-sheet` sets its height: `peek` (grip and head only), `half`
     (50 %) and `full` (82 %). The grip steps through the heights on click and key and follows a drag;
-    it has its own label („Höhe der Details ändern"). The map keeps the room above the sheet. At
-    `peek` and `half` the menu, the controls and the messages fit into it; on a page lower than
-    520 px the controls stand in a row. At `full` the map is only a strip, so the `data-sheet` of the
-    open panel hides `.map-top`, `.map-controls` and `.map-bottom`. The script then moves the focus
-    to the grip if it stood in one of them, and lowers a full sheet to `half` when a step in it
-    raises a message on the map („… Rückgängig"), so the message is seen. The title stays for
-    screen readers only.
+    it has its own label („Höhe der Details ändern"). The map keeps the room above the sheet. On
+    a page lower than 520 px the controls stand in a row, from 568 px width at the top right beside
+    the menu. So `peek` and `half` leave room for the menu, the controls and a one-line message, on
+    a landscape phone too. A portrait page lower than about 420 px is too low for that: at `half` the
+    message lies over the menu, below about 340 px at `peek` as well. A second message or a longer
+    notice needs a portrait page of about 500 px. At `full` the map is only a strip, so the
+    `data-sheet` of the open panel hides `.map-top`, `.map-controls` and `.map-bottom`. The script
+    then moves the focus to the grip if it stood in one of them, and lowers a full sheet to `half`
+    when a step in it raises a message on the map („… Rückgängig"), so the message is seen. The
+    title stays for screen readers only.
 - **Details** — `header.map-page__head.place-head` › `.place-head__top` (symbol, `.place-head__name`
   with `h2.place-head__title` and one `.place-head__meta` line, then 44 px icon buttons, *Schließen*
   last), a `.chip-line`, `.place-head__actions`; then a `.tab-nav` and the scrolling
@@ -792,8 +795,8 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   `.map-menu__title`. A choice takes effect at once and leaves the menu open. It reaches
   down to 12 px above the end of the page at most and scrolls in itself beyond that.
 - **Map controls** `.map-controls` — bottom right, a column of 44 × 44 px ghost icon buttons: one
-  level up (`chevron-up`), `plus`, `minus`, `reset`. Never orange: the map's one accent is the
-  selection.
+  level up (`chevron-up`), `plus`, `minus`, `reset`; a row on a low page (see Page). Never orange:
+  the map's one accent is the selection.
 - **On the map** — `.map-top` stacks what stands under the menu: `.map-top__row` for menu, filter
   button and `.filter-chip`s (opaque here, their remove button 44 px on touch), then notes.
   `.map-bottom` holds messages left of the controls. Both let the pointer through between their
