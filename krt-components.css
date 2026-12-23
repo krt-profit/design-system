@@ -4815,10 +4815,38 @@ th[aria-sort='descending'] .sort-header__mark::before {
     align-self: center;
     min-height: var(--touch-target);
 }
+@container map-page (width < 768px) and (height < 520px) {
+    .map-controls {
+        flex-direction: row;
+    }
+
+    .map-bottom {
+        right: var(--space-3);
+        bottom: calc(var(--touch-target) + 2 * var(--space-3));
+    }
+}
+@container map-page (568px <= width < 768px) and (height < 520px) {
+    .map-bottom {
+        right: 50%;
+        bottom: var(--space-1);
+        gap: var(--space-1);
+    }
+}
+@container map-page (width < 768px) {
+    :is(
+            .map-page__grid:has(> .map-page__panel--detail[data-sheet='full']:not([hidden])),
+            .map-page__grid:not(:has(> .map-page__panel--detail:not([hidden]))):has(
+                    > .map-page__panel--list[data-sheet='full']:not([hidden])
+                )
+        )
+        > .map-page__stage
+        > :is(.map-top, .map-controls, .map-bottom) {
+        display: none;
+    }
+}
 .map-menu {
     position: relative;
-}
-.map-menu__panel {
+}.map-menu__panel {
     position: absolute;
     top: calc(100% + var(--space-1));
     left: 0;

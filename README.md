@@ -770,8 +770,13 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   - **Below 768 px** — list and details share one bottom sheet with a Grau 2 upper edge, box corners
     and a `button.map-page__grip`. `data-sheet` sets its height: `peek` (grip and head only), `half`
     (50 %) and `full` (82 %). The grip steps through the heights on click and key and follows a drag;
-    it has its own label („Höhe der Details ändern"). The map keeps the room above the sheet, so its
-    controls are never covered. The title stays for screen readers only.
+    it has its own label („Höhe der Details ändern"). The map keeps the room above the sheet. At
+    `peek` and `half` the menu, the controls and the messages fit into it; on a page lower than
+    520 px the controls stand in a row. At `full` the map is only a strip, so the `data-sheet` of the
+    open panel hides `.map-top`, `.map-controls` and `.map-bottom`. The script then moves the focus
+    to the grip if it stood in one of them, and lowers a full sheet to `half` when a step in it
+    raises a message on the map („… Rückgängig"), so the message is seen. The title stays for
+    screen readers only.
 - **Details** — `header.map-page__head.place-head` › `.place-head__top` (symbol, `.place-head__name`
   with `h2.place-head__title` and one `.place-head__meta` line, then 44 px icon buttons, *Schließen*
   last), a `.chip-line`, `.place-head__actions`; then a `.tab-nav` and the scrolling
@@ -795,7 +800,7 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 - **Note** `.map-note` — one short sentence and at most one `button.map-note__action` (link style,
   44 px on touch). It is the **message with an action** after a step the reader may want to take back
   („Zeigt nur Orte, die Agricium kaufen. Rückgängig", `role="status"`), stays until the next step
-  and never covers the controls. With a `.krt-spinner` it says what still loads („Pyro wird noch
+  and never covers the controls; at the full height of the sheet both are hidden (see Page). With a `.krt-spinner` it says what still loads („Pyro wird noch
   geladen", `role="status"`). As `.alert.map-note` it is a notice in its hue: danger with `role="alert"`
   for map data that failed („… konnte nicht geladen werden. Erneut versuchen"), warning for a
   limited map, info for a place that is gone.
