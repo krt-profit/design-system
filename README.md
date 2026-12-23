@@ -855,8 +855,16 @@ A trade route and a measurement on the starmap, and the list that says the same 
   step („Angekommen", „Stopp erledigt", „Ladeaufträge abhaken (n)"). A reader sees no buttons.
 - **Avoided places** `.route-avoid` — the switch *Gemiedenes beachten* in a tile. While it is on, the
   tile has a yellow frame and shows `.route-avoid__hint`, because the shown way is not the shortest.
+- **Small map** `.route-maps` › `a.route-map` — the drawing of the route view without controls
+  (`svg.route-map__drawing`, hidden from screen readers) beside a route, one field per system in
+  flight order with its `.route-map__name` at the bottom left. The whole field opens the starmap; its
+  `aria-label` names the system and the stops. Fields are 190 px high and at least 300 px wide; up to
+  768 px they are 130 px high and 84 % wide and scroll sideways with the next one showing at the edge.
+  A single field takes the full width. `.route-map__note` carries the loading state (`aria-busy`,
+  `.krt-spinner`) and the failure, which keeps the link to the starmap.
 
-Specimens: `components/MapPaths/preview.html`, `components/RouteList/preview.html`.
+Specimens: `components/MapPaths/preview.html`, `components/RouteList/preview.html`,
+`components/RouteMap/preview.html`.
 
 ### Loadouts
 A ship's loadout: one table of slots, the calculated values beside it.
