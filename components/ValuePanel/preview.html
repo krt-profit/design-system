@@ -1,0 +1,72 @@
+<!-- @dsCard group="Components" height=1240 width=1100 subtitle="Calculated values of a loadout: a panel beside the slot table, a bar at the bottom where there is no room for it" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .narrow { width: 392px; max-width: 100%; }
+  .narrow .value-panel { position: static; }
+  .basis { width: 100%; }
+</style>
+</head>
+<body>
+  <p class="pv-label">Ab 980 px eigener Breite — Werte bleiben neben der Tabelle stehen</p>
+  <div class="loadout" data-open="false"></div>
+
+  <p class="pv-label">Darunter — Leiste am unteren Rand mit Schaden und Schild; ein Tipp öffnet alle Werte</p>
+  <div class="loadout narrow" data-open="false"></div>
+  <div class="loadout narrow" data-open="true"></div>
+
+  <p class="pv-mono">.loadout (Container „loadout“) › .loadout__grid › .slot-table + aside.value-panel › button.value-panel__toggle[aria-expanded] (nur in der Leiste sichtbar) + .value-panel__body › h3.value-list__title + dl.value-list › div.value-line (dt, dd.value-line__value, dd.value-delta.is-better | .is-worse).</p>
+
+  <template id="loadout">
+    <div class="loadout__grid">
+      <div class="slot-table">
+        <section class="slot-group">
+          <h2 class="slot-group__title">Waffen</h2>
+          <ul class="slot-list">
+            <li><div class="slot-row is-set"><button type="button" class="slot-row__main" aria-expanded="false"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-right"/></svg><span class="slot-row__slot">Nase</span><span class="slot-row__part">CF-447 Rhino</span><span class="chip-line"><span class="chip chip--primary">Geändert</span></span><span class="slot-row__values">S4 · 1.128 DPS</span></button><button type="button" class="btn btn-ghost btn-xs" aria-label="Nase: Teil ändern">Ändern</button></div></li>
+            <li><div class="slot-row"><button type="button" class="slot-row__main" aria-expanded="false"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-right"/></svg><span class="slot-row__slot">Flügel 1–4</span><span class="slot-row__part">4 × M5A Laser Cannon</span><span class="chip-line"></span><span class="slot-row__values">S3 · 612 DPS</span></button><button type="button" class="btn btn-ghost btn-xs" aria-label="Flügel 1–4: alle ändern">Alle ändern</button></div></li>
+          </ul>
+        </section>
+      </div>
+      <aside class="value-panel" aria-label="Werte">
+        <button type="button" class="value-panel__toggle"><span>Schaden <strong>3.576</strong> <span class="value-delta is-better">+412</span></span><span>Schild <strong>18.400</strong></span><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-up"/></svg></button>
+        <div class="value-panel__body">
+          <label><span class="form-label-sm">Vergleichen mit</span><select class="basis"><option>Standard-Loadout</option><option>Bergung</option></select></label>
+          <div>
+            <h3 class="value-list__title">Waffen</h3>
+            <dl class="value-list">
+              <div class="value-line"><dt>Schaden je Sekunde</dt><dd class="value-line__value">3.576</dd><dd class="value-delta is-better">+412<span class="visually-hidden"> (besser)</span></dd></div>
+              <div class="value-line"><dt>Davon Pilot</dt><dd class="value-line__value">1.128</dd><dd class="value-delta"><span aria-hidden="true">±0</span><span class="visually-hidden">unverändert</span></dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3 class="value-list__title">Verteidigung und Energie</h3>
+            <dl class="value-list">
+              <div class="value-line"><dt>Schild</dt><dd class="value-line__value">18.400</dd><dd class="value-delta"><span aria-hidden="true">±0</span><span class="visually-hidden">unverändert</span></dd></div>
+              <div class="value-line"><dt>Energiebedarf</dt><dd class="value-line__value">42 / 48</dd><dd class="value-delta is-worse">+6<span class="visually-hidden"> (schlechter)</span></dd></div>
+              <div class="value-line"><dt>Quantumgeschwindigkeit</dt><dd class="value-line__value">283 Mm/s</dd><dd class="value-delta is-worse">−12<span class="visually-hidden"> (schlechter)</span></dd></div>
+            </dl>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </template>
+
+  <script>
+    document.querySelectorAll('.loadout').forEach((loadout, index) => {
+      loadout.append(document.getElementById('loadout').content.cloneNode(true));
+      const toggle = loadout.querySelector('.value-panel__toggle');
+      const body = loadout.querySelector('.value-panel__body');
+      body.id = `values-${index}`;
+      toggle.setAttribute('aria-controls', body.id);
+      toggle.setAttribute('aria-expanded', loadout.dataset.open);
+      toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true')));
+    });
+  </script>
+</body>
+</html>

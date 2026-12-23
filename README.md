@@ -845,8 +845,20 @@ A ship's loadout: one table of slots, the calculated values beside it.
 - **Narrow** — below 600 px of the table's own width a row stacks slot, part, marks and values and
   indents by 12 instead of 22 px a level. Its buttons are 44 px high on touch.
 - **Read only** — the same table without *Ändern* and without the actions and fields.
+- **Values beside the table** `.loadout` › `.loadout__grid` — the slot table and
+  `aside.value-panel`, 370 px wide, which stays in view while the table scrolls and scrolls in
+  itself when it is taller than the screen. `.value-panel__body` holds groups of
+  `h3.value-list__title` and `dl.value-list` › `div.value-line`: the name, the
+  `.value-line__value` and the difference to the compared loadout as `.value-delta`, green
+  `.is-better`, red `.is-worse`, muted when unchanged. More is not always better (power draw), so a
+  coloured difference also says „besser" or „schlechter" for a screen reader.
+- **Value bar** — below 980 px of the loadout's own width, so on phones, tablets and in a narrow
+  dialog, the same panel is a bar at the bottom edge, above the tab bar and the save bar:
+  `button.value-panel__toggle` (52 px, `aria-expanded`, `aria-controls`) shows damage and shield and
+  opens the body upwards, at most 62 % of the screen high. Beside the table the button is hidden and
+  the body always open.
 
-Specimen: `components/SlotTable/preview.html`.
+Specimens: `components/SlotTable/preview.html`, `components/ValuePanel/preview.html`.
 
 ### Einsatz overview
 
