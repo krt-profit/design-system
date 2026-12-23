@@ -1030,8 +1030,11 @@ Specimens: `components/KpiCard/preview.html`, `components/BankPatterns/preview.h
   sticky form action bar on the page) + `--krt-value-bar-height` (the value bar of a loadout) at
   the bottom. An element's own `scroll-margin` holds
   only the gap beyond that.
-- **Fan-Kit band** `.krt-fankit-band/-logo/-trademark` — Star Citizen Fan Kit compliance at
-  the end of the home `<main>`; logo unchanged, trademark notice ≥ 10 pt.
+- **Fan-Kit band** `.krt-fankit-band/-logo/-disclaimer/-official` — Star Citizen Fan Kit compliance
+  at the end of the home `<main>`: the unchanged logo beside the Agreement notice (verbatim English,
+  ≥ 10 pt) and as tall as it, the official site link below. The notice wraps to four lines at the
+  reading measure and to five on a band of 37–43 rem; below 37 rem the logo keeps four lines and
+  aligns with the top of the notice.
   Asset: `assets/made-by-the-community.png`.
 
 Specimen: `components/AppChrome/preview.html`.
