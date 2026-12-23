@@ -1,0 +1,42 @@
+<!-- @dsCard group="Components" height=760 width=900 subtitle="Small map beside a route: one field per system in flight order, side by side on a phone, with its loading and failed form" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+  body > * { min-width: 0; }
+</style>
+</head>
+<body>
+  <p class="pv-label">Route durch zwei Systeme — ein Feld je System; auf dem Handy nebeneinander zum Wischen</p>
+  <div class="route-maps" data-scrolls role="group" aria-label="Route auf der Sternenkarte">
+    <a class="route-map" href="#" aria-label="Stanton: Stopps 1 und 2 auf der Sternenkarte zeigen">
+      <svg class="route-map__drawing" viewBox="-200 -95 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle class="map-orbit" r="70"/><g class="map-body map-body--star"><circle class="map-body__disc" r="7"/></g>
+        <g class="map-path"><path class="map-path__halo" d="M-110 30L-20 -50L120 10"/><path class="map-path__line" d="M-110 30L-20 -50L120 10"/><path class="map-path__arrow" d="M-5 -5L5 0L-5 5" transform="translate(-65 -10) rotate(-42)"/></g>
+        <use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-station" x="-121" y="19" width="22" height="22"/><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-landing" x="-31" y="-61" width="22" height="22"/><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-gateway" x="109" y="-1" width="22" height="22"/>
+        <g class="map-badge" transform="translate(-90 14)"><rect class="map-badge__box" x="-10" y="-8.5" width="20" height="17" rx="4"/><text class="map-badge__text">1</text></g><g class="map-badge" transform="translate(0 -66)"><rect class="map-badge__box" x="-10" y="-8.5" width="20" height="17" rx="4"/><text class="map-badge__text">2</text></g>
+      </svg>
+      <span class="route-map__name">Stanton</span>
+    </a>
+    <a class="route-map" href="#" aria-label="Pyro: Stopp 3 auf der Sternenkarte zeigen">
+      <svg class="route-map__drawing" viewBox="-200 -95 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle class="map-orbit" r="60"/><g class="map-body map-body--star"><circle class="map-body__disc" r="7"/></g>
+        <g class="map-path"><path class="map-path__halo" d="M-120 -20L70 40"/><path class="map-path__line" d="M-120 -20L70 40"/><path class="map-path__arrow" d="M-5 -5L5 0L-5 5" transform="translate(-25 10) rotate(17)"/></g>
+        <use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-gateway" x="-131" y="-31" width="22" height="22"/><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-station" x="59" y="29" width="22" height="22"/>
+        <g class="map-badge" transform="translate(90 24)"><rect class="map-badge__box" x="-10" y="-8.5" width="20" height="17" rx="4"/><text class="map-badge__text">3</text></g>
+      </svg>
+      <span class="route-map__name">Pyro</span>
+    </a>
+  </div>
+
+  <p class="pv-label">Route in einem System — volle Breite; hier beim Laden und nach einem Fehler</p>
+  <div class="route-maps"><div class="route-map" aria-busy="true"><p class="route-map__note" role="status"><span class="krt-spinner" aria-hidden="true"></span>Karte wird geladen</p></div></div>
+  <div class="route-maps"><a class="route-map" href="#"><span class="route-map__note">Die Karte konnte nicht geladen werden. Auf der Sternenkarte öffnen</span></a></div>
+
+  <p class="pv-mono">.route-maps › a.route-map (aria-label nennt System und Stopps) › svg.route-map__drawing + .route-map__name | .route-map__note. Ab 769 px je Feld mindestens 300 px breit und 190 px hoch; bis 768 px 130 px hoch, 84 % breit, mit Einrasten; ein einzelnes Feld über die volle Breite.</p>
+</body>
+</html>

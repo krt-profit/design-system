@@ -1,0 +1,73 @@
+<!-- @dsCard group="Components" height=1500 width=760 subtitle="Starmap controls: the map menu, zoom and reset, filter chips, messages with an action, loading, failed and changed map data" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .field { position: relative; height: 420px; background: var(--surface-canvas); border: var(--border-hairline); }
+  .field svg.ground { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .notes { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+</style>
+</head>
+<body>
+  <p class="pv-label">Menü der Karte offen — der Knopf nennt die gewählte Ansicht; rechts unten Zoom und Zurücksetzen</p>
+  <div class="field">
+    <div class="map-top">
+      <div class="map-top__row">
+        <div class="map-menu">
+          <button type="button" class="btn btn-ghost" aria-expanded="true" aria-controls="menu" aria-label="Ansicht und Ebenen: Aufsicht"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-layers"/></svg> <span>Aufsicht</span> <svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-down"/></svg></button>
+          <div class="map-menu__panel" id="menu">
+            <h3 class="map-menu__title" id="view">Darstellung</h3>
+            <div class="krt-segmented krt-segmented--sm" role="group" aria-labelledby="view"><button type="button" class="krt-segmented__item" aria-pressed="true">Aufsicht</button><button type="button" class="krt-segmented__item" aria-pressed="false">Schema</button><button type="button" class="krt-segmented__item" aria-pressed="false">3D</button></div>
+            <h3 class="map-menu__title">Ebenen</h3>
+            <label class="krt-switch"><input type="checkbox" role="switch" checked><span>Bestand</span></label>
+            <label class="krt-switch"><input type="checkbox" role="switch"><span>Handelsrouten</span></label>
+            <h3 class="map-menu__title">Hintergrund</h3>
+            <label class="krt-switch"><input type="checkbox" role="switch" checked><span>Sternenfeld</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-controls">
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="Eine Ebene höher" title="Eine Ebene höher"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-up"/></svg></button>
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="Vergrößern" title="Vergrößern"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-plus"/></svg></button>
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="Verkleinern" title="Verkleinern"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-minus"/></svg></button>
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="Ausschnitt zurücksetzen" title="Ausschnitt zurücksetzen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-reset"/></svg></button>
+    </div>
+  </div>
+
+  <p class="pv-label">Filter auf der Karte, Meldung mit Aktion links unten, Hinweis auf neue Kartendaten in der Mitte</p>
+  <div class="field">
+    <div class="map-top">
+      <div class="map-top__row">
+        <button type="button" class="btn btn-ghost" aria-expanded="false" aria-label="Ansicht und Ebenen: Schema"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-layers"/></svg> <span>Schema</span> <svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-down"/></svg></button>
+        <button type="button" class="btn btn-ghost is-filtered"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-filter"/></svg> <span>Filter</span> <span class="filter-count">2</span></button>
+      </div>
+      <div class="map-top__row">
+        <span class="filter-chip">Kauft Agricium <button type="button" class="filter-chip__remove" aria-label="Filter Kauft Agricium entfernen" title="Filter Kauft Agricium entfernen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-close"/></svg></button></span>
+        <span class="filter-chip">Raffinerie <button type="button" class="filter-chip__remove" aria-label="Filter Raffinerie entfernen" title="Filter Raffinerie entfernen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-close"/></svg></button></span>
+      </div>
+      <p class="map-note" role="status"><span class="krt-spinner" aria-hidden="true"></span>Pyro wird noch geladen</p>
+    </div>
+    <div class="map-bottom">
+      <button type="button" class="krt-livesync-pill"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-reset"/></svg>Neue Kartendaten zeigen</button>
+      <p class="map-note" role="status">Zeigt nur Orte, die Agricium kaufen. <button type="button" class="map-note__action">Rückgängig</button></p>
+    </div>
+    <div class="map-controls">
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="Ausschnitt zurücksetzen" title="Ausschnitt zurücksetzen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-reset"/></svg></button>
+    </div>
+  </div>
+
+  <p class="pv-label">Hinweise auf der Karte — .alert in knapper Form, mit genau einer Aktion</p>
+  <div class="notes">
+    <p class="alert alert-danger map-note" role="alert">Pyro konnte nicht geladen werden. <button type="button" class="map-note__action">Erneut versuchen</button></p>
+    <p class="alert alert-warning map-note">Preise fehlen gerade. Orte und Entfernungen stimmen. <button type="button" class="map-note__action">Erneut versuchen</button></p>
+    <p class="alert alert-info map-note">Dieser Ort ist auf der Karte nicht mehr vorhanden. <button type="button" class="map-note__action">Zur Übersicht</button></p>
+  </div>
+
+  <p class="pv-mono">.map-top › .map-top__row (.map-menu, Filterknopf, .filter-chip) + .map-note; .map-menu › .btn-ghost (layers + Name der Ansicht) + .map-menu__panel (.map-menu__title, .krt-segmented, .krt-switch). .map-controls › .btn-ghost.btn-icon 44 × 44. .map-bottom › .krt-livesync-pill + .map-note (Text + .map-note__action); .alert.map-note als Hinweis, .krt-spinner beim Laden.</p>
+</body>
+</html>

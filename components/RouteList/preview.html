@@ -1,0 +1,64 @@
+<!-- @dsCard group="Components" height=720 width=860 subtitle="Stop list with its legs for a route, a running flight and a measurement, the flight bar and the switch for avoided places" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; }
+  .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-4); align-items: start; }
+  .column { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .panel { overflow: hidden; background: var(--surface-panel); border: var(--border-hairline); border-radius: var(--radius-box); }
+  .panel__body { padding: var(--space-3); }
+</style>
+</head>
+<body>
+  <div class="columns">
+    <div class="column">
+      <p class="pv-label">Laufender Flug — was erledigt ist, tritt zurück; der jetzige Schritt ist hervorgehoben</p>
+      <div class="panel">
+        <div class="route-flight">
+          <p class="route-flight__step"><strong>Stopp 2 von 4</strong><br>HDMS-Edmond · 2 Ladeaufträge offen</p>
+          <div class="route-flight__actions"><button type="button" class="btn btn-ghost">Zurück</button><button type="button" class="btn btn--cta"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-clipboard-check"/></svg> <span>Ladeaufträge abhaken (2)</span></button></div>
+        </div>
+        <div class="panel__body">
+          <ol class="route-list">
+            <li>
+              <button type="button" class="route-stop is-done"><span class="route-badge">1</span><span class="route-stop__name">Everus Harbor<span class="visually-hidden"> (erledigt)</span></span><span class="route-stop__sub">64 SCU Agricium kaufen</span></button>
+              <div class="route-leg is-done">4:10 min · 28,4 Gm<span class="route-leg__facts">2 Wegpunkte</span></div>
+            </li>
+            <li>
+              <button type="button" class="route-stop is-current" aria-current="step"><span class="route-badge">2</span><span class="route-stop__name">HDMS-Edmond</span><span class="route-stop__sub">32 SCU Agricium verkaufen, 16 SCU Laranite kaufen</span><span class="route-warning"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-warning"/></svg>Gefahr hoch</span></button>
+              <div class="route-leg">9:32 min · 61,0 Gm<span class="route-leg__facts">1 Sprung nach Pyro</span><span class="route-warning"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-warning"/></svg>Umweg: 12,3 Gm länger als der direkte Weg</span></div>
+            </li>
+            <li>
+              <button type="button" class="route-stop"><span class="route-badge">3</span><span class="route-stop__name">Checkmate Station</span><span class="route-stop__sub">32 SCU Agricium verkaufen</span></button>
+              <div class="route-leg is-unknown">Dauer unbekannt<span class="route-warning"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-warning"/></svg>Lage des Ziels unbekannt</span></div>
+            </li>
+            <li>
+              <button type="button" class="route-stop is-unknown"><span class="route-badge">4</span><span class="route-stop__name">Rustville</span><span class="route-stop__sub">16 SCU Laranite verkaufen · nicht auf der Karte</span></button>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="column">
+      <p class="pv-label">Messung — Buchstaben statt Nummern, Abschnitte mit Entfernung und Dauer</p>
+      <div class="panel">
+        <div class="panel__body">
+          <ol class="route-list">
+            <li><button type="button" class="route-stop"><span class="route-badge route-badge--measure">A</span><span class="route-stop__name">Port Tressler</span></button><div class="route-leg">22,8 Gm · 3:22 min</div></li>
+            <li><button type="button" class="route-stop"><span class="route-badge route-badge--measure">B</span><span class="route-stop__name">MIC-L1</span></button><div class="route-leg">38,4 Gm · 5:41 min</div></li>
+            <li><button type="button" class="route-stop"><span class="route-badge route-badge--measure">C</span><span class="route-stop__name">Area18</span></button></li>
+          </ol>
+        </div>
+      </div>
+      <p class="pv-label">Gemiedenes beachten — an: gelber Rahmen und Hinweis</p>
+      <div class="route-avoid"><label class="krt-switch"><input type="checkbox" role="switch" checked aria-describedby="pv-avoid"><span>Gemiedenes beachten</span></label><p class="route-avoid__hint" id="pv-avoid">Der Weg führt um 3 gemiedene Orte herum und kann länger sein.</p></div>
+      <div class="route-avoid"><label class="krt-switch"><input type="checkbox" role="switch"><span>Gemiedenes beachten</span></label><p class="route-avoid__hint">Der Weg führt um 3 gemiedene Orte herum und kann länger sein.</p></div>
+    </div>
+  </div>
+  <p class="pv-mono">ol.route-list › li › .route-stop (button | div; .is-current mit aria-current="step", .is-done, .is-unknown) › .route-badge (--measure) + __name + __sub + .route-warning; dann .route-leg (gleiche Zustände) mit .route-leg__facts und .route-warning. .route-flight › __step + __actions. .route-avoid › .krt-switch + __hint.</p>
+</body>
+</html>

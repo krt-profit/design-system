@@ -1,0 +1,30 @@
+<!-- @dsCard group="Components" height=400 width=760 subtitle="Map link behind the name of a place: in a table, in a sentence and in a details list" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+  p, dl { margin: 0; }
+</style>
+</head>
+<body>
+  <p class="pv-label">In einer Liste — der Name bleibt Text, nur das Zeichen dahinter führt zur Karte</p>
+  <section class="list-panel">
+    <table class="data-table data-table--compact">
+      <thead><tr><th>Ort</th><th class="num">Menge</th></tr></thead>
+      <tbody>
+        <tr><td><span class="place-name">Everus Harbor<a class="place-map" href="#" aria-label="Everus Harbor auf der Sternenkarte zeigen" title="Everus Harbor auf der Sternenkarte zeigen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-starmap"/></svg></a></span></td><td class="num">128 SCU</td></tr>
+        <tr><td><span class="place-name">HUR-L1 Green Glade Station<a class="place-map" href="#" aria-label="HUR-L1 Green Glade Station auf der Sternenkarte zeigen" title="HUR-L1 Green Glade Station auf der Sternenkarte zeigen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-starmap"/></svg></a></span></td><td class="num">32 SCU</td></tr>
+        <tr><td><span class="place-name">Ort ohne Verknüpfung</span></td><td class="num">4 SCU</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <p class="pv-label">Im Satz und in Kopfdaten</p>
+  <p>Treffpunkt ist <span class="place-name">Port Tressler<a class="place-map" href="#" aria-label="Port Tressler auf der Sternenkarte zeigen" title="Port Tressler auf der Sternenkarte zeigen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-starmap"/></svg></a></span> um 20:00 Uhr.</p>
+  <dl class="kv-compact"><dt class="kv-key">Standort</dt><dd class="kv-val" style="margin:0"><span class="place-name">Lorville<a class="place-map" href="#" aria-label="Lorville auf der Sternenkarte zeigen" title="Lorville auf der Sternenkarte zeigen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-starmap"/></svg></a></span></dd></dl>
+  <p class="pv-mono">.place-name › Name + a.place-map (Icon starmap, aria-label + title „… auf der Sternenkarte zeigen“). 32 × 32 mit der Maus, 44 × 44 bei Berührung; ohne Verknüpfung kein Zeichen.</p>
+</body>
+</html>

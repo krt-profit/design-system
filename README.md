@@ -214,6 +214,26 @@ Component: `.chip.chip--item-class-<c>` (e.g. `<span class="chip chip--item-clas
 next to a neutral `.chip.chip--data` carrying size and grade (`S1 · A`). An item without a known
 class gets no class chip. Specimen: `components/ItemClassChip/preview.html`.
 
+**Starmap tints** — the starmap draws a planet in its `--krt-planet-<p>-stripe` hue (its hash hue
+without one of its own) and a moon in that hue mixed half with `--control-bg-hover`. What the planet
+palette lacks is added here: the one warm white all stars share, and four steps from dark to light
+per surface type, from which the browser paints a body shown large. They carry **body identity
+only** — never status, department or action — and appear on nothing but the map and its legend.
+
+| Token | German name | Step 1 | Step 2 | Step 3 | Step 4 |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| `--krt-star` | Stern (Ton) | `#F3E6C8` | | | |
+| `--krt-body-rock-1` … `-4` | Fels (also a body without a type) | `#4A4745` | `#67625E` | `#837D76` | `#9D968D` |
+| `--krt-body-ice-1` … `-4` | Eis | `#5F7A8D` | `#86A0B2` | `#AFC4D1` | `#DBE6EC` |
+| `--krt-body-desert-1` … `-4` | Wüste | `#6B4A2C` | `#8F6A3F` | `#B38D58` | `#CDAF7E` |
+| `--krt-body-gas-1` … `-4` | Gas | `#7D5A4C` | `#A47A66` | `#C79F88` | `#DCC0A9` |
+| `--krt-body-city-1` … `-4` | Stadt | `#2C2723` | `#443A31` | `#5D4D3D` | `#E0B878` |
+| `--krt-body-temperate-1` … `-4` | Gemäßigt | `#234C66` | `#2F6D84` | `#5F7A45` | `#8D8F5C` |
+| `--krt-body-volcanic-1` … `-4` | Vulkanisch | `#241D1D` | `#3B2B2B` | `#553630` | `#C2452C` |
+| `--krt-body-star-1` … `-4` | Stern (Oberfläche) | `#D9A75A` | `#F0CF8C` | `#FBE9BD` | `#FFFAF0` |
+
+Component: `.map-body` (see Starmap). Specimen: `components/MapBodies/preview.html`.
+
 ---
 
 ## Surfaces & controls
@@ -688,6 +708,207 @@ could not tell where one group ends.
 
 Specimen: `components/GroupBands/preview.html`.
 
+### Starmap
+
+The map of the star systems: own graphics only — no image file, no Fan Kit asset, nothing traced
+from the game. Orange marks the selection and nothing else on the map; no status or department
+colour tells a kind of place. Everything drawn sits on the canvas.
+
+- **Bodies** `.map-body` (an SVG `g` or `svg`) — a small body is one `circle.map-body__disc` in the
+  hue of `--map-tone`, which the page sets to the planet's `--krt-planet-<p>-stripe` (see Starmap
+  tints). `.map-body--moon` takes its planet's `--map-tone` and mutes it, `.map-body--star` uses
+  `--krt-star` and stands on a `.map-body__glow` ring. Every body has a light edge in Grau 2 text
+  (`#9AA1AB`, 7.4:1 on the canvas), so a dark planet stays visible.
+- **Surfaces** — from a radius of 26 px a body shows its painted surface instead of the disc, framed
+  by a 3 px `.map-body__ring` in its hue and the 1 px `.map-body__edge`. The browser paints the
+  surface from the four `--krt-body-<type>-*` steps, seeded by the body's id, so the same body always
+  looks the same; planets and moons are dimmed to 62 % so symbols and names stay readable, a star
+  keeps its light. `components/MapBodies/surface.js` is the reference painter.
+- **Place symbols** `.map-symbol` › `<use href="#krt-map-<kind>"/>` from the sprite
+  `assets/krt-map-symbols.svg` (its own file, so only pages with a map or place list carry it) — one
+  shape per kind, all in Grau 1, told apart by shape alone: `landing` (Landezone), `gateway`,
+  `station`, `outpost` (Außenposten), `lagrange`, `asteroid` (Asteroidenbasis), `installation`
+  (Anlage), `special` (Besonderer Ort). A canvas-coloured halo carries them over any painted
+  surface. `#krt-map-system` marks a system, `#krt-map-body` on `.map-symbol.map-body` a star,
+  planet or moon. The same 22 px symbol stands on the map, in lists, filters and search results;
+  beside its name it is `aria-hidden`.
+- **Marker** `g.map-marker` — a `use.map-symbol` (`x="-11" y="-11" width="22" height="22"`) with its
+  `.map-label`. `.is-selected` turns the symbol orange on the `.map-marker__disc` (radius 14) and
+  its name bold; `.is-cursor` shows the keyboard cursor `.map-marker__cursor` (radius 16), a dashed
+  light ring, so the cursor and the selection never look alike. The marker nearest to a tap within
+  22 px takes it, so every marker has a 44 px touch area.
+- **Stock signs** `.map-stock` — a small crate at the marker's top right, `#krt-map-stock-own` filled
+  for the member's own stock and `#krt-map-stock-unit` outlined for the org unit's, 13 px apart when
+  both show. No number. Groups and bodies carry the signs of what they hold.
+- **Group** — crowded markers of one kind stand as `.map-group__disc` (radius 12.5) with the
+  `.map-group__count` in it. Landing zones, gateways, stations and measuring points are never grouped.
+- **Names and lines** — `.map-label` (`--body` for stars, planets and moons, a muted
+  `.map-label__count` tspan for a count), `.map-leader` + `.map-leader__dot` to a name set aside,
+  `.map-orbit`, `.map-equator`, `.map-system` (the disc of a system in the overview), `.map-jump`
+  (dotted, between systems), `.map-branch` (`--trunk`) for the connectors of the Schema view.
+- **Star field** `.map-starfield` — the one exception to the flat canvas: Grau 2 dots behind the
+  map area only, one per about 5,200 px², radius 0.4–0.85 px, 18–48 % opacity, smaller and darker
+  than any marker. It does not move by itself, is `aria-hidden`, absent under forced colours and can
+  be switched off.
+- **Forced colours** — bodies become outlined discs, symbols and lines take `CanvasText`, the
+  selection `Highlight`.
+- **Link to the map** `.place-name` › the name, then `a.place-map` with the `starmap` icon — wherever
+  a place that is linked to the starmap is named: tables, details, orders, missions. The name stays
+  plain text; only the icon leads to the map, labelled „… auf der Sternenkarte zeigen" (`aria-label`
+  and `title`). Muted, orange on hover, 32 × 32 px with a mouse and 44 × 44 px on touch without
+  making its line taller. A place without a link carries no icon.
+
+- **Page** `.map-page` — edge to edge in `<main>`, as high as the room between header, footer and tab
+  bar. `.map-page__bar` holds the `h1.map-page__title` and the path `nav.map-crumbs` ›
+  `button.map-crumbs__step` (Übersicht › System › Körper, the last one `aria-current="true"`, 44 px
+  high, scrolls sideways when long); `.map-page__grid` holds the `.map-page__stage` with the
+  `.map-page__canvas` (`svg` or `canvas`), then `aside.map-page__panel--list` and
+  `aside.map-page__panel--detail`, which carries `hidden` while nothing is open. Three arrangements,
+  measured on the page's own width by the container `map-page`, because these are not device classes:
+  - **From 1200 px** — the list left (300 px), the map, the details right (380 px); without open
+    details the map takes their room.
+  - **768 to 1199 px** — one 380 px column on the right; open details replace the list, closing them
+    brings it back.
+  - **Below 768 px** — list and details share one bottom sheet with a Grau 2 upper edge, box corners
+    and a `button.map-page__grip`. `data-sheet` sets its height: `peek` (grip and head only), `half`
+    (50 %) and `full` (82 %). The grip steps through the heights on click and key and follows a drag;
+    it has its own label („Höhe der Details ändern"). The map keeps the room above the sheet, so its
+    controls are never covered. The title stays for screen readers only.
+- **Details** — `header.map-page__head.place-head` › `.place-head__top` (symbol, `.place-head__name`
+  with `h2.place-head__title` and one `.place-head__meta` line, then 44 px icon buttons, *Schließen*
+  last), a `.chip-line`, `.place-head__actions`; then a `.tab-nav` and the scrolling
+  `.map-page__body`. The head never scrolls away, and is what `peek` leaves visible.
+- **Place list** — `.map-page__body.map-page__body--flush` with one `h3.place-list__title` per kind
+  and `ul.place-list` › `button.master-row`: symbol, `.place-list__main` with a muted
+  `.place-list__sub`, then an optional `.place-list__value` or stock sign. The open place is
+  `.is-active` with `aria-current="true"`.
+- **Map menu** `.map-menu` — top left on the stage, one ghost button with the `layers` icon, the
+  **name of the current view** and a chevron, so the chosen view is readable while the menu is
+  closed. It opens `.map-menu__panel` (`--z-popover`): *Darstellung* as a small segmented control
+  (Aufsicht · Schema · 3D), *Ebenen* and *Hintergrund* as switches, each group under a
+  `.map-menu__title`. A choice takes effect at once and leaves the menu open.
+- **Map controls** `.map-controls` — bottom right, a column of 44 × 44 px ghost icon buttons: one
+  level up (`chevron-up`), `plus`, `minus`, `reset`. Never orange: the map's one accent is the
+  selection.
+- **On the map** — `.map-top` stacks what stands under the menu: `.map-top__row` for menu, filter
+  button and `.filter-chip`s (opaque here, their remove button 44 px on touch), then notes.
+  `.map-bottom` holds messages left of the controls. Both let the pointer through between their
+  parts, so the map under them stays draggable.
+- **Note** `.map-note` — one short sentence and at most one `button.map-note__action` (link style,
+  44 px on touch). It is the **message with an action** after a step the reader may want to take back
+  („Zeigt nur Orte, die Agricium kaufen. Rückgängig", `role="status"`), stays until the next step
+  and never covers the controls. With a `.krt-spinner` it says what still loads („Pyro wird noch
+  geladen", `role="status"`). As `.alert.map-note` it is a notice in its hue: danger with `role="alert"`
+  for map data that failed („… konnte nicht geladen werden. Erneut versuchen"), warning for a
+  limited map, info for a place that is gone.
+- **Changed map data** — `.krt-livesync-pill` inside `.map-bottom`: „Neue Kartendaten zeigen" with
+  the `reset` icon, centred over the messages. The map changes only when it is pressed.
+- **Count tiles** `ul.count-tiles` › `button.count-tile` — what a body or system holds, one tile per
+  kind: the name left, the `.count-tile__count` right. A tile is a button that sets the matching
+  filter (`aria-pressed`, selected like every control: tint, orange frame, 3 px underline), so a
+  count is never a dead number.
+- **Flash and highlight** — a filter chip that a click elsewhere added carries `.is-added` and
+  flashes orange three times in 1.8 s, so the reader sees what changed; under reduced motion it gets
+  a steady orange outline instead. A row or tile whose value a live update changed carries
+  `.is-updated`: a green tint that fades within 3 s; under reduced motion the tint stands still. The
+  script removes both classes after 3 s. The list is not re-sorted under the reader's eyes.
+
+Specimens: `components/MapSymbols/preview.html`, `components/MapBodies/preview.html`,
+`components/PlaceMap/preview.html`, `components/MapPage/preview.html`,
+`components/MapControls/preview.html`, `components/MapFeedback/preview.html`.
+### Routes and measuring
+
+A trade route and a measurement on the starmap, and the list that says the same in words.
+
+- **Path** `g.map-path` — `.map-path__halo` (canvas, below everything) then `.map-path__line` per leg.
+  A route is solid light blue (`--color-info-text`), so it never reads as the orange selection;
+  `--measure` is a dashed white line. `.map-path__arrow` in the middle of a leg gives its direction,
+  `.map-path__point` marks a quantum waypoint, `.map-path__label` carries „4:10 min · 28,4 Gm". A way
+  there and back runs as two parallel lines, each on the right in flight direction.
+- **States** — on lines, arrows and badges alike: `.is-current` (thicker line, white frame on the
+  badge), `.is-done` (muted, still 3:1 on the canvas), `.is-unknown` for a place whose position is not
+  known (dotted, badge as a dashed outline) and `.is-through` for what lies behind the globe in 3D
+  (dashed and muted).
+- **Badge** `g.map-badge` › `rect.map-badge__box` (17 px high, corner 4) + `text.map-badge__text` — at
+  the top right corner of the symbol: numbers for the stops of a route („1 · 5", from four on
+  „1 · 5 · +2"), letters on white with `--measure` for measuring points.
+- **Signs** — `use.map-ship` (`#krt-map-ship`, 26 × 20) at the current stop or in the middle of the
+  current leg, turned in flight direction; `use.map-warning` (`#krt-map-warning`, 20 × 20) beside a
+  stop with danger and over a leg with a detour. The list says in words what the sign warns of.
+- **Exit mark** `g.map-exit` (`role="button"`, `tabindex="0"`, `aria-label`) — where the path leaves
+  the system: „weiter nach Pyro · Stopp 3 ›" in a 22 px `.map-exit__box` with a 44 px high
+  `.map-exit__hit`. It leads to the next system.
+- **Step back** — beside an open route other places carry `.map-marker.is-aside`: 45 % and no name,
+  still selectable. A measurement begun over a route puts `.is-behind` on the route's path and badges.
+- **Stop list** `ol.route-list` — the same path in words, and the way for keyboard and screen reader;
+  one list for a route, a running flight and a measurement. Each `li` holds a `.route-stop`
+  (a `button` that selects the place, a `div` where there is nothing to select): the
+  `.route-badge` in the tone of the map (`--measure` for letters), `.route-stop__name`, a muted
+  `.route-stop__sub` with what is bought and sold; then the `.route-leg` to the next stop on a
+  vertical rule: duration and Gm, muted `.route-leg__facts`. A `.route-warning` (`warning` icon and
+  text) names danger, detour and an unknown position.
+- **States in the list** — `.is-current` (tint, white frame on the badge, `aria-current="step"`; on a
+  leg a bright rule), `.is-done` (muted, plus a visually hidden „erledigt"), `.is-unknown` (dashed
+  badge or rule, plus the reason in words).
+- **Flight bar** `.route-flight` — above the list while a flight runs: `.route-flight__step` says
+  where it stands, `.route-flight__actions` holds *Zurück* (ghost) and the one filled CTA for the next
+  step („Angekommen", „Stopp erledigt", „Ladeaufträge abhaken (n)"). A reader sees no buttons.
+- **Avoided places** `.route-avoid` — the switch *Gemiedenes beachten* in a tile. While it is on, the
+  tile has a yellow frame and shows `.route-avoid__hint`, because the shown way is not the shortest.
+- **Small map** `.route-maps` › `a.route-map` — the drawing of the route view without controls
+  (`svg.route-map__drawing`, hidden from screen readers) beside a route, one field per system in
+  flight order with its `.route-map__name` at the bottom left. The whole field opens the starmap; its
+  `aria-label` names the system and the stops. Fields are 190 px high and at least 300 px wide; up to
+  768 px they are 130 px high and 84 % wide and scroll sideways with the next one showing at the edge.
+  A single field takes the full width. `.route-map__note` carries the loading state (`aria-busy`,
+  `.krt-spinner`) and the failure, which keeps the link to the starmap.
+
+Specimens: `components/MapPaths/preview.html`, `components/RouteList/preview.html`,
+`components/RouteMap/preview.html`.
+
+### Loadouts
+A ship's loadout: one table of slots, the calculated values beside it.
+
+- **Slot table** `.slot-table` — one `section.slot-group` per category (Waffen, Raketen und Torpedos,
+  Verteidigung, Energie und Kühlung, Antrieb, Systeme, Lackierung) with its `h2.slot-group__title`
+  on the bar surface over the 2 px orange rule, then `ul.slot-list` with one `li` per slot. Slots
+  below a slot stand in a further `ul.slot-list` inside the same `li`, up to three levels deep; the
+  nesting sets the indentation and says it to a screen reader.
+- **Row** `.slot-row` — `button.slot-row__main` (`aria-expanded`, `aria-controls`) with the
+  `chevron-right` icon, which turns when open, then `.slot-row__slot` (muted), `.slot-row__part`
+  (bold; `--fixed` regular; `--empty` „Leer"), the marks as chips in a `.chip-line` and two key
+  values in `.slot-row__values`. Behind it *Ändern* as `.btn.btn-ghost.btn-xs`, labelled with its
+  slot. `.is-set` marks an own entry with an orange edge, `.is-stale` a part the game data no longer
+  knows with a yellow one; a chip always says the same in words („Geändert", „Nicht mehr in den
+  Spieldaten").
+- **Fixed part** — carries the chip „Fest" and no button; its changeable slots follow below it.
+- **Equal neighbours** — three or more equal slots without slots of their own are one row
+  („Rakete 1–12", „12 × Ignite II") with *Alle ändern*; opening it lists them.
+- **Open row** `.slot-detail` — a tile below the row, in place: `.slot-detail__actions` with
+  *Teil wählen* (outline, `swap`), *Slot leeren*, *Standard*, *Übertragen*, then
+  `.slot-detail__fields` with labelled fields and one `.quality-block` per recipe position (label,
+  range, number). Several rows may be open.
+- **Without a slot** — „Einträge ohne Slot" and „Notizen ohne Slot" are a `.card` each above the
+  table: `.choice-list` › `.choice-tile` with *Übertragen* and *Entfernen*. The card is absent when
+  there is nothing in it.
+- **Narrow** — below 600 px of the table's own width a row stacks slot, part, marks and values and
+  indents by 12 instead of 22 px a level. Its buttons are 44 px high on touch.
+- **Read only** — the same table without *Ändern* and without the actions and fields.
+- **Values beside the table** `.loadout` › `.loadout__grid` — the slot table and
+  `aside.value-panel`, 370 px wide, which stays in view while the table scrolls and scrolls in
+  itself when it is taller than the screen. `.value-panel__body` holds groups of
+  `h3.value-list__title` and `dl.value-list` › `div.value-line`: the name, the
+  `.value-line__value` and the difference to the compared loadout as `.value-delta`, green
+  `.is-better`, red `.is-worse`, muted when unchanged. More is not always better (power draw), so a
+  coloured difference also says „besser" or „schlechter" for a screen reader.
+- **Value bar** — below 980 px of the loadout's own width, so on phones, tablets and in a narrow
+  dialog, the same panel is a bar at the bottom edge, above the tab bar and the save bar:
+  `button.value-panel__toggle` (52 px, `aria-expanded`, `aria-controls`) shows damage and shield and
+  opens the body upwards, at most 62 % of the screen high. Beside the table the button is hidden and
+  the body always open.
+
+Specimens: `components/SlotTable/preview.html`, `components/ValuePanel/preview.html`.
+
 ### Einsatz overview
 
 The participant-facing overview of an Einsatz, readable in ~10 s:
@@ -841,6 +1062,12 @@ confirm dialog. A new icon is a new `<symbol>` in the sprite, never an icon libr
 | Herunterladen / Import | `download` / `upload` | icon + text |
 | Sammelübersicht | `list` | icon + text |
 | Entfernen (clear a field) | `minus` | icon + text |
+| Ort auf der Sternenkarte zeigen | `starmap` | icon-only behind the name (`.place-map`) |
+| Kartenansicht und Ebenen | `layers` | icon + name of the view |
+| Kopieren (a loadout, a link) | `copy` | icon + text |
+| Teilen / Freigabe (a loadout by code) | `share` | icon + text |
+| Messen / Von hier messen (starmap) | `ruler` | icon + text, icon-only in the head of the details on a phone |
+| Route auf der Karte zeigen | `route` | icon + text |
 | Schließen (dialog ✕) | `close` | icon-only |
 
 Specimens: `components/IconSet/preview.html`, `components/Iconography/preview.html`.
@@ -876,7 +1103,7 @@ Specimens: `components/IconSet/preview.html`, `components/Iconography/preview.ht
   Department/semantic hues appear only as tags, row tints and status.
 - **Type.** One typeface: **Lato**. Headings bold 700 in Grau 1, sentence case, no tracking.
   Body Lato Light 300, Bold 700 for emphasis/labels, Grau 1.
-- **Backgrounds.** Flat canvas; no photographic heroes in-app. Optional technical markers:
+- **Backgrounds.** Flat canvas (the starmap alone lays a star field on it); no photographic heroes in-app. Optional technical markers:
   a faint orange 24 px HUD grid, a soft radial orange bloom (login). The `.greeting`
   banner fades panel → transparent; gradients are otherwise avoided.
 - **Containers.** `.list-panel` / `.card` are boxes (`#1A1E24`, `#2A3038` frame, 10 px), tiles
@@ -983,7 +1210,7 @@ theme**, which mirrors the tokens in `keycloak/krt-keycloak-tokens.css`.
 | `krt-components.css` | component CSS |
 | `components/<Name>/preview.html` | specimen cards; helper styles in `preview/_card.css` |
 | `fonts/` | Lato Thin → Black, each + italic (WOFF2 + TTF) |
-| `assets/` | brand mark, lockup, favicon, Basetool logo (SVG + PNG 16/32/64/512), icon sprite, Fan-Kit logo |
+| `assets/` | brand mark, lockup, favicon, Basetool logo (SVG + PNG 16/32/64/512), icon sprite, starmap symbol sprite, Fan-Kit logo |
 | `keycloak/` | Keycloak theme token mirror and notes |
 | `ui_kits/basetool/` | interactive recreation of the app in Design 3.0 with the current shell (header, drawer, page heads, list tables; see its README) |
 | `uploads/KRT_Styleguide_V2.pdf` | Corporate Design Manual (logo, typeface, department colours) |

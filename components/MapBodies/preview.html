@@ -1,0 +1,60 @@
+<!-- @dsCard group="Components" height=760 width=760 subtitle="Starmap bodies: tone discs with the light edge, moons, the star, and the seven painted surface types" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+  .tile { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-3); border: var(--border-hairline); border-radius: var(--radius-tile); font-size: var(--fs-xs); }
+  .steps { display: flex; }
+  .steps span { width: 20px; height: 10px; }
+  .planet { position: relative; display: grid; }
+  .planet > * { grid-area: 1 / 1; }
+  .planet svg { overflow: visible; }
+</style>
+</head>
+<body>
+  <p class="pv-label">Kleine Körper — Farbton des Planeten, Mond in dessen gedämpftem Ton, ein gemeinsames Warmweiß für Sterne</p>
+  <ul class="tiles">
+    <li class="tile"><svg class="map-body" style="--map-tone: var(--krt-planet-hurston-stripe)" width="44" height="44" viewBox="-22 -22 44 44" aria-hidden="true"><circle class="map-body__disc" r="13"/></svg>Hurston</li>
+    <li class="tile"><svg class="map-body map-body--moon" style="--map-tone: var(--krt-planet-hurston-stripe)" width="44" height="44" viewBox="-22 -22 44 44" aria-hidden="true"><circle class="map-body__disc" r="8"/></svg>Aberdeen (Mond)</li>
+    <li class="tile"><svg class="map-body" style="--map-tone: var(--krt-planet-microtech-stripe)" width="44" height="44" viewBox="-22 -22 44 44" aria-hidden="true"><circle class="map-body__disc" r="13"/></svg>microTech</li>
+    <li class="tile"><svg class="map-body map-body--moon" style="--map-tone: var(--krt-planet-microtech-stripe)" width="44" height="44" viewBox="-22 -22 44 44" aria-hidden="true"><circle class="map-body__disc" r="8"/></svg>Calliope (Mond)</li>
+    <li class="tile"><svg class="map-body" style="--map-tone: var(--krt-planet-hash-7-stripe)" width="44" height="44" viewBox="-22 -22 44 44" aria-hidden="true"><circle class="map-body__disc" r="13"/></svg>Ohne eigenen Ton (hash-7)</li>
+    <li class="tile"><svg class="map-body map-body--star" width="44" height="44" viewBox="-22 -22 44 44" aria-hidden="true"><circle class="map-body__glow" r="14"/><circle class="map-body__disc" r="11"/></svg>Stern</li>
+  </ul>
+
+  <p class="pv-label">Große Körper (ab 26 px Radius) — gemalte Oberfläche, Ring im Farbton, helle Kante; darunter die vier Stufen des Typs</p>
+  <ul class="tiles" id="surfaces"></ul>
+
+  <p class="pv-mono">g.map-body (--map-tone: --krt-planet-…-stripe | hash) + .map-body--moon | .map-body--star › circle.map-body__disc; groß: Oberfläche + .map-body__ring + .map-body__edge; Stern zusätzlich .map-body__glow. Kante #9AA1AB, 7,4:1 auf der Leinwand. Oberflächen: --krt-body-&lt;typ&gt;-1…4, im Browser gemalt, aus der ID des Körpers gesät.</p>
+
+  <script src="surface.js"></script>
+  <script>
+    const BODIES = [
+      ['rock', 'Fels', '--krt-planet-pyro-1-stripe'],
+      ['ice', 'Eis', '--krt-planet-microtech-stripe'],
+      ['desert', 'Wüste', '--krt-planet-hurston-stripe'],
+      ['gas', 'Gas', '--krt-planet-crusader-stripe'],
+      ['city', 'Stadt', '--krt-planet-arccorp-stripe'],
+      ['temperate', 'Gemäßigt', '--krt-planet-pyro-3-stripe'],
+      ['volcanic', 'Vulkanisch', '--krt-planet-hash-0-stripe'],
+      ['star', 'Stern', '--krt-star'],
+    ];
+
+    document.getElementById('surfaces').append(
+      ...BODIES.map(([type, name, tone], index) => {
+        const item = document.createElement('li');
+        item.className = 'tile';
+        item.innerHTML = `<span class="planet"><canvas width="96" height="96"></canvas><svg class="map-body${type === 'star' ? ' map-body--star' : ''}" width="96" height="96" viewBox="-48 -48 96 96" aria-hidden="true">${type === 'star' ? '<circle class="map-body__glow" r="51"/>' : '<circle class="map-body__ring" r="49.5"/>'}<circle class="map-body__edge" r="48"/></svg></span>${name}<span class="steps">${[1, 2, 3, 4].map((step) => `<span style="background: var(--krt-body-${type}-${step})"></span>`).join('')}</span>`;
+        item.querySelector('svg').style.setProperty('--map-tone', `var(${tone})`);
+        paintSurface(item.querySelector('canvas'), type, index + 7);
+        return item;
+      })
+    );
+  </script>
+</body>
+</html>
