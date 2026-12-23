@@ -39,13 +39,14 @@
   <p class="pv-label">Über Oberflächen — der dunkle Saum trägt das Symbol, auch über dem hellsten Eis; rechts ausgewählt</p>
   <div class="grounds" id="grounds"></div>
 
-  <p class="pv-label">Marker — normal, ausgewählt, Tastaturzeiger, mit Bestand, Gruppe; Namen, Führungslinie und Verbindungen</p>
+  <p class="pv-label">Marker — normal, ausgewählt, Tastaturzeiger, mit Bestand, Gruppe; Namen, auch neben dem Schein eines Sterns, Führungslinie und Verbindungen</p>
   <div class="field">
     <svg viewBox="0 0 700 300" role="img" aria-label="Marker, Gruppen, Namen und Linien der Sternenkarte">
       <g class="map-starfield" id="stars" aria-hidden="true"></g>
       <circle class="map-orbit" cx="120" cy="150" r="96"/>
       <g class="map-body" style="--map-tone: var(--krt-planet-hurston-stripe)"><circle class="map-body__disc" cx="120" cy="150" r="16"/></g>
       <text class="map-label map-label--body" x="120" y="184" text-anchor="middle">Hurston</text>
+      <g transform="translate(40 274)"><g class="map-body map-body--star"><circle class="map-body__glow" r="14"/><circle class="map-body__disc" r="11"/></g><text class="map-label map-label--body" x="22.5" y="4">Stanton</text></g>
       <g class="map-marker" transform="translate(188 82)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-station" x="-11" y="-11" width="22" height="22"/><text class="map-label" x="15" y="4">Everus Harbor</text></g>
       <g class="map-marker is-selected" transform="translate(320 60)"><circle class="map-marker__disc" r="14"/><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-landing" x="-11" y="-11" width="22" height="22"/><text class="map-label" x="19" y="4">Lorville</text></g>
       <g class="map-marker is-cursor" transform="translate(320 122)"><circle class="map-marker__cursor" r="16"/><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-outpost" x="-11" y="-11" width="22" height="22"/><text class="map-label" x="21" y="4">HDMS-Edmond</text></g>

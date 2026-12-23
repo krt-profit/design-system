@@ -715,7 +715,7 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 - **Bodies** `.map-body` (an SVG `g` or `svg`) — a small body is one `circle.map-body__disc` in the
   hue of `--map-tone`, which the page sets to the planet's `--krt-planet-<p>-stripe` (see Starmap
   tints). `.map-body--moon` takes its planet's `--map-tone` and mutes it, `.map-body--star` uses
-  `--krt-star` and stands on a `.map-body__glow` ring. Every body has a light edge in Grau 2 text
+  `--krt-star` and stands on a `.map-body__glow` ring, whose radius is the disc's + 3. Every body has a light edge in Grau 2 text
   (`#9AA1AB`, 7.4:1 on the canvas), so a dark planet stays visible.
 - **Surfaces** — from a radius of 26 px a body shows its painted surface instead of the disc, framed
   by a 3 px `.map-body__ring` in its hue and the 1 px `.map-body__edge`. The browser paints the
@@ -745,7 +745,9 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 - **Names and lines** — `.map-label` (`--body` for stars, planets and moons, a muted
   `.map-label__count` tspan for a count), `.map-leader` + `.map-leader__dot` to a name set aside,
   `.map-orbit`, `.map-equator`, `.map-system` (the disc of a system in the overview), `.map-jump`
-  (dotted, between systems), `.map-branch` (`--trunk`) for the connectors of the Schema view.
+  (dotted, between systems), `.map-branch` (`--trunk`) for the connectors of the Schema view. A name
+  beside a mark starts 5 px beyond the outermost ring of it, so nothing touches its first letter: the
+  glow of a star (6.5 px beyond the disc), the light edge of a painted body (4 px), else the disc.
 - **Star field** `.map-starfield` — the one exception to the flat canvas: Grau 2 dots behind the
   map area only, one per about 5,200 px², radius 0.4–0.85 px, 18–48 % opacity, smaller and darker
   than any marker. It does not move by itself, is `aria-hidden`, absent under forced colours and can
