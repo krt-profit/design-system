@@ -804,10 +804,11 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 - **Note** `.map-note` — one short sentence and at most one `button.map-note__action` (link style,
   44 px on touch). It is the **message with an action** after a step the reader may want to take back
   („Zeigt nur Orte, die Agricium kaufen. Rückgängig", `role="status"`), stays until the next step
-  and never covers the controls; at the full height of the sheet both are hidden (see Page). With a `.krt-spinner` it says what still loads („Pyro wird noch
-  geladen", `role="status"`). As `.alert.map-note` it is a notice in its hue: danger with `role="alert"`
-  for map data that failed („… konnte nicht geladen werden. Erneut versuchen"), warning for a
-  limited map, info for a place that is gone.
+  and never covers the controls; at the full height of the sheet both are hidden (see Page). With a
+  `.krt-spinner` it says what still loads („Pyro wird noch geladen", `role="status"`). As
+  `.alert.map-note` it is a notice in its hue: danger with `role="alert"` for map data that failed
+  („… konnte nicht geladen werden. Erneut versuchen"), warning for a limited map, info for a place
+  that is gone.
 - **Changed map data** — `.krt-livesync-pill` inside `.map-bottom`: „Neue Kartendaten zeigen" with
   the `reset` icon, centred over the messages. The map changes only when it is pressed.
 - **Count tiles** `ul.count-tiles` › `button.count-tile` — what a body or system holds, one tile per
@@ -920,7 +921,9 @@ A ship's loadout: one table of slots, the calculated values beside it.
   script publishes the bar's height without the opened values as `--krt-value-bar-height`: on the
   root for a page, on the `.krt-modal-body` for a dialog, 0 while the panel stands beside the
   table (see Scroll reservation). The opened values close with Escape and when the focus moves
-  into the table, so they never cover the focused part.
+  into the table, so they never cover the focused part. Firefox does not scroll a part that is
+  already partly visible, so there the closed bar can cover it up to its own height; it is never
+  covered in full.
 
 Specimens: `components/SlotTable/preview.html`, `components/ValuePanel/preview.html`.
 
