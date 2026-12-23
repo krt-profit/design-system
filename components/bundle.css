@@ -5554,7 +5554,7 @@ th[aria-sort='descending'] .sort-header__mark::before {
     dominant-baseline: central;
 }
 .map-badge:is(.is-done, .is-through) > .map-badge__box {
-    fill: color-mix(in srgb, var(--path-tone) 70%, var(--color-canvas));
+    fill: color-mix(in srgb, var(--path-tone) 75%, var(--color-canvas));
 }
 .map-badge.is-current > .map-badge__box {
     stroke: var(--color-white);
@@ -5730,7 +5730,7 @@ button.route-stop:hover {
     border-color: var(--color-white);
 }
 .is-done > .route-badge {
-    background-color: color-mix(in srgb, var(--path-tone) 70%, var(--color-canvas));
+    background-color: color-mix(in srgb, var(--path-tone) 75%, var(--color-canvas));
 }
 .is-unknown > .route-badge {
     background-color: transparent;
