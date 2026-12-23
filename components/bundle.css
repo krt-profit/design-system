@@ -4524,7 +4524,7 @@ th[aria-sort='descending'] .sort-header__mark::before {
     justify-content: center;
     width: var(--touch-target-dense);
     height: var(--touch-target-dense);
-    margin-block: calc(-1 * var(--space-1));
+    margin-block: calc((1lh - var(--touch-target-dense)) / 2);
     border-radius: var(--radius-control);
     color: var(--color-gray-2-text);
     transition:
@@ -4543,6 +4543,7 @@ th[aria-sort='descending'] .sort-header__mark::before {
     .place-map {
         width: var(--touch-target);
         height: var(--touch-target);
+        margin-block: calc((1lh - var(--touch-target)) / 2);
         margin-inline-start: calc(-1 * var(--space-2));
     }
 

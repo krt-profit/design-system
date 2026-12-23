@@ -820,6 +820,7 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 Specimens: `components/MapSymbols/preview.html`, `components/MapBodies/preview.html`,
 `components/PlaceMap/preview.html`, `components/MapPage/preview.html`,
 `components/MapControls/preview.html`, `components/MapFeedback/preview.html`.
+
 ### Routes and measuring
 
 A trade route and a measurement on the starmap, and the list that says the same in words.
@@ -873,6 +874,7 @@ Specimens: `components/MapPaths/preview.html`, `components/RouteList/preview.htm
 `components/RouteMap/preview.html`.
 
 ### Loadouts
+
 A ship's loadout: one table of slots, the calculated values beside it.
 
 - **Slot table** `.slot-table` — one `section.slot-group` per category (Waffen, Raketen und Torpedos,
