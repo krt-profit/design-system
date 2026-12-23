@@ -971,6 +971,8 @@ confirm dialog. A new icon is a new `<symbol>` in the sprite, never an icon libr
 | Entfernen (clear a field) | `minus` | icon + text |
 | Ort auf der Sternenkarte zeigen | `starmap` | icon-only behind the name (`.place-map`) |
 | Kartenansicht und Ebenen | `layers` | icon + name of the view |
+| Kopieren (a loadout, a link) | `copy` | icon + text |
+| Teilen / Freigabe (a loadout by code) | `share` | icon + text |
 | Schließen (dialog ✕) | `close` | icon-only |
 
 Specimens: `components/IconSet/preview.html`, `components/Iconography/preview.html`.
