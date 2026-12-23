@@ -862,7 +862,9 @@ A trade route and a measurement on the starmap, and the list that says the same 
 - **Small map** `.route-maps` › `a.route-map` — the drawing of the route view without controls
   (`svg.route-map__drawing`, hidden from screen readers) beside a route, one field per system in
   flight order with its `.route-map__name` at the bottom left. The whole field opens the starmap; its
-  `aria-label` names the system and the stops. Fields are 190 px high and at least 300 px wide; up to
+  `aria-label` names the system and the stops. The drawing is fitted into the field
+  (`preserveAspectRatio="xMidYMid meet"`), so every stop with its badge stays in view at every width.
+  Fields are 190 px high and at least 300 px wide; up to
   768 px they are 130 px high and 84 % wide and scroll sideways with the next one showing at the edge.
   A single field takes the full width. `.route-map__note` carries the loading state (`aria-busy`,
   `.krt-spinner`) and the failure, which keeps the link to the starmap.
