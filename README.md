@@ -840,8 +840,23 @@ A trade route and a measurement on the starmap, and the list that says the same 
   `.map-exit__hit`. It leads to the next system.
 - **Step back** — beside an open route other places carry `.map-marker.is-aside`: 45 % and no name,
   still selectable. A measurement begun over a route puts `.is-behind` on the route's path and badges.
+- **Stop list** `ol.route-list` — the same path in words, and the way for keyboard and screen reader;
+  one list for a route, a running flight and a measurement. Each `li` holds a `.route-stop`
+  (a `button` that selects the place, a `div` where there is nothing to select): the
+  `.route-badge` in the tone of the map (`--measure` for letters), `.route-stop__name`, a muted
+  `.route-stop__sub` with what is bought and sold; then the `.route-leg` to the next stop on a
+  vertical rule: duration and Gm, muted `.route-leg__facts`. A `.route-warning` (`warning` icon and
+  text) names danger, detour and an unknown position.
+- **States in the list** — `.is-current` (tint, white frame on the badge, `aria-current="step"`; on a
+  leg a bright rule), `.is-done` (muted, plus a visually hidden „erledigt"), `.is-unknown` (dashed
+  badge or rule, plus the reason in words).
+- **Flight bar** `.route-flight` — above the list while a flight runs: `.route-flight__step` says
+  where it stands, `.route-flight__actions` holds *Zurück* (ghost) and the one filled CTA for the next
+  step („Angekommen", „Stopp erledigt", „Ladeaufträge abhaken (n)"). A reader sees no buttons.
+- **Avoided places** `.route-avoid` — the switch *Gemiedenes beachten* in a tile. While it is on, the
+  tile has a yellow frame and shows `.route-avoid__hint`, because the shown way is not the shortest.
 
-Specimen: `components/MapPaths/preview.html`.
+Specimens: `components/MapPaths/preview.html`, `components/RouteList/preview.html`.
 
 ### Loadouts
 A ship's loadout: one table of slots, the calculated values beside it.
