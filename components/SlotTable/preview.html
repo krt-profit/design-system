@@ -1,0 +1,138 @@
+<!-- @dsCard group="Components" height=1500 width=1000 subtitle="Slot table of a ship loadout: groups, nested rows that open in place, fixed parts, equal neighbours as one row, and the read-only form" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+</style>
+</head>
+<body>
+  <p class="pv-label">Einträge ohne Slot — über der Tabelle, jeder mit Übertragen und Entfernen</p>
+  <section class="card" aria-labelledby="pv-orphans">
+    <h2 class="card-title" id="pv-orphans">Einträge ohne Slot</h2>
+    <ul class="choice-list slot-list">
+      <li class="choice-tile"><span class="choice-tile__name"><span class="choice-tile__title">Omnisky VI</span><span class="choice-tile__sub">Zuvor: Turm hinten › Waffe links</span></span><span class="slot-detail__actions"><button type="button" class="btn btn-ghost btn-xs"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-arrow-right"/></svg> <span>Übertragen</span></button><button type="button" class="btn btn-quiet-danger btn-xs"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-trash"/></svg> <span>Entfernen</span></button></span></li>
+    </ul>
+  </section>
+
+  <p class="pv-label">Bearbeiten — orange Kante für einen eigenen Eintrag, gelbe für ein Teil, das die Spieldaten nicht mehr kennen</p>
+  <div class="slot-table">
+    <section class="slot-group" aria-labelledby="pv-weapons">
+      <h2 class="slot-group__title" id="pv-weapons">Waffen</h2>
+      <ul class="slot-list">
+        <li>
+          <div class="slot-row">
+            <button type="button" class="slot-row__main" aria-expanded="false" aria-controls="pv-slot-1"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-right"/></svg><span class="slot-row__slot">Turm oben</span><span class="slot-row__part slot-row__part--fixed">Manned Turret</span><span class="chip-line"><span class="chip chip--muted">Fest</span></span><span class="slot-row__values"></span></button>
+          </div>
+          <div class="slot-detail" id="pv-slot-1" hidden><p class="form-hint">Einzelheiten zu „Turm oben“.</p></div>
+          <ul class="slot-list">
+            <li>
+              <div class="slot-row is-set">
+                <button type="button" class="slot-row__main" aria-expanded="true" aria-controls="pv-slot-2"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-right"/></svg><span class="slot-row__slot">Waffe links</span><span class="slot-row__part">CF-447 Rhino</span><span class="chip-line"><span class="chip chip--primary">Geändert</span><span class="chip chip--info">Hergestellt</span></span><span class="slot-row__values">S4 · 1.128 DPS</span></button>
+                <button type="button" class="btn btn-ghost btn-xs" aria-label="Waffe links: Teil ändern">Ändern</button>
+              </div>
+              <div class="slot-detail" id="pv-slot-2">
+                <div class="slot-detail__actions">
+                  <button type="button" class="btn btn-outline btn-xs"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-swap"/></svg> <span>Teil wählen</span></button>
+                  <button type="button" class="btn btn-ghost btn-xs"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-minus"/></svg> <span>Slot leeren</span></button>
+                  <button type="button" class="btn btn-ghost btn-xs"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-reset"/></svg> <span>Standard</span></button>
+                  <button type="button" class="btn btn-ghost btn-xs"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-arrow-right"/></svg> <span>Übertragen</span></button>
+                </div>
+                <div class="slot-detail__fields">
+                  <div><label class="form-label-sm" for="pv-source">Herkunft</label><select id="pv-source"><option>Selbst hergestellt</option><option>Gekauft</option></select><p class="form-hint">Du hast den Bauplan.</p></div>
+                  <div class="quality-block"><span class="quality-source">Rezeptposition 1</span><label class="quality-name" for="pv-quality"><strong>Laranite</strong> <small>Gehäuse</small></label><div class="quality-row"><input type="range" id="pv-quality" min="0" max="1000" value="820"><output class="quality-value" for="pv-quality">820</output></div></div>
+                  <div><label class="form-label-sm" for="pv-note">Notiz (nur für dich)</label><textarea id="pv-note" rows="2">Ersatzteile liegen in Everus Harbor.</textarea></div>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="slot-row">
+                <button type="button" class="slot-row__main" aria-expanded="false" aria-controls="pv-slot-3"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-right"/></svg><span class="slot-row__slot">Waffe rechts</span><span class="slot-row__part">CF-447 Rhino</span><span class="chip-line"></span><span class="slot-row__values">S4 · 1.128 DPS</span></button>
+                <button type="button" class="btn btn-ghost btn-xs" aria-label="Waffe rechts: Teil ändern">Ändern</button>
+              </div>
+              <div class="slot-detail" id="pv-slot-3" hidden><p class="form-hint">Einzelheiten zu „Waffe rechts“.</p></div>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <div class="slot-row is-set">
+            <button type="button" class="slot-row__main" aria-expanded="false" aria-controls="pv-slot-4"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-right"/></svg><span class="slot-row__slot">Nase</span><span class="slot-row__part slot-row__part--empty">Leer</span><span class="chip-line"><span class="chip chip--primary">Geändert</span></span><span class="slot-row__values"></span></button>
+            <button type="button" class="btn btn-ghost btn-xs" aria-label="Nase: Teil ändern">Ändern</button>
+          </div>
+          <div class="slot-detail" id="pv-slot-4" hidden><p class="form-hint">Einzelheiten zu „Nase“.</p></div>
+        </li>
+        <li>
+          <div class="slot-row">
+            <button type="button" class="slot-row__main" aria-expanded="false" aria-controls="pv-slot-5"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-right"/></svg><span class="slot-row__slot">Flügel 1–4</span><span class="slot-row__part">4 × M5A Laser Cannon</span><span class="chip-line"></span><span class="slot-row__values">S3 · 612 DPS</span></button>
+            <button type="button" class="btn btn-ghost btn-xs" aria-label="Flügel 1–4: alle ändern">Alle ändern</button>
+          </div>
+          <div class="slot-detail" id="pv-slot-5" hidden><p class="form-hint">Einzelheiten zu „Flügel 1–4“.</p></div>
+        </li>
+      </ul>
+    </section>
+    <section class="slot-group" aria-labelledby="pv-power">
+      <h2 class="slot-group__title" id="pv-power">Energie und Kühlung</h2>
+      <ul class="slot-list">
+        <li>
+          <div class="slot-row is-stale">
+            <button type="button" class="slot-row__main" aria-expanded="false" aria-controls="pv-slot-6"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-right"/></svg><span class="slot-row__slot">Kühler links</span><span class="slot-row__part">Glacier</span><span class="chip-line"><span class="chip chip--warning">Nicht mehr in den Spieldaten</span><span class="chip chip--muted">Notiz</span></span><span class="slot-row__values">S1 · 48 Kühlung</span></button>
+            <button type="button" class="btn btn-ghost btn-xs" aria-label="Kühler links: Teil ändern">Ändern</button>
+          </div>
+          <div class="slot-detail" id="pv-slot-6" hidden><p class="form-hint">Einzelheiten zu „Kühler links“.</p></div>
+        </li>
+        <li>
+          <div class="slot-row">
+            <button type="button" class="slot-row__main" aria-expanded="false" aria-controls="pv-slot-7"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-right"/></svg><span class="slot-row__slot">Kraftwerk</span><span class="slot-row__part">JS-300</span><span class="chip-line"></span><span class="slot-row__values">S1 · 24 Segmente</span></button>
+            <button type="button" class="btn btn-ghost btn-xs" aria-label="Kraftwerk: Teil ändern">Ändern</button>
+          </div>
+          <div class="slot-detail" id="pv-slot-7" hidden><p class="form-hint">Einzelheiten zu „Kraftwerk“.</p></div>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <p class="pv-label">Lesen — dieselbe Tabelle ohne Bedienung</p>
+  <div class="slot-table">
+    <section class="slot-group" aria-labelledby="pv-missiles">
+      <h2 class="slot-group__title" id="pv-missiles">Raketen und Torpedos</h2>
+      <ul class="slot-list">
+        <li>
+          <div class="slot-row">
+            <button type="button" class="slot-row__main" aria-expanded="false" aria-controls="pv-slot-8"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-right"/></svg><span class="slot-row__slot">Rakete 1–12</span><span class="slot-row__part">12 × Ignite II</span><span class="chip-line"></span><span class="slot-row__values">S2 · 2.104 Schaden</span></button>
+          </div>
+          <div class="slot-detail" id="pv-slot-8" hidden><p class="form-hint">Einzelheiten zu „Rakete 1–12“.</p></div>
+        </li>
+        <li>
+          <div class="slot-row">
+            <button type="button" class="slot-row__main" aria-expanded="false" aria-controls="pv-slot-9"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-right"/></svg><span class="slot-row__slot">Turm unten</span><span class="slot-row__part slot-row__part--fixed">Remote Turret</span><span class="chip-line"><span class="chip chip--muted">Fest</span></span><span class="slot-row__values"></span></button>
+          </div>
+          <div class="slot-detail" id="pv-slot-9" hidden><p class="form-hint">Einzelheiten zu „Turm unten“.</p></div>
+          <ul class="slot-list">
+            <li>
+              <div class="slot-row">
+                <button type="button" class="slot-row__main" aria-expanded="false" aria-controls="pv-slot-10"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-right"/></svg><span class="slot-row__slot">Waffe</span><span class="slot-row__part">Panther Repeater</span><span class="chip-line"></span><span class="slot-row__values">S3 · 598 DPS</span></button>
+              </div>
+              <div class="slot-detail" id="pv-slot-10" hidden><p class="form-hint">Einzelheiten zu „Waffe“.</p></div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <p class="pv-mono">.slot-table › section.slot-group (h2.slot-group__title) › ul.slot-list › li › .slot-row (.is-set | .is-stale) › button.slot-row__main[aria-expanded] (chevron-right, __slot, __part (--fixed | --empty), .chip-line, __values) + .btn-xs; darunter .slot-detail[hidden] (__actions, __fields). Unterslots: ul.slot-list im selben li, bis zu drei Ebenen tief. Unter 600 px eigener Breite stehen die Angaben untereinander.</p>
+
+  <script>
+    document.body.addEventListener('click', ({ target }) => {
+      const main = target.closest('.slot-row__main');
+      if (!main) return;
+      const open = main.getAttribute('aria-expanded') !== 'true';
+      main.setAttribute('aria-expanded', String(open));
+      document.getElementById(main.getAttribute('aria-controls')).hidden = !open;
+    });
+  </script>
+</body>
+</html>

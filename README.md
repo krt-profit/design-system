@@ -816,6 +816,38 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 Specimens: `components/MapSymbols/preview.html`, `components/MapBodies/preview.html`,
 `components/PlaceMap/preview.html`, `components/MapPage/preview.html`,
 `components/MapControls/preview.html`, `components/MapFeedback/preview.html`.
+### Loadouts
+
+A ship's loadout: one table of slots, the calculated values beside it.
+
+- **Slot table** `.slot-table` — one `section.slot-group` per category (Waffen, Raketen und Torpedos,
+  Verteidigung, Energie und Kühlung, Antrieb, Systeme, Lackierung) with its `h2.slot-group__title`
+  on the bar surface over the 2 px orange rule, then `ul.slot-list` with one `li` per slot. Slots
+  below a slot stand in a further `ul.slot-list` inside the same `li`, up to three levels deep; the
+  nesting sets the indentation and says it to a screen reader.
+- **Row** `.slot-row` — `button.slot-row__main` (`aria-expanded`, `aria-controls`) with the
+  `chevron-right` icon, which turns when open, then `.slot-row__slot` (muted), `.slot-row__part`
+  (bold; `--fixed` regular; `--empty` „Leer"), the marks as chips in a `.chip-line` and two key
+  values in `.slot-row__values`. Behind it *Ändern* as `.btn.btn-ghost.btn-xs`, labelled with its
+  slot. `.is-set` marks an own entry with an orange edge, `.is-stale` a part the game data no longer
+  knows with a yellow one; a chip always says the same in words („Geändert", „Nicht mehr in den
+  Spieldaten").
+- **Fixed part** — carries the chip „Fest" and no button; its changeable slots follow below it.
+- **Equal neighbours** — three or more equal slots without slots of their own are one row
+  („Rakete 1–12", „12 × Ignite II") with *Alle ändern*; opening it lists them.
+- **Open row** `.slot-detail` — a tile below the row, in place: `.slot-detail__actions` with
+  *Teil wählen* (outline, `swap`), *Slot leeren*, *Standard*, *Übertragen*, then
+  `.slot-detail__fields` with labelled fields and one `.quality-block` per recipe position (label,
+  range, number). Several rows may be open.
+- **Without a slot** — „Einträge ohne Slot" and „Notizen ohne Slot" are a `.card` each above the
+  table: `.choice-list` › `.choice-tile` with *Übertragen* and *Entfernen*. The card is absent when
+  there is nothing in it.
+- **Narrow** — below 600 px of the table's own width a row stacks slot, part, marks and values and
+  indents by 12 instead of 22 px a level. Its buttons are 44 px high on touch.
+- **Read only** — the same table without *Ändern* and without the actions and fields.
+
+Specimen: `components/SlotTable/preview.html`.
+
 ### Einsatz overview
 
 The participant-facing overview of an Einsatz, readable in ~10 s:
