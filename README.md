@@ -715,8 +715,8 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 - **Bodies** `.map-body` (an SVG `g` or `svg`) — a small body is one `circle.map-body__disc` in the
   hue of `--map-tone`, which the page sets to the planet's `--krt-planet-<p>-stripe` (see Starmap
   tints). `.map-body--moon` takes its planet's `--map-tone` and mutes it, `.map-body--star` uses
-  `--krt-star` and stands on a `.map-body__glow` ring, whose radius is the disc's + 3. Every body has a light edge in Grau 2 text
-  (`#9AA1AB`, 7.4:1 on the canvas), so a dark planet stays visible.
+  `--krt-star` and stands on a `.map-body__glow` ring, whose radius is the disc's + 3. Every body
+  has a light edge in Grau 2 text (`#9AA1AB`, 7.4:1 on the canvas), so a dark planet stays visible.
 - **Surfaces** — from a radius of 26 px a body shows its painted surface instead of the disc, framed
   by a 3 px `.map-body__ring` in its hue and the 1 px `.map-body__edge`. The browser paints the
   surface from the four `--krt-body-<type>-*` steps, seeded by the body's id, so the same body always
@@ -773,30 +773,31 @@ colour tells a kind of place. Everything drawn sits on the canvas.
     brings it back.
   - **Below 768 px** — list and details share one bottom sheet with a Grau 2 upper edge, box corners
     and a `button.map-page__grip`. `data-sheet` sets its height: `peek` (grip and head only), `half`
-    (50 %) and `full` (82 %). The grip steps through the heights on click and key and follows a drag;
-    it has its own label („Höhe der Details ändern"). On a page lower than 520 px the head and the
-    tabs would fill the half sheet or run out of it, so there the sheet scrolls as a whole under its
-    grip, and `peek` is never higher than `half`. The map keeps the room above the sheet. On such a
-    low page the controls stand in a row, from 568 px width at the top right beside the menu. So `peek` and `half` leave room for the menu, the controls and a one-line message, on
-    a landscape phone too. A portrait page lower than about 420 px is too low for that: at `half` the
+    (50 %) and `full` (82 %). The grip steps through the heights on click and key and follows a
+    drag; it has its own label („Höhe der Details ändern"). On a page lower than 520 px the head and
+    the tabs would fill the half sheet or run out of it, so there the sheet scrolls as a whole under
+    its grip, and `peek` is never higher than `half`. The map keeps the room above the sheet. On
+    such a low page the controls stand in a row, from 568 px width at the top right beside the menu.
+    So `peek` and `half` leave room for the menu, the controls and a one-line message, on a
+    landscape phone too. A portrait page lower than about 420 px is too low for that: at `half` the
     message lies over the menu, below about 340 px at `peek` as well. A second message or a longer
     notice needs a portrait page of about 520 px; beside the row, two messages need about 580 px
     width. At `full` the map is only a strip, so the `data-sheet` of the open panel hides
     `.map-top`, `.map-controls` and `.map-bottom`. The script then moves the focus to the grip if it
-    stood in one of them, and lowers a full sheet to `half` when a step in it raises a message on the
-    map („… Rückgängig"), so the message is seen. The title stays for screen readers only.
+    stood in one of them, and lowers a full sheet to `half` when a step in it raises a message on
+    the map („… Rückgängig"), so the message is seen. The title stays for screen readers only.
 - **Details** — `header.map-page__head.place-head` › `.place-head__top` (symbol, `.place-head__name`
   with `h2.place-head__title` and one `.place-head__meta` line, then 44 px icon buttons, *Schließen*
   last), a `.chip-line`, `.place-head__actions`; then a `.tab-nav` and the scrolling
-  `.map-page__body`. The head never scrolls away except on a low
-  page (see Page), and is what `peek` leaves visible.
+  `.map-page__body`. The head never scrolls away except on a low page (see Page), and is what `peek`
+  leaves visible.
 - **Place list** — `.map-page__body.map-page__body--flush` with one `h3.place-list__title` per
   **celestial body**, named after it, and `ul.place-list` › `button.master-row`: symbol,
   `.place-list__main` with the kind as its muted `.place-list__sub`, then an optional
   `.place-list__value` or stock sign. The body is the first row of its group, with the number of its
-  places as the value; its places follow by kind, in the order of the symbols above, then by name.
-  A moon is a group of its own after its planet, and what belongs to no body stands under „Frei im
-  System". The open place is `.is-active` with `aria-current="true"`.
+  places as the value; its places follow by kind, in the order of the symbols above, then by name. A
+  moon is a group of its own after its planet, and what belongs to no body stands first, under „Frei
+  im System". The open place is `.is-active` with `aria-current="true"`.
 - **Map menu** `.map-menu` — top left on the stage, one ghost button with the `layers` icon, the
   **name of the current view** and a chevron, so the chosen view is readable while the menu is
   closed. It opens `.map-menu__panel` (`--z-popover`): *Darstellung* as a small segmented control
