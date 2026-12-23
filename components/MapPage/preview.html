@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components" height=2700 width=1280 subtitle="Starmap page: three columns, one column and the bottom sheet, with the place list and the head of the details" -->
+<!-- @dsCard group="Components" height=3040 width=1280 subtitle="Starmap page: three columns, one column and the bottom sheet, with the place list and the head of the details" -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -12,6 +12,8 @@
   .frame--phone { width: 392px; }
   .frame--phone .map-page { height: 640px; }
   .frame--column { width: 822px; }
+  .frame--landscape { width: 669px; }
+  .frame--landscape .map-page { height: 288px; }
   .phones { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 </style>
 </head>
@@ -30,7 +32,10 @@
     <div class="frame frame--phone" data-frame="list"></div>
   </div>
 
-  <p class="pv-mono">.map-page (Container „map-page“, volle Höhe zwischen Kopf und Fußleiste) › .map-page__bar (h1.map-page__title, nav.map-crumbs › .map-crumbs__step) + .map-page__grid › .map-page__stage (.map-page__canvas) + aside.map-page__panel--list + aside.map-page__panel--detail[hidden]. Blatt: data-sheet="peek | half | full", button.map-page__grip. Kopf .place-head, Zeilen .place-list › .master-row.</p>
+  <p class="pv-label">Handy im Querformat — die Knöpfe stehen oben rechts neben dem Menü, die Meldung darunter</p>
+  <div class="frame frame--landscape" data-frame="peek"></div>
+
+  <p class="pv-mono">.map-page (Container „map-page“, volle Höhe zwischen Kopf und Fußleiste) › .map-page__bar (h1.map-page__title, nav.map-crumbs › .map-crumbs__step) + .map-page__grid › .map-page__stage (.map-page__canvas) + aside.map-page__panel--list + aside.map-page__panel--detail[hidden]. Blatt: data-sheet="peek | half | full", button.map-page__grip; bei „full“ sind .map-top, .map-controls und .map-bottom ausgeblendet. Kopf .place-head, Zeilen .place-list › .master-row.</p>
 
   <template id="page">
     <div class="map-page">
@@ -53,6 +58,14 @@
             <g class="map-marker is-selected" transform="translate(-44 -30)"><circle class="map-marker__disc" r="14"/><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-landing" x="-11" y="-11" width="22" height="22"/><text class="map-label" x="-19" y="4" text-anchor="end">Lorville</text></g>
             <g class="map-marker" transform="translate(84 -83)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-station" x="-11" y="-11" width="22" height="22"/><text class="map-label" y="24" text-anchor="middle">Everus Harbor</text></g>
           </svg>
+          <div class="map-top"><div class="map-top__row"><button type="button" class="btn btn-ghost" aria-expanded="false" aria-label="Ansicht und Ebenen: Aufsicht"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-layers"/></svg> <span>Aufsicht</span> <svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-down"/></svg></button></div></div>
+          <div class="map-controls">
+            <button type="button" class="btn btn-ghost btn-icon" aria-label="Eine Ebene höher" title="Eine Ebene höher"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-up"/></svg></button>
+            <button type="button" class="btn btn-ghost btn-icon" aria-label="Vergrößern" title="Vergrößern"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-plus"/></svg></button>
+            <button type="button" class="btn btn-ghost btn-icon" aria-label="Verkleinern" title="Verkleinern"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-minus"/></svg></button>
+            <button type="button" class="btn btn-ghost btn-icon" aria-label="Ausschnitt zurücksetzen" title="Ausschnitt zurücksetzen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-reset"/></svg></button>
+          </div>
+          <div class="map-bottom"><p class="map-note" role="status">Pyro wird noch geladen</p></div>
         </section>
         <aside class="map-page__panel map-page__panel--list" data-sheet="half" aria-label="Ortsliste">
           <button type="button" class="map-page__grip" aria-label="Höhe der Liste ändern">Hurston · 4 Orte</button>
@@ -111,6 +124,7 @@
         if (grip) {
           const panel = grip.parentElement;
           panel.dataset.sheet = HEIGHTS[(HEIGHTS.indexOf(panel.dataset.sheet) + 1) % HEIGHTS.length];
+          if (panel.dataset.sheet === 'full' && frame.querySelector('.map-page__stage').contains(document.activeElement)) grip.focus();
         }
       });
     }

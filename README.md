@@ -348,8 +348,7 @@ Specimens: [`components/ListPanel/preview.html`](components/ListPanel/preview.ht
   scrolls to the middle of its scroll area (no animation under `prefers-reduced-motion`) and its
   first editable control takes the focus.
 - **A button or field error that shows only in some states** (a retry, an undo, a step-dependent
-  action, a validation message) is hidden with the `hidden` attribute, which `.btn[hidden]` (in
-  every variant) and `.field-error[hidden]` honour; a page adds no rule of its own for it.
+  action, a validation message) is hidden with the `hidden` attribute (see Hidden parts).
 - **Form labels are muted** (`--color-gray-2-text`, as on das-kartell.org); the input values are
   the brightest thing in a form. A label that wraps a checkbox or radio names an option and stays
   Grau 1.
@@ -392,8 +391,7 @@ Specimens: `components/ActionHierarchy/preview.html`, `components/AddLine/previe
   variants `--primary/--success/--danger/--warning/--info/--muted`; the status tones follow the
   status-label style above, `--primary` is accent text in an orange frame on an orange tint, and
   `--data` is for "key: value" chips (`ALP: 1,200 SCU`). A chip
-  that shows only in some states is hidden with the `hidden` attribute, which `.chip[hidden]`
-  honours in every tone and as `--data`; a page adds no rule of its own for it.
+  that shows only in some states is hidden with the `hidden` attribute (see Hidden parts).
 - **Source mark on a data chip.** A `.chip--data` that names a related item can say where the
   relation comes from: the name in `strong`, then the mark as plain text
   (`<span class="chip chip--data"><strong>Polaris</strong> <span>Artikel</span></span>`). The
@@ -772,8 +770,16 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   - **Below 768 px** — list and details share one bottom sheet with a Grau 2 upper edge, box corners
     and a `button.map-page__grip`. `data-sheet` sets its height: `peek` (grip and head only), `half`
     (50 %) and `full` (82 %). The grip steps through the heights on click and key and follows a drag;
-    it has its own label („Höhe der Details ändern"). The map keeps the room above the sheet, so its
-    controls are never covered. The title stays for screen readers only.
+    it has its own label („Höhe der Details ändern"). The map keeps the room above the sheet. On
+    a page lower than 520 px the controls stand in a row, from 568 px width at the top right beside
+    the menu. So `peek` and `half` leave room for the menu, the controls and a one-line message, on
+    a landscape phone too. A portrait page lower than about 420 px is too low for that: at `half` the
+    message lies over the menu, below about 340 px at `peek` as well. A second message or a longer
+    notice needs a portrait page of about 520 px; beside the row, two messages need about 580 px
+    width. At `full` the map is only a strip, so the `data-sheet` of the open panel hides
+    `.map-top`, `.map-controls` and `.map-bottom`. The script then moves the focus to the grip if it
+    stood in one of them, and lowers a full sheet to `half` when a step in it raises a message on the
+    map („… Rückgängig"), so the message is seen. The title stays for screen readers only.
 - **Details** — `header.map-page__head.place-head` › `.place-head__top` (symbol, `.place-head__name`
   with `h2.place-head__title` and one `.place-head__meta` line, then 44 px icon buttons, *Schließen*
   last), a `.chip-line`, `.place-head__actions`; then a `.tab-nav` and the scrolling
@@ -786,10 +792,11 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   **name of the current view** and a chevron, so the chosen view is readable while the menu is
   closed. It opens `.map-menu__panel` (`--z-popover`): *Darstellung* as a small segmented control
   (Aufsicht · Schema · 3D), *Ebenen* and *Hintergrund* as switches, each group under a
-  `.map-menu__title`. A choice takes effect at once and leaves the menu open.
+  `.map-menu__title`. A choice takes effect at once and leaves the menu open. It reaches
+  down to 12 px above the end of the page at most and scrolls in itself beyond that.
 - **Map controls** `.map-controls` — bottom right, a column of 44 × 44 px ghost icon buttons: one
-  level up (`chevron-up`), `plus`, `minus`, `reset`. Never orange: the map's one accent is the
-  selection.
+  level up (`chevron-up`), `plus`, `minus`, `reset`; a row on a low page (see Page). Never orange:
+  the map's one accent is the selection.
 - **On the map** — `.map-top` stacks what stands under the menu: `.map-top__row` for menu, filter
   button and `.filter-chip`s (opaque here, their remove button 44 px on touch), then notes.
   `.map-bottom` holds messages left of the controls. Both let the pointer through between their
@@ -797,10 +804,11 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 - **Note** `.map-note` — one short sentence and at most one `button.map-note__action` (link style,
   44 px on touch). It is the **message with an action** after a step the reader may want to take back
   („Zeigt nur Orte, die Agricium kaufen. Rückgängig", `role="status"`), stays until the next step
-  and never covers the controls. With a `.krt-spinner` it says what still loads („Pyro wird noch
-  geladen", `role="status"`). As `.alert.map-note` it is a notice in its hue: danger with `role="alert"`
-  for map data that failed („… konnte nicht geladen werden. Erneut versuchen"), warning for a
-  limited map, info for a place that is gone.
+  and never covers the controls; at the full height of the sheet both are hidden (see Page). With a
+  `.krt-spinner` it says what still loads („Pyro wird noch geladen", `role="status"`). As
+  `.alert.map-note` it is a notice in its hue: danger with `role="alert"` for map data that failed
+  („… konnte nicht geladen werden. Erneut versuchen"), warning for a limited map, info for a place
+  that is gone.
 - **Changed map data** — `.krt-livesync-pill` inside `.map-bottom`: „Neue Kartendaten zeigen" with
   the `reset` icon, centred over the messages. The map changes only when it is pressed.
 - **Count tiles** `ul.count-tiles` › `button.count-tile` — what a body or system holds, one tile per
@@ -816,6 +824,7 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 Specimens: `components/MapSymbols/preview.html`, `components/MapBodies/preview.html`,
 `components/PlaceMap/preview.html`, `components/MapPage/preview.html`,
 `components/MapControls/preview.html`, `components/MapFeedback/preview.html`.
+
 ### Routes and measuring
 
 A trade route and a measurement on the starmap, and the list that says the same in words.
@@ -858,7 +867,9 @@ A trade route and a measurement on the starmap, and the list that says the same 
 - **Small map** `.route-maps` › `a.route-map` — the drawing of the route view without controls
   (`svg.route-map__drawing`, hidden from screen readers) beside a route, one field per system in
   flight order with its `.route-map__name` at the bottom left. The whole field opens the starmap; its
-  `aria-label` names the system and the stops. Fields are 190 px high and at least 300 px wide; up to
+  `aria-label` names the system and the stops. The drawing is fitted into the field
+  (`preserveAspectRatio="xMidYMid meet"`), so every stop with its badge stays in view at every width.
+  Fields are 190 px high and at least 300 px wide; up to
   768 px they are 130 px high and 84 % wide and scroll sideways with the next one showing at the edge.
   A single field takes the full width. `.route-map__note` carries the loading state (`aria-busy`,
   `.krt-spinner`) and the failure, which keeps the link to the starmap.
@@ -867,6 +878,7 @@ Specimens: `components/MapPaths/preview.html`, `components/RouteList/preview.htm
 `components/RouteMap/preview.html`.
 
 ### Loadouts
+
 A ship's loadout: one table of slots, the calculated values beside it.
 
 - **Slot table** `.slot-table` — one `section.slot-group` per category (Waffen, Raketen und Torpedos,
@@ -905,7 +917,13 @@ A ship's loadout: one table of slots, the calculated values beside it.
   dialog, the same panel is a bar at the bottom edge, above the tab bar and the save bar:
   `button.value-panel__toggle` (52 px, `aria-expanded`, `aria-controls`) shows damage and shield and
   opens the body upwards, at most 62 % of the screen high. Beside the table the button is hidden and
-  the body always open.
+  the body always open. In a dialog the bar ends the body, which drops its bottom padding. The
+  script publishes the bar's height without the opened values as `--krt-value-bar-height`: on the
+  root for a page, on the `.krt-modal-body` for a dialog, 0 while the panel stands beside the
+  table (see Scroll reservation). The opened values close with Escape and when the focus moves
+  into the table, so they never cover the focused part. Firefox does not scroll a part that is
+  already partly visible, so there the closed bar can cover it up to its own height; it is never
+  covered in full.
 
 Specimens: `components/SlotTable/preview.html`, `components/ValuePanel/preview.html`.
 
@@ -978,7 +996,8 @@ Specimens: `components/KpiCard/preview.html`, `components/BankPatterns/preview.h
   Specimen: `components/Toast/preview.html`.
 - **Loading** `.krt-loading-indicator` + `.krt-spinner`; **presence** `.krt-presence-indicator`
   (pulsing dot + count) and the fixed `.krt-livesync-pill` (bottom right, above the footer and
-  the tab bar, raised by `--krt-form-actions-height` over a sticky form action bar) — awareness only,
+  the tab bar, raised by `--krt-form-actions-height` over a sticky form action bar and by
+  `--krt-value-bar-height` over the value bar) — awareness only,
   never blocks input. Specimen: `components/Presence/preview.html`.
 - **Rendered Markdown** `.markdown-content` for server-rendered user prose.
   Specimen: `components/MarkdownContent/preview.html`.
@@ -1008,7 +1027,8 @@ Specimens: `components/KpiCard/preview.html`, `components/BankPatterns/preview.h
 - **Scroll reservation** — the root's `scroll-padding-block` keeps whatever a page scrolls
   into view, focuses or jumps to clear of the chrome: `--krt-header-height` at the top;
   `--krt-footer-height` + `--krt-tabbar-height` + `--krt-form-actions-height` (the tallest
-  sticky form action bar on the page) at the bottom. An element's own `scroll-margin` holds
+  sticky form action bar on the page) + `--krt-value-bar-height` (the value bar of a loadout) at
+  the bottom. An element's own `scroll-margin` holds
   only the gap beyond that.
 - **Fan-Kit band** `.krt-fankit-band/-logo/-trademark` — Star Citizen Fan Kit compliance at
   the end of the home `<main>`; logo unchanged, trademark notice ≥ 10 pt.
@@ -1158,6 +1178,9 @@ Specimens: `components/IconSet/preview.html`, `components/Iconography/preview.ht
 
 ## Interaction & responsive rules
 
+- **Hidden parts.** The `hidden` attribute hides every element, whatever `display` its class sets: one
+  rule in `colors_and_type.css` (`[hidden]`, except `hidden="until-found"`) holds for all components.
+  A script or template toggles the attribute alone; neither a component nor a page adds a rule.
 - **No native browser dialogs.** Never `confirm()`, `alert()` or `prompt()` — use
   `showKrtConfirm`, `.krt-modal` and `.notification-toast`.
 - **Department colors are semantic** — only where that department applies, never as decoration.
