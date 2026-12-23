@@ -4949,7 +4949,8 @@ th[aria-sort='descending'] .sort-header__mark::before {
 }
 .map-menu {
     position: relative;
-}.map-menu__panel {
+}
+.map-menu__panel {
     position: absolute;
     top: calc(100% + var(--space-1));
     left: 0;
