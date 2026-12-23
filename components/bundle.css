@@ -4900,6 +4900,7 @@ th[aria-sort='descending'] .sort-header__mark::before {
 }
 .map-bottom > .krt-livesync-pill {
     position: static;
+    z-index: auto;
     align-self: center;
     min-height: var(--touch-target);
 }
