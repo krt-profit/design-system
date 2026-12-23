@@ -794,13 +794,19 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   visible. The position of the scroll outlives a change of content or height, so the script sets the
   `scrollTop` of the panel and of its body to 0 when another place opens, and that of the panel when
   the sheet goes to `peek`; otherwise the name can stand above the sheet or behind the grip.
-- **Place list** — `.map-page__body.map-page__body--flush` with one `h3.place-list__title` per
-  **celestial body**, named after it, and `ul.place-list` › `button.master-row`: symbol,
-  `.place-list__main` with the kind as its muted `.place-list__sub`, then an optional
-  `.place-list__value` or stock sign. The body is the first row of its group, with the number of its
-  places as the value; its places follow by kind, in the order of the symbols above, then by name. A
-  moon is a group of its own after its planet, and what belongs to no body stands first, under „Frei
-  im System". The open place is `.is-active` with `aria-current="true"`.
+- **Place list** — `.map-page__body.map-page__body--flush` › `h3.place-list__title` and
+  `ul.place-list` › `button.master-row`: symbol, `.place-list__main` with the kind as its muted
+  `.place-list__sub`, then an optional `.place-list__value` or stock sign. The open place is
+  `.is-active` with `aria-current="true"`. What the list shows decides its order: **The area on
+  screen** has one title per **planet or moon**, named after it. That body is the first row of its
+  group, with the number of its places as the value, a planet's including those of its moons; its
+  places follow by kind, in the order of the symbols above, then by name. A moon is a group of its
+  own after its planet. What belongs to neither stands first, under „Frei im System", led by the
+  star. **A commodity or item filter** has one title for all matches, named after the filter, and
+  lists the best price first, whatever body a place lies on: the `.place-list__value` holds the
+  price and its age as a `.place-list__sub`, the row's sub names the body beside the kind. Expired
+  prices and „Preis unbekannt" follow at the end, their value `.text-muted`. **A search** lists the
+  hits of all systems, those in the area on screen first.
 - **Map menu** `.map-menu` — top left on the stage, one ghost button with the `layers` icon, the
   **name of the current view** and a chevron, so the chosen view is readable while the menu is
   closed. It opens `.map-menu__panel` (`--z-popover`): *Darstellung* as a small segmented control
