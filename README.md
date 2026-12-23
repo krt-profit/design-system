@@ -738,10 +738,11 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 - **Stock signs** `.map-stock` — a small crate at the marker's top right, `#krt-map-stock-own` filled
   for the member's own stock and `#krt-map-stock-unit` outlined for the org unit's, 13 px apart when
   both show. No number. Groups and bodies carry the signs of what they hold.
-- **Group** — markers that overlap stand as one `.map-group__disc` (radius 12.5) with their number as
-  `.map-group__count`, **whatever their kinds**; so a group never names a kind. Stars, planets, moons,
-  landing zones, gateways, stations, measuring points and the selected place are never grouped: one
-  that would overlap moves aside, with a `.map-leader` to its true spot.
+- **Group** — markers that overlap stand as one `.map-group__disc` (radius 12.5) with their number
+  as `.map-group__count`, **whatever their kinds**; so a group never names a kind. Stars, planets,
+  moons, landing zones, gateways, stations and the selected place are never grouped, nor is whatever
+  a layer keeps single: measuring points, and the stops and waypoints of an open route. One that
+  would overlap moves aside, with a `.map-leader` to its true spot.
 - **Names and lines** — `.map-label` (`--body` for stars, planets and moons, a muted
   `.map-label__count` tspan for a count), `.map-leader` + `.map-leader__dot` to a name set aside,
   `.map-orbit`, `.map-equator`, `.map-system` (the disc of a system in the overview), `.map-jump`
