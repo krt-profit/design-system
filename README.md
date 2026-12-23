@@ -758,9 +758,33 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   and `title`). Muted, orange on hover, 32 × 32 px with a mouse and 44 × 44 px on touch without
   making its line taller. A place without a link carries no icon.
 
-Specimens: `components/MapSymbols/preview.html`, `components/MapBodies/preview.html`,
-`components/PlaceMap/preview.html`.
+- **Page** `.map-page` — edge to edge in `<main>`, as high as the room between header, footer and tab
+  bar. `.map-page__bar` holds the `h1.map-page__title` and the path `nav.map-crumbs` ›
+  `button.map-crumbs__step` (Übersicht › System › Körper, the last one `aria-current="true"`, 44 px
+  high, scrolls sideways when long); `.map-page__grid` holds the `.map-page__stage` with the
+  `.map-page__canvas` (`svg` or `canvas`), then `aside.map-page__panel--list` and
+  `aside.map-page__panel--detail`, which carries `hidden` while nothing is open. Three arrangements,
+  measured on the page's own width by the container `map-page`, because these are not device classes:
+  - **From 1200 px** — the list left (300 px), the map, the details right (380 px); without open
+    details the map takes their room.
+  - **768 to 1199 px** — one 380 px column on the right; open details replace the list, closing them
+    brings it back.
+  - **Below 768 px** — list and details share one bottom sheet with a Grau 2 upper edge, box corners
+    and a `button.map-page__grip`. `data-sheet` sets its height: `peek` (grip and head only), `half`
+    (50 %) and `full` (82 %). The grip steps through the heights on click and key and follows a drag;
+    it has its own label („Höhe der Details ändern"). The map keeps the room above the sheet, so its
+    controls are never covered. The title stays for screen readers only.
+- **Details** — `header.map-page__head.place-head` › `.place-head__top` (symbol, `.place-head__name`
+  with `h2.place-head__title` and one `.place-head__meta` line, then 44 px icon buttons, *Schließen*
+  last), a `.chip-line`, `.place-head__actions`; then a `.tab-nav` and the scrolling
+  `.map-page__body`. The head never scrolls away, and is what `peek` leaves visible.
+- **Place list** — `.map-page__body.map-page__body--flush` with one `h3.place-list__title` per kind
+  and `ul.place-list` › `button.master-row`: symbol, `.place-list__main` with a muted
+  `.place-list__sub`, then an optional `.place-list__value` or stock sign. The open place is
+  `.is-active` with `aria-current="true"`.
 
+Specimens: `components/MapSymbols/preview.html`, `components/MapBodies/preview.html`,
+`components/PlaceMap/preview.html`, `components/MapPage/preview.html`.
 ### Einsatz overview
 
 The participant-facing overview of an Einsatz, readable in ~10 s:
