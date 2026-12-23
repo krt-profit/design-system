@@ -1,0 +1,56 @@
+<!-- @dsCard group="Components" height=640 width=760 subtitle="Count tiles that set a filter, the flash of a new filter chip and the highlight of a changed value" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../preview/_card.css">
+<style>
+  body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+</style>
+</head>
+<body>
+  <p class="pv-label">Zählkacheln — ein Klick setzt den passenden Filter, ein zweiter nimmt ihn weg</p>
+  <ul class="count-tiles" id="tiles">
+    <li><button type="button" class="count-tile" aria-pressed="false"><span>Außenposten</span><span class="count-tile__count">41</span></button></li>
+    <li><button type="button" class="count-tile" aria-pressed="true"><span>Stationen</span><span class="count-tile__count">7</span></button></li>
+    <li><button type="button" class="count-tile" aria-pressed="false"><span>Lagrange-Punkte</span><span class="count-tile__count">5</span></button></li>
+    <li><button type="button" class="count-tile" aria-pressed="false"><span>Mit Raffinerie</span><span class="count-tile__count">6</span></button></li>
+    <li><button type="button" class="count-tile" aria-pressed="false"><span>Mit eigenem Bestand</span><span class="count-tile__count">3</span></button></li>
+  </ul>
+
+  <p class="pv-label">Neuer Filter — blitzt dreimal; bei reduzierter Bewegung ein ruhiger Rahmen</p>
+  <div class="chip-line"><span class="filter-chip">Raffinerie <button type="button" class="filter-chip__remove" aria-label="Filter Raffinerie entfernen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-close"/></svg></button></span><span class="filter-chip is-added" id="chip">Stationen <button type="button" class="filter-chip__remove" aria-label="Filter Stationen entfernen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-close"/></svg></button></span></div>
+
+  <p class="pv-label">Geänderter Wert — die Zeile leuchtet kurz auf, die Liste sortiert sich nicht um</p>
+  <section class="list-panel">
+    <table class="data-table data-table--compact">
+      <thead><tr><th>Ware</th><th class="num">Verkauf je SCU</th></tr></thead>
+      <tbody>
+        <tr><td>Agricium</td><td class="num">2.510 aUEC</td></tr>
+        <tr class="is-updated" id="row"><td>Gold</td><td class="num">6.123 aUEC</td></tr>
+        <tr><td>Laranite</td><td class="num">2.871 aUEC</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <div><button type="button" class="btn btn-ghost" id="again">Beides noch einmal zeigen</button></div>
+
+  <p class="pv-mono">ul.count-tiles › button.count-tile[aria-pressed] (Bezeichnung + .count-tile__count). .filter-chip.is-added: 3 × 0,6 s. .is-updated auf Zeile oder Kachel: 3 s, danach entfernt das Skript die Klasse.</p>
+
+  <script>
+    const FLASHING = [['chip', 'is-added'], ['row', 'is-updated']];
+    document.getElementById('again').addEventListener('click', () => {
+      for (const [id, state] of FLASHING) {
+        const element = document.getElementById(id);
+        element.classList.remove(state);
+        void element.offsetWidth;
+        element.classList.add(state);
+      }
+    });
+    document.getElementById('tiles').addEventListener('click', ({ target }) => {
+      const tile = target.closest('.count-tile');
+      tile?.setAttribute('aria-pressed', String(tile.getAttribute('aria-pressed') !== 'true'));
+    });
+  </script>
+</body>
+</html>

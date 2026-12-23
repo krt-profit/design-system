@@ -803,10 +803,19 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   limited map, info for a place that is gone.
 - **Changed map data** — `.krt-livesync-pill` inside `.map-bottom`: „Neue Kartendaten zeigen" with
   the `reset` icon, centred over the messages. The map changes only when it is pressed.
+- **Count tiles** `ul.count-tiles` › `button.count-tile` — what a body or system holds, one tile per
+  kind: the name left, the `.count-tile__count` right. A tile is a button that sets the matching
+  filter (`aria-pressed`, selected like every control: tint, orange frame, 3 px underline), so a
+  count is never a dead number.
+- **Flash and highlight** — a filter chip that a click elsewhere added carries `.is-added` and
+  flashes orange three times in 1.8 s, so the reader sees what changed; under reduced motion it gets
+  a steady orange outline instead. A row or tile whose value a live update changed carries
+  `.is-updated`: a green tint that fades within 3 s; under reduced motion the tint stands still. The
+  script removes both classes after 3 s. The list is not re-sorted under the reader's eyes.
 
 Specimens: `components/MapSymbols/preview.html`, `components/MapBodies/preview.html`,
 `components/PlaceMap/preview.html`, `components/MapPage/preview.html`,
-`components/MapControls/preview.html`.
+`components/MapControls/preview.html`, `components/MapFeedback/preview.html`.
 ### Einsatz overview
 
 The participant-facing overview of an Einsatz, readable in ~10 s:
