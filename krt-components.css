@@ -1101,9 +1101,12 @@ body:not(.admin-mode) .admin-mode-chip { display: none; }
 .krt-footer-version { color: var(--color-gray-1); font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.75rem; }
 @media (width <= 768px) { .krt-footer { flex-direction: column; align-items: flex-start; } }
 
-.krt-fankit-band { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-8); padding-top: var(--space-4); border-top: var(--border-hairline); }
-.krt-fankit-logo { width: 2.25rem; height: 2.25rem; flex-shrink: 0; }
-.krt-fankit-trademark { font-size: var(--fs-sm); color: var(--color-gray-1); line-height: 1.4; }
+.krt-fankit-band { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-3); container: krt-fankit-band / inline-size; margin-top: var(--space-8); padding-top: var(--space-4); border-top: var(--border-hairline); font-size: var(--fs-sm); color: var(--color-gray-1); line-height: 1.4; }
+.krt-fankit-logo { width: 4lh; height: 4lh; }
+@container krt-fankit-band (37rem <= width < 43rem) { .krt-fankit-logo { width: 5lh; height: 5lh; } }
+.krt-fankit-disclaimer { min-width: 0; margin: 0; }
+.krt-fankit-official { grid-column: 1 / -1; color: inherit; }
+.krt-fankit-official:hover { color: var(--color-primary); }
 
 .page-head {
     display: flex;
