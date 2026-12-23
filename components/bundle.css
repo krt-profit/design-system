@@ -4654,6 +4654,9 @@ th[aria-sort='descending'] .sort-header__mark::before {
     grid-area: 1 / 2;
     min-width: 0;
     min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: var(--space-1);
     background-color: var(--surface-panel);
     border-left: var(--border-hairline);
 }
@@ -4674,7 +4677,7 @@ th[aria-sort='descending'] .sort-header__mark::before {
 }
 .map-page__body {
     flex: 1 1 0;
-    min-height: 0;
+    min-height: calc(3 * var(--touch-target));
     padding: var(--space-3);
     overflow-y: auto;
 }
@@ -4723,6 +4726,7 @@ th[aria-sort='descending'] .sort-header__mark::before {
     .map-page__panel {
         grid-area: 2 / 1;
         height: 50cqh;
+        scroll-padding-top: calc(var(--touch-target) + var(--space-1));
         border-top: 1px solid var(--color-gray-2);
         border-left: 0;
         border-radius: var(--radius-box) var(--radius-box) 0 0;
@@ -4730,6 +4734,7 @@ th[aria-sort='descending'] .sort-header__mark::before {
 
     .map-page__panel[data-sheet='peek'] {
         height: auto;
+        max-height: 50cqh;
     }
 
     .map-page__panel[data-sheet='full'] {
@@ -4741,6 +4746,9 @@ th[aria-sort='descending'] .sort-header__mark::before {
     }
 
     .map-page__grip {
+        position: sticky;
+        z-index: 1;
+        top: 0;
         display: flex;
         flex: none;
         flex-direction: column;
@@ -4752,7 +4760,7 @@ th[aria-sort='descending'] .sort-header__mark::before {
         padding: 0;
         border: 0;
         border-radius: var(--radius-box) var(--radius-box) 0 0;
-        background: none;
+        background-color: var(--surface-panel);
         color: var(--color-gray-1);
         font: inherit;
         font-size: var(--fs-sm);
@@ -4774,7 +4782,11 @@ th[aria-sort='descending'] .sort-header__mark::before {
     }
 
     .map-page__head {
-        padding-top: 0;
+        padding-top: var(--space-1);
+    }
+
+    .map-page__body {
+        min-height: min(3 * var(--touch-target), 100% - var(--touch-target));
     }
 }
 
@@ -4887,6 +4899,19 @@ th[aria-sort='descending'] .sort-header__mark::before {
 .map-controls .btn-icon {
     width: var(--touch-target);
     height: var(--touch-target);
+}
+.map-controls .btn-icon[aria-disabled='true'] {
+    background-color: var(--color-canvas);
+    border: 2px dashed var(--color-gray-2);
+    color: var(--color-gray-2-text);
+    cursor: not-allowed;
+}
+@media (forced-colors: active) {
+    .map-controls .btn-icon[aria-disabled='true'] {
+        background-color: Canvas;
+        border-color: GrayText;
+        color: GrayText;
+    }
 }
 .map-bottom {
     position: absolute;

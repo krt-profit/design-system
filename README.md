@@ -715,13 +715,13 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 - **Bodies** `.map-body` (an SVG `g` or `svg`) — a small body is one `circle.map-body__disc` in the
   hue of `--map-tone`, which the page sets to the planet's `--krt-planet-<p>-stripe` (see Starmap
   tints). `.map-body--moon` takes its planet's `--map-tone` and mutes it, `.map-body--star` uses
-  `--krt-star` and stands on a `.map-body__glow` ring. Every body has a light edge in Grau 2 text
-  (`#9AA1AB`, 7.4:1 on the canvas), so a dark planet stays visible.
+  `--krt-star` and stands on a `.map-body__glow` ring, whose radius is the disc's + 3. Every body
+  has a light edge in Grau 2 text (`#9AA1AB`, 7.4:1 on the canvas), so a dark planet stays visible.
 - **Surfaces** — from a radius of 26 px a body shows its painted surface instead of the disc, framed
-  by a 3 px `.map-body__ring` in its hue and the 1 px `.map-body__edge`. The browser paints the
-  surface from the four `--krt-body-<type>-*` steps, seeded by the body's id, so the same body always
-  looks the same; planets and moons are dimmed to 62 % so symbols and names stay readable, a star
-  keeps its light. `components/MapBodies/surface.js` is the reference painter.
+  by a 3 px `.map-body__ring` in its hue and, outside it, the 1 px `.map-body__edge` (radius + 3.5).
+  The browser paints the surface from the four `--krt-body-<type>-*` steps, seeded by the body's id,
+  so the same body always looks the same; planets and moons are dimmed to 62 % so symbols and names
+  stay readable, a star keeps its light. `components/MapBodies/surface.js` is the reference painter.
 - **Place symbols** `.map-symbol` › `<use href="#krt-map-<kind>"/>` from the sprite
   `assets/krt-map-symbols.svg` (its own file, so only pages with a map or place list carry it) — one
   shape per kind, all in Grau 1, told apart by shape alone: `landing` (Landezone), `gateway`,
@@ -738,12 +738,18 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 - **Stock signs** `.map-stock` — a small crate at the marker's top right, `#krt-map-stock-own` filled
   for the member's own stock and `#krt-map-stock-unit` outlined for the org unit's, 13 px apart when
   both show. No number. Groups and bodies carry the signs of what they hold.
-- **Group** — crowded markers of one kind stand as `.map-group__disc` (radius 12.5) with the
-  `.map-group__count` in it. Landing zones, gateways, stations and measuring points are never grouped.
+- **Group** — markers that overlap stand as one `.map-group__disc` (radius 12.5) with their number
+  as `.map-group__count`, **whatever their kinds**; so a group never names a kind. Stars, planets,
+  moons, landing zones, gateways, stations and the selected place are never grouped, nor is whatever
+  a layer keeps single: measuring points, and the stops and waypoints of an open route. One that
+  would overlap moves aside, with a `.map-leader` to its true spot.
 - **Names and lines** — `.map-label` (`--body` for stars, planets and moons, a muted
   `.map-label__count` tspan for a count), `.map-leader` + `.map-leader__dot` to a name set aside,
   `.map-orbit`, `.map-equator`, `.map-system` (the disc of a system in the overview), `.map-jump`
-  (dotted, between systems), `.map-branch` (`--trunk`) for the connectors of the Schema view.
+  (dotted, between systems), `.map-branch` (`--trunk`) for the connectors of the Schema view. A name
+  beside a mark starts 5 px beyond its outermost ring, so nothing touches its first letter: the glow
+  of a star (6.5 px beyond the disc), the light edge of a painted body (4 px), the disc of a small
+  one; at a marker the 22 px symbol, its ring when it is selected or under the cursor.
 - **Star field** `.map-starfield` — the one exception to the flat canvas: Grau 2 dots behind the
   map area only, one per about 5,200 px², radius 0.4–0.85 px, 18–48 % opacity, smaller and darker
   than any marker. It does not move by itself, is `aria-hidden`, absent under forced colours and can
@@ -769,25 +775,40 @@ colour tells a kind of place. Everything drawn sits on the canvas.
     brings it back.
   - **Below 768 px** — list and details share one bottom sheet with a Grau 2 upper edge, box corners
     and a `button.map-page__grip`. `data-sheet` sets its height: `peek` (grip and head only), `half`
-    (50 %) and `full` (82 %). The grip steps through the heights on click and key and follows a drag;
-    it has its own label („Höhe der Details ändern"). The map keeps the room above the sheet. On
-    a page lower than 520 px the controls stand in a row, from 568 px width at the top right beside
+    (50 %) and `full` (82 %). The grip steps through the heights on click and key and follows a
+    drag; it has its own label („Höhe der Details ändern"). The grip stays in place when the sheet
+    scrolls, and `peek` is never higher than `half`. The map keeps the room above the sheet. On a
+    page lower than 520 px the controls stand in a row, from 568 px width at the top right beside
     the menu. So `peek` and `half` leave room for the menu, the controls and a one-line message, on
-    a landscape phone too. A portrait page lower than about 420 px is too low for that: at `half` the
-    message lies over the menu, below about 340 px at `peek` as well. A second message or a longer
-    notice needs a portrait page of about 520 px; beside the row, two messages need about 580 px
-    width. At `full` the map is only a strip, so the `data-sheet` of the open panel hides
+    a landscape phone too. A portrait page lower than about 420 px is too low for that: at `half`
+    the message lies over the menu, below about 340 px at `peek` as well. A second message or a
+    longer notice needs a portrait page of about 520 px; beside the row, two messages need about 580
+    px width. At `full` the map is only a strip, so the `data-sheet` of the open panel hides
     `.map-top`, `.map-controls` and `.map-bottom`. The script then moves the focus to the grip if it
-    stood in one of them, and lowers a full sheet to `half` when a step in it raises a message on the
-    map („… Rückgängig"), so the message is seen. The title stays for screen readers only.
+    stood in one of them, and lowers a full sheet to `half` when a step in it raises a message on
+    the map („… Rückgängig"), so the message is seen. The title stays for screen readers only.
 - **Details** — `header.map-page__head.place-head` › `.place-head__top` (symbol, `.place-head__name`
   with `h2.place-head__title` and one `.place-head__meta` line, then 44 px icon buttons, *Schließen*
   last), a `.chip-line`, `.place-head__actions`; then a `.tab-nav` and the scrolling
-  `.map-page__body`. The head never scrolls away, and is what `peek` leaves visible.
-- **Place list** — `.map-page__body.map-page__body--flush` with one `h3.place-list__title` per kind
-  and `ul.place-list` › `button.master-row`: symbol, `.place-list__main` with a muted
+  `.map-page__body`. The head and the tabs stay in place as long as three rows of 44 px fit under
+  them; where they do not, in a low sheet or column, the body keeps that height, or all the room
+  under the grip, and the whole panel scrolls, the head first. The head is what `peek` leaves
+  visible. The position of the scroll outlives a change of content or height, so the script sets the
+  `scrollTop` of the panel and of its body to 0 when another place opens, and that of the panel when
+  the sheet goes to `peek`; otherwise the name can stand above the sheet or behind the grip.
+- **Place list** — `.map-page__body.map-page__body--flush` › `h3.place-list__title` and
+  `ul.place-list` › `button.master-row`: symbol, `.place-list__main` with the kind as its muted
   `.place-list__sub`, then an optional `.place-list__value` or stock sign. The open place is
-  `.is-active` with `aria-current="true"`.
+  `.is-active` with `aria-current="true"`. What the list shows decides its order: **The area on
+  screen** has one title per **planet or moon**, named after it. That body is the first row of its
+  group, with the number of its places as the value, a planet's including those of its moons; its
+  places follow by kind, in the order of the symbols above, then by name. A moon is a group of its
+  own after its planet. What belongs to neither stands first, under „Frei im System", led by the
+  star. **A commodity or item filter** has one title for all matches, named after the filter, and
+  lists the best price first, whatever body a place lies on: the `.place-list__value` holds the
+  price and its age as a `.place-list__sub`, the row's sub names the body beside the kind. Expired
+  prices and „Preis unbekannt" follow at the end, their value `.text-muted`. **A search** lists the
+  hits of all systems, those in the area on screen first.
 - **Map menu** `.map-menu` — top left on the stage, one ghost button with the `layers` icon, the
   **name of the current view** and a chevron, so the chosen view is readable while the menu is
   closed. It opens `.map-menu__panel` (`--z-popover`): *Darstellung* as a small segmented control
@@ -796,7 +817,10 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   down to 12 px above the end of the page at most and scrolls in itself beyond that.
 - **Map controls** `.map-controls` — bottom right, a column of 44 × 44 px ghost icon buttons: one
   level up (`chevron-up`), `plus`, `minus`, `reset`; a row on a low page (see Page). Never orange:
-  the map's one accent is the selection.
+  the map's one accent is the selection. A button without effect, as *one level up* in the overview,
+  carries `aria-disabled="true"`, not `disabled`, so it keeps its place and the focus: a dashed frame
+  without the raised fill and a muted icon, no change on hover. The dashes tell it without colour, in
+  forced colours too.
 - **On the map** — `.map-top` stacks what stands under the menu: `.map-top__row` for menu, filter
   button and `.filter-chip`s (opaque here, their remove button 44 px on touch), then notes.
   `.map-bottom` holds messages left of the controls. Both let the pointer through between their
