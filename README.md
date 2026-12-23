@@ -1017,6 +1017,8 @@ confirm dialog. A new icon is a new `<symbol>` in the sprite, never an icon libr
 | Kartenansicht und Ebenen | `layers` | icon + name of the view |
 | Kopieren (a loadout, a link) | `copy` | icon + text |
 | Teilen / Freigabe (a loadout by code) | `share` | icon + text |
+| Messen / Von hier messen (starmap) | `ruler` | icon + text, icon-only in the head of the details on a phone |
+| Route auf der Karte zeigen | `route` | icon + text |
 | Schließen (dialog ✕) | `close` | icon-only |
 
 Specimens: `components/IconSet/preview.html`, `components/Iconography/preview.html`.
