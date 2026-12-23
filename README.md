@@ -775,11 +775,11 @@ colour tells a kind of place. Everything drawn sits on the canvas.
     the menu. So `peek` and `half` leave room for the menu, the controls and a one-line message, on
     a landscape phone too. A portrait page lower than about 420 px is too low for that: at `half` the
     message lies over the menu, below about 340 px at `peek` as well. A second message or a longer
-    notice needs a portrait page of about 500 px. At `full` the map is only a strip, so the
-    `data-sheet` of the open panel hides `.map-top`, `.map-controls` and `.map-bottom`. The script
-    then moves the focus to the grip if it stood in one of them, and lowers a full sheet to `half`
-    when a step in it raises a message on the map („… Rückgängig"), so the message is seen. The
-    title stays for screen readers only.
+    notice needs a portrait page of about 520 px; beside the row, two messages need about 580 px
+    width. At `full` the map is only a strip, so the `data-sheet` of the open panel hides
+    `.map-top`, `.map-controls` and `.map-bottom`. The script then moves the focus to the grip if it
+    stood in one of them, and lowers a full sheet to `half` when a step in it raises a message on the
+    map („… Rückgängig"), so the message is seen. The title stays for screen readers only.
 - **Details** — `header.map-page__head.place-head` › `.place-head__top` (symbol, `.place-head__name`
   with `h2.place-head__title` and one `.place-head__meta` line, then 44 px icon buttons, *Schließen*
   last), a `.chip-line`, `.place-head__actions`; then a `.tab-nav` and the scrolling
