@@ -784,10 +784,13 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   with `h2.place-head__title` and one `.place-head__meta` line, then 44 px icon buttons, *Schließen*
   last), a `.chip-line`, `.place-head__actions`; then a `.tab-nav` and the scrolling
   `.map-page__body`. The head never scrolls away, and is what `peek` leaves visible.
-- **Place list** — `.map-page__body.map-page__body--flush` with one `h3.place-list__title` per kind
-  and `ul.place-list` › `button.master-row`: symbol, `.place-list__main` with a muted
-  `.place-list__sub`, then an optional `.place-list__value` or stock sign. The open place is
-  `.is-active` with `aria-current="true"`.
+- **Place list** — `.map-page__body.map-page__body--flush` with one `h3.place-list__title` per
+  **celestial body**, named after it, and `ul.place-list` › `button.master-row`: symbol,
+  `.place-list__main` with the kind as its muted `.place-list__sub`, then an optional
+  `.place-list__value` or stock sign. The body is the first row of its group, with the number of its
+  places as the value; its places follow by kind, in the order of the symbols above, then by name.
+  A moon is a group of its own after its planet, and what belongs to no body stands under „Frei im
+  System". The open place is `.is-active` with `aria-current="true"`.
 - **Map menu** `.map-menu` — top left on the stage, one ghost button with the `layers` icon, the
   **name of the current view** and a chevron, so the chosen view is readable while the menu is
   closed. It opens `.map-menu__panel` (`--z-popover`): *Darstellung* as a small segmented control
