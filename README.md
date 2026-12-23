@@ -214,6 +214,26 @@ Component: `.chip.chip--item-class-<c>` (e.g. `<span class="chip chip--item-clas
 next to a neutral `.chip.chip--data` carrying size and grade (`S1 · A`). An item without a known
 class gets no class chip. Specimen: `components/ItemClassChip/preview.html`.
 
+**Starmap tints** — the starmap draws a planet in its `--krt-planet-<p>-stripe` hue (its hash hue
+without one of its own) and a moon in that hue mixed half with `--control-bg-hover`. What the planet
+palette lacks is added here: the one warm white all stars share, and four steps from dark to light
+per surface type, from which the browser paints a body shown large. They carry **body identity
+only** — never status, department or action — and appear on nothing but the map and its legend.
+
+| Token | German name | Step 1 | Step 2 | Step 3 | Step 4 |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| `--krt-star` | Stern (Ton) | `#F3E6C8` | | | |
+| `--krt-body-rock-1` … `-4` | Fels (also a body without a type) | `#4A4745` | `#67625E` | `#837D76` | `#9D968D` |
+| `--krt-body-ice-1` … `-4` | Eis | `#5F7A8D` | `#86A0B2` | `#AFC4D1` | `#DBE6EC` |
+| `--krt-body-desert-1` … `-4` | Wüste | `#6B4A2C` | `#8F6A3F` | `#B38D58` | `#CDAF7E` |
+| `--krt-body-gas-1` … `-4` | Gas | `#7D5A4C` | `#A47A66` | `#C79F88` | `#DCC0A9` |
+| `--krt-body-city-1` … `-4` | Stadt | `#2C2723` | `#443A31` | `#5D4D3D` | `#E0B878` |
+| `--krt-body-temperate-1` … `-4` | Gemäßigt | `#234C66` | `#2F6D84` | `#5F7A45` | `#8D8F5C` |
+| `--krt-body-volcanic-1` … `-4` | Vulkanisch | `#241D1D` | `#3B2B2B` | `#553630` | `#C2452C` |
+| `--krt-body-star-1` … `-4` | Stern (Oberfläche) | `#D9A75A` | `#F0CF8C` | `#FBE9BD` | `#FFFAF0` |
+
+Component: `.map-body` (see Starmap). Specimen: `components/MapBodies/preview.html`.
+
 ---
 
 ## Surfaces & controls
@@ -688,6 +708,25 @@ could not tell where one group ends.
 
 Specimen: `components/GroupBands/preview.html`.
 
+### Starmap
+
+The map of the star systems: own graphics only — no image file, no Fan Kit asset, nothing traced
+from the game. Orange marks the selection and nothing else on the map; no status or department
+colour tells a kind of place. Everything drawn sits on the canvas.
+
+- **Bodies** `.map-body` (an SVG `g` or `svg`) — a small body is one `circle.map-body__disc` in the
+  hue of `--map-tone`, which the page sets to the planet's `--krt-planet-<p>-stripe` (see Starmap
+  tints). `.map-body--moon` takes its planet's `--map-tone` and mutes it, `.map-body--star` uses
+  `--krt-star` and stands on a `.map-body__glow` ring. Every body has a light edge in Grau 2 text
+  (`#9AA1AB`, 7.4:1 on the canvas), so a dark planet stays visible.
+- **Surfaces** — from a radius of 26 px a body shows its painted surface instead of the disc, framed
+  by a 3 px `.map-body__ring` in its hue and the 1 px `.map-body__edge`. The browser paints the
+  surface from the four `--krt-body-<type>-*` steps, seeded by the body's id, so the same body always
+  looks the same; planets and moons are dimmed to 62 % so symbols and names stay readable, a star
+  keeps its light. `components/MapBodies/surface.js` is the reference painter.
+- **Forced colours** — bodies become outlined discs in `CanvasText`.
+
+Specimen: `components/MapBodies/preview.html`.
 ### Einsatz overview
 
 The participant-facing overview of an Einsatz, readable in ~10 s:

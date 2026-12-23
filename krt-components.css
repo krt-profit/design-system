@@ -4271,3 +4271,46 @@ th[aria-sort='descending'] .sort-header__mark::before {
         border-bottom-right-radius: calc(var(--radius-box) - 1px);
     }
 }
+
+.map-body {
+    --map-body-fill: var(--map-tone);
+    --map-body-edge: var(--color-gray-2-text);
+}
+.map-body--moon {
+    --map-body-fill: color-mix(in srgb, var(--map-tone), var(--control-bg-hover));
+}
+.map-body--star {
+    --map-body-fill: var(--krt-star);
+}
+.map-body__disc {
+    fill: var(--map-body-fill);
+    stroke: var(--map-body-edge);
+    stroke-width: 1.4px;
+}
+.map-body__ring {
+    fill: none;
+    stroke: var(--map-body-fill);
+    stroke-width: 3px;
+}
+.map-body__edge {
+    fill: none;
+    stroke: var(--map-body-edge);
+    stroke-width: 1px;
+}
+.map-body__glow {
+    fill: none;
+    stroke: var(--krt-star);
+    stroke-width: 7px;
+    stroke-opacity: 0.25;
+}
+@media (forced-colors: active) {
+    .map-body {
+        --map-body-fill: Canvas;
+        --map-body-edge: CanvasText;
+    }
+
+    .map-body__ring,
+    .map-body__glow {
+        stroke: none;
+    }
+}
