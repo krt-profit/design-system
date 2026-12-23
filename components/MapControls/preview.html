@@ -39,7 +39,7 @@
     </div>
   </div>
 
-  <p class="pv-label">Filter auf der Karte, Meldung mit Aktion links unten, Hinweis auf neue Kartendaten in der Mitte</p>
+  <p class="pv-label">Filter auf der Karte, Meldung mit Aktion links unten, Hinweis auf neue Kartendaten in der Mitte; in der Übersicht führt keine Ebene höher (gestrichelt)</p>
   <div class="field">
     <div class="map-top">
       <div class="map-top__row">
@@ -57,6 +57,9 @@
       <p class="map-note" role="status">Zeigt nur Orte, die Agricium kaufen. <button type="button" class="map-note__action">Rückgängig</button></p>
     </div>
     <div class="map-controls">
+      <button type="button" class="btn btn-ghost btn-icon" aria-disabled="true" aria-label="Eine Ebene höher" title="Eine Ebene höher"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-up"/></svg></button>
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="Vergrößern" title="Vergrößern"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-plus"/></svg></button>
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="Verkleinern" title="Verkleinern"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-minus"/></svg></button>
       <button type="button" class="btn btn-ghost btn-icon" aria-label="Ausschnitt zurücksetzen" title="Ausschnitt zurücksetzen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-reset"/></svg></button>
     </div>
   </div>
@@ -68,6 +71,6 @@
     <p class="alert alert-info map-note">Dieser Ort ist auf der Karte nicht mehr vorhanden. <button type="button" class="map-note__action">Zur Übersicht</button></p>
   </div>
 
-  <p class="pv-mono">.map-top › .map-top__row (.map-menu, Filterknopf, .filter-chip) + .map-note; .map-menu › .btn-ghost (layers + Name der Ansicht) + .map-menu__panel (.map-menu__title, .krt-segmented, .krt-switch). .map-controls › .btn-ghost.btn-icon 44 × 44. .map-bottom › .krt-livesync-pill + .map-note (Text + .map-note__action); .alert.map-note als Hinweis, .krt-spinner beim Laden.</p>
+  <p class="pv-mono">.map-top › .map-top__row (.map-menu, Filterknopf, .filter-chip) + .map-note; .map-menu › .btn-ghost (layers + Name der Ansicht) + .map-menu__panel (.map-menu__title, .krt-segmented, .krt-switch). .map-controls › .btn-ghost.btn-icon 44 × 44, ohne Wirkung aria-disabled="true". .map-bottom › .krt-livesync-pill + .map-note (Text + .map-note__action); .alert.map-note als Hinweis, .krt-spinner beim Laden.</p>
 </body>
 </html>

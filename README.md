@@ -803,7 +803,10 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   down to 12 px above the end of the page at most and scrolls in itself beyond that.
 - **Map controls** `.map-controls` — bottom right, a column of 44 × 44 px ghost icon buttons: one
   level up (`chevron-up`), `plus`, `minus`, `reset`; a row on a low page (see Page). Never orange:
-  the map's one accent is the selection.
+  the map's one accent is the selection. A button without effect, as *one level up* in the overview,
+  carries `aria-disabled="true"`, not `disabled`, so it keeps its place and the focus: a dashed frame
+  without the raised fill and a muted icon, no change on hover. The dashes tell it without colour, in
+  forced colours too.
 - **On the map** — `.map-top` stacks what stands under the menu: `.map-top__row` for menu, filter
   button and `.filter-chip`s (opaque here, their remove button 44 px on touch), then notes.
   `.map-bottom` holds messages left of the controls. Both let the pointer through between their

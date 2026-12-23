@@ -4821,6 +4821,19 @@ th[aria-sort='descending'] .sort-header__mark::before {
     width: var(--touch-target);
     height: var(--touch-target);
 }
+.map-controls .btn-icon[aria-disabled='true'] {
+    background-color: var(--color-canvas);
+    border: 2px dashed var(--color-gray-2);
+    color: var(--color-gray-2-text);
+    cursor: not-allowed;
+}
+@media (forced-colors: active) {
+    .map-controls .btn-icon[aria-disabled='true'] {
+        background-color: Canvas;
+        border-color: GrayText;
+        color: GrayText;
+    }
+}
 .map-bottom {
     position: absolute;
     right: calc(var(--touch-target) + 2 * var(--space-3));
