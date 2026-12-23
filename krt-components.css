@@ -4688,6 +4688,28 @@ th[aria-sort='descending'] .sort-header__mark::before {
         padding-top: 0;
     }
 }
+@container map-page (width < 768px) and (height < 520px) {
+    .map-page__panel {
+        overflow-y: auto;
+        scroll-padding-top: var(--touch-target);
+    }
+
+    .map-page__panel[data-sheet='peek'] {
+        max-height: 50cqh;
+    }
+
+    .map-page__grip {
+        position: sticky;
+        z-index: 1;
+        top: 0;
+        background-color: var(--surface-panel);
+    }
+
+    .map-page__body {
+        flex: none;
+        overflow: visible;
+    }
+}
 
 .place-head {
     display: flex;
