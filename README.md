@@ -789,7 +789,8 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   **name of the current view** and a chevron, so the chosen view is readable while the menu is
   closed. It opens `.map-menu__panel` (`--z-popover`): *Darstellung* as a small segmented control
   (Aufsicht · Schema · 3D), *Ebenen* and *Hintergrund* as switches, each group under a
-  `.map-menu__title`. A choice takes effect at once and leaves the menu open.
+  `.map-menu__title`. A choice takes effect at once and leaves the menu open. The menu ends
+  12 px above the end of the page and scrolls in itself when that is too low for it.
 - **Map controls** `.map-controls` — bottom right, a column of 44 × 44 px ghost icon buttons: one
   level up (`chevron-up`), `plus`, `minus`, `reset`. Never orange: the map's one accent is the
   selection.

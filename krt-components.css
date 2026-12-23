@@ -4858,10 +4858,13 @@ th[aria-sort='descending'] .sort-header__mark::before {
     width: max-content;
     min-width: 250px;
     max-width: calc(100vw - 2 * var(--space-4));
+    max-height: calc(100cqh - 2 * var(--touch-target) - 2 * var(--space-3) - var(--space-1));
     padding: var(--space-3) var(--space-4);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background-color: var(--surface-panel);
     border: 1px solid var(--control-border);
-    border-radius: var(--radius-box);
+    border-radius: var(--radius-tile);
     box-shadow: 0 4px 12px color-mix(in srgb, var(--color-bg-black) 50%, transparent);
 }
 .map-menu__title {
