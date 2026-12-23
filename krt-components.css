@@ -4619,7 +4619,6 @@ th[aria-sort='descending'] .sort-header__mark::before {
     background-color: var(--surface-panel);
     border-left: var(--border-hairline);
 }
-.map-page__panel[hidden],
 .map-page__grid:has(> .map-page__panel--detail:not([hidden])) > .map-page__panel--list {
     display: none;
 }
@@ -4887,9 +4886,6 @@ th[aria-sort='descending'] .sort-header__mark::before {
     border: 1px solid var(--control-border);
     border-radius: var(--radius-box);
     box-shadow: 0 4px 12px color-mix(in srgb, var(--color-bg-black) 50%, transparent);
-}
-.map-menu__panel[hidden] {
-    display: none;
 }
 .map-menu__title {
     margin: var(--space-3) 0 var(--space-1);
@@ -5170,9 +5166,6 @@ th[aria-sort='descending'] .sort-header__mark::before {
         calc(2 * var(--space-3) + 16px + var(--slot-indent, 0px));
     background-color: var(--surface-card);
     border-top: var(--border-hairline);
-}
-.slot-detail[hidden] {
-    display: none;
 }
 .slot-group > .slot-list > li:last-child > .slot-detail:last-child {
     border-radius: 0 0 calc(var(--radius-box) - 1px) calc(var(--radius-box) - 1px);
@@ -5811,27 +5804,4 @@ button.route-stop:hover {
     .route-map:only-child {
         flex-basis: 100%;
     }
-}
-
-:is(
-    .map-note,
-    .map-top,
-    .map-bottom,
-    .place-head,
-    .count-tiles,
-    .count-tile,
-    .slot-row,
-    .slot-detail__actions,
-    .slot-detail__fields,
-    .value-panel,
-    .value-line,
-    .route-stop,
-    .route-warning,
-    .route-flight,
-    .route-flight__actions,
-    .route-maps,
-    .route-map,
-    .route-map__note
-)[hidden] {
-    display: none;
 }

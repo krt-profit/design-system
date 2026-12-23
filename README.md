@@ -348,8 +348,7 @@ Specimens: [`components/ListPanel/preview.html`](components/ListPanel/preview.ht
   scrolls to the middle of its scroll area (no animation under `prefers-reduced-motion`) and its
   first editable control takes the focus.
 - **A button or field error that shows only in some states** (a retry, an undo, a step-dependent
-  action, a validation message) is hidden with the `hidden` attribute, which `.btn[hidden]` (in
-  every variant) and `.field-error[hidden]` honour; a page adds no rule of its own for it.
+  action, a validation message) is hidden with the `hidden` attribute (see Hidden parts).
 - **Form labels are muted** (`--color-gray-2-text`, as on das-kartell.org); the input values are
   the brightest thing in a form. A label that wraps a checkbox or radio names an option and stays
   Grau 1.
@@ -392,8 +391,7 @@ Specimens: `components/ActionHierarchy/preview.html`, `components/AddLine/previe
   variants `--primary/--success/--danger/--warning/--info/--muted`; the status tones follow the
   status-label style above, `--primary` is accent text in an orange frame on an orange tint, and
   `--data` is for "key: value" chips (`ALP: 1,200 SCU`). A chip
-  that shows only in some states is hidden with the `hidden` attribute, which `.chip[hidden]`
-  honours in every tone and as `--data`; a page adds no rule of its own for it.
+  that shows only in some states is hidden with the `hidden` attribute (see Hidden parts).
 - **Source mark on a data chip.** A `.chip--data` that names a related item can say where the
   relation comes from: the name in `strong`, then the mark as plain text
   (`<span class="chip chip--data"><strong>Polaris</strong> <span>Artikel</span></span>`). The
@@ -1158,6 +1156,9 @@ Specimens: `components/IconSet/preview.html`, `components/Iconography/preview.ht
 
 ## Interaction & responsive rules
 
+- **Hidden parts.** The `hidden` attribute hides every element, whatever `display` its class sets: one
+  rule in `colors_and_type.css` (`[hidden]`, except `hidden="until-found"`) holds for all components.
+  A script or template toggles the attribute alone; neither a component nor a page adds a rule.
 - **No native browser dialogs.** Never `confirm()`, `alert()` or `prompt()` — use
   `showKrtConfirm`, `.krt-modal` and `.notification-toast`.
 - **Department colors are semantic** — only where that department applies, never as decoration.
