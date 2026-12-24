@@ -842,7 +842,9 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 - **Count tiles** `ul.count-tiles` › `button.count-tile` — what a body or system holds, one tile per
   kind: the name left, the `.count-tile__count` right. A tile is a button that sets the matching
   filter (`aria-pressed`, selected like every control: tint, orange frame, 3 px underline), so a
-  count is never a dead number.
+  count is never a dead number. A tile holds its longest name and a three-digit number, on two lines
+  where it is narrow; the tiles of a row are equally high. Long German names carry soft hyphens
+  (`&shy;`), so they break between syllables.
 - **Flash and highlight** — a filter chip that a click elsewhere added carries `.is-added` and
   flashes orange three times in 1.8 s, so the reader sees what changed; under reduced motion it gets
   a steady orange outline instead. A row or tile whose value a live update changed carries
