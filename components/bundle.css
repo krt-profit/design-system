@@ -4974,6 +4974,11 @@ th[aria-sort='descending'] .sort-header__mark::before {
         white-space: nowrap;
     }
 }
+@container map-page (width < 768px) and (height >= 520px) {
+    .map-top__row--chips {
+        max-width: calc(100% - var(--touch-target));
+    }
+}
 @container map-page (width < 768px) and (height < 520px) {
     .map-top {
         top: var(--space-1);

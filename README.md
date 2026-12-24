@@ -835,7 +835,8 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   fades like a `.tab-nav`: the script sets `.is-clipped-start` / `-end` from the scroll position,
   again when chips come or go. It brings an added chip into view, and a chip with keyboard focus
   (`:focus-visible`, so a tap never moves its target): first the chip, then its remove button, both
-  at once without animation. The gaps let the map be dragged.
+  at once without animation. The gaps let the map be dragged. Where the map controls form a column,
+  the line and its fade end 8 px before them, so the last chip and the reset stay in reach.
 - **Note** `.map-note` — one short sentence and at most one `button.map-note__action` (link style,
   44 px on touch). It is the **message with an action** after a step the reader may want to take back
   („Zeigt nur Orte, die Agricium kaufen. Rückgängig", `role="status"`), stays until the next step
