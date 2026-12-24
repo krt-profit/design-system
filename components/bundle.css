@@ -877,17 +877,17 @@ input[type="radio"]:checked::after {
 .tab-nav .tab .tab-count { color: var(--color-gray-1); margin-left: 4px; font-variant-numeric: tabular-nums; }
 .tab-nav .tab.active .tab-count { color: var(--color-accent-light); }
 :is(.tab-nav, .map-top__row--chips).is-clipped-start {
-    mask-image: linear-gradient(to right, transparent, var(--color-white) var(--space-8));
+    mask-image: linear-gradient(to right, transparent, var(--color-white) var(--clip-fade, var(--space-8)));
 }
 :is(.tab-nav, .map-top__row--chips).is-clipped-end {
-    mask-image: linear-gradient(to left, transparent, var(--color-white) var(--space-8));
+    mask-image: linear-gradient(to left, transparent, var(--color-white) var(--clip-fade, var(--space-8)));
 }
 :is(.tab-nav, .map-top__row--chips).is-clipped-start.is-clipped-end {
     mask-image: linear-gradient(
         to right,
         transparent,
-        var(--color-white) var(--space-8),
-        var(--color-white) calc(100% - var(--space-8)),
+        var(--color-white) var(--clip-fade, var(--space-8)),
+        var(--color-white) calc(100% - var(--clip-fade, var(--space-8))),
         transparent
     );
 }
@@ -1515,7 +1515,8 @@ a.page-eyebrow:hover {
     font-family: var(--font-body); font-weight: var(--fw-bold); font-size: var(--fs-2xs);
     text-transform: uppercase; letter-spacing: 0.06em;
 }
-.filter-chip__remove, .chip-picker__remove { all: unset; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; color: var(--color-gray-1); }
+.filter-chip__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filter-chip__remove, .chip-picker__remove { all: unset; flex: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; color: var(--color-gray-1); }
 .filter-chip__remove:hover, .chip-picker__remove:hover { color: var(--color-text-strong); background-color: rgba(231, 126, 35,0.25); }
 .filter-chip__remove:focus-visible, .chip-picker__remove:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 0; }
 .filter-chips__reset {
@@ -4905,6 +4906,9 @@ th[aria-sort='descending'] .sort-header__mark::before {
 .map-top__row--chips:empty {
     display: none;
 }
+.map-top__row--chips > .filter-chip {
+    max-width: 100%;
+}
 .map-top__row > *,
 .map-top > .map-note {
     pointer-events: auto;
@@ -4912,8 +4916,12 @@ th[aria-sort='descending'] .sort-header__mark::before {
 .map-top > .map-note {
     max-width: min(34rem, 100% - var(--touch-target) - var(--space-2));
 }
-.map-top .filter-chip {
+.map-top :is(.filter-chip, .filter-chips__reset) {
     background-color: color-mix(in srgb, var(--color-primary) 16%, var(--surface-panel));
+}
+.map-top .filter-chips__reset {
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-sm);
 }
 .map-controls {
     position: absolute;
@@ -4962,19 +4970,25 @@ th[aria-sort='descending'] .sort-header__mark::before {
 }
 @container map-page (width < 768px) or (height < 520px) {
     .map-top__row--chips {
+        --clip-fade: var(--space-6);
+
         flex-wrap: nowrap;
         min-height: calc(var(--touch-target) + 2 * var(--space-1));
         margin-block: calc(-1 * var(--space-1));
         padding-block: var(--space-1);
         overflow-x: auto;
         overscroll-behavior-x: contain;
-        scroll-padding-inline: var(--space-8);
+        scroll-padding-inline: var(--clip-fade);
         scrollbar-width: none;
     }
 
     .map-top__row--chips > * {
         flex: none;
         white-space: nowrap;
+    }
+
+    .map-top__row--chips > .filter-chip {
+        max-width: calc(100% + 2 * var(--space-2) - 2 * var(--clip-fade));
     }
 }
 @container map-page (width < 768px) and (height < 520px) {
@@ -5112,20 +5126,16 @@ th[aria-sort='descending'] .sort-header__mark::before {
         row-gap: var(--space-4);
     }
 
-    .map-top .filter-chips__reset {
-        min-height: var(--touch-target);
-    }
-
-    .map-top .filter-chip__remove {
+    .map-top :is(.filter-chip__remove, .filter-chips__reset) {
         position: relative;
     }
 
-    .map-top .filter-chip__remove::before {
+    .map-top :is(.filter-chip__remove, .filter-chips__reset)::before {
         content: '';
         position: absolute;
         top: 50%;
         left: 50%;
-        width: var(--touch-target);
+        width: max(100%, var(--touch-target));
         height: var(--touch-target);
         transform: translate(-50%, -50%);
     }
