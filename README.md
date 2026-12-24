@@ -308,7 +308,7 @@ List-page building blocks (`krt-components.css`, block „LIST PAGE"):
 | `.krt-segmented` (`__item`, `__count`) | period/status/view switch; active via `aria-current` / `aria-pressed` / `aria-checked` |
 | `.krt-segmented--stack` | a setting of three or more options whose labels do not share one phone row (a row's setting in a table, a type's override): ≤ 768 px its segments stand in one column at the full width of their line, divided by the control border, so no segment is left alone on a wrapped line |
 | `.btn.is-filtered` + `.filter-count` | filter button with active filters; square count badge |
-| `.filter-chip` (`__remove`) | removable active filter |
+| `.filter-chip` (`__text`, `__remove`) | removable active filter; the text ends in an ellipsis where it does not fit and carries the full text in `title`. After two or more chips, `button.filter-chips__reset` („Alle zurücksetzen") takes them all away; with fewer it is not there |
 | `.krt-switch` | on/off switch (position + color); a `.count-badge.count-badge--sm` after the label counts the entries it adds |
 
 **A switch that adds entries to the list** („Ausgeblendete Loaner zeigen") carries their number as
@@ -825,10 +825,25 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   carries `aria-disabled="true"`, not `disabled`, so it keeps its place and the focus: a dashed frame
   without the raised fill and a muted icon, no change on hover. The dashes tell it without colour, in
   forced colours too.
-- **On the map** — `.map-top` stacks what stands under the menu: `.map-top__row` for menu, filter
-  button and `.filter-chip`s (opaque here, their remove button 44 px on touch), then notes.
+- **On the map** — `.map-top` stacks what stands under the menu: a `.map-top__row` for menu and
+  filter button, a `.map-top__row.map-top__row--chips` for the `.filter-chip`s with
+  `.filter-chips__reset` last, then notes. Chips and reset have the same opaque surface and radius
+  here, and what is pressed on them is 44 px on touch. A row without chips carries `hidden` or has no
+  child nodes at all; white space alone would keep its box.
   `.map-bottom` holds messages left of the controls. Both let the pointer through between their
   parts, so the map under them stays draggable.
+- **Filter chips on a phone** — on a page below 768 px width or below 520 px height, so on a phone
+  held either way, the chips are one line, 44 px high however many there are, that scrolls sideways
+  without a scrollbar; on a larger page they wrap. A mouse scrolls the line with Shift and the wheel.
+  The gaps let the map be dragged. A cut edge fades like a `.tab-nav`, over 24 px, and a chip is
+  never wider than the room between the two fades. Where the map controls form a column, the
+  chips, their fade and the notes end 8 px before them, so nothing to press lies under a control.
+  - **Edges:** the script sets `.is-clipped-start` / `-end` from the scroll position, again when
+    chips come, go or change their text.
+  - **Into view:** an added chip, and a chip with keyboard focus (`:focus-visible`, so a tap never
+    moves its target), at once without animation.
+  - **Focus:** after a chip is removed the focus moves to the remove button of the next chip, else of
+    the previous one; after the last chip or a reset to the filter button.
 - **Note** `.map-note` — one short sentence and at most one `button.map-note__action` (link style,
   44 px on touch). It is the **message with an action** after a step the reader may want to take back
   („Zeigt nur Orte, die Agricium kaufen. Rückgängig", `role="status"`), stays until the next step
@@ -1226,6 +1241,10 @@ Specimens: `components/IconSet/preview.html`, `components/Iconography/preview.ht
   | Desktop | 1024–1600 px | auto-fit card grids; drawer, icon rail (≥ 1025 px) or pinned sidebar (≥ 1280 px) |
   | Ultra-wide | 1600 px+ | text capped at 80ch; content column ≤ 1200 px |
 
+- **Scrolling sideways.** The page never does. Inside their own box these may: `.tab-nav`,
+  `.krt-segmented`, the path `.map-crumbs`, the filter chips on the map on a phone, the fields of
+  `.route-maps` up to 768 px, a wide table or log in `.hud-scroll.scroll-x` / `.scroll-both` and a
+  code block in `.markdown-content`.
 - **i18n.** Every user-visible string comes from `messages*.properties` (German default,
   English complete); no hardcoded text in templates, JS or Java. Umlauts in `.properties`
   are `\uXXXX`-escaped. German compounds run long — don't pin label widths.
