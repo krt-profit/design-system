@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components" height=1500 width=760 subtitle="Starmap controls: the map menu, zoom and reset, filter chips, messages with an action, loading, failed and changed map data" -->
+<!-- @dsCard group="Components" height=1680 width=760 subtitle="Starmap controls: the map menu, zoom and reset, filter chips, messages with an action, loading, failed and changed map data" -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -9,6 +9,7 @@
   body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
   .field { position: relative; height: 420px; background: var(--surface-canvas); border: var(--border-hairline); }
   .field svg.ground { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .field--phone { container: map-page / size; width: min(375px, 100%); height: 200px; }
   .notes { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
 </style>
 </head>
@@ -46,9 +47,10 @@
         <button type="button" class="btn btn-ghost" aria-expanded="false" aria-label="Ansicht und Ebenen: Schema"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-layers"/></svg> <span>Schema</span> <svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-chevron-down"/></svg></button>
         <button type="button" class="btn btn-ghost is-filtered"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-filter"/></svg> <span>Filter</span> <span class="filter-count">2</span></button>
       </div>
-      <div class="map-top__row">
+      <div class="map-top__row map-top__row--chips" role="group" aria-label="Aktive Filter">
         <span class="filter-chip">Kauft Agricium <button type="button" class="filter-chip__remove" aria-label="Filter Kauft Agricium entfernen" title="Filter Kauft Agricium entfernen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-close"/></svg></button></span>
         <span class="filter-chip">Raffinerie <button type="button" class="filter-chip__remove" aria-label="Filter Raffinerie entfernen" title="Filter Raffinerie entfernen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-close"/></svg></button></span>
+        <button type="button" class="filter-chips__reset">Zurücksetzen</button>
       </div>
       <p class="map-note" role="status"><span class="krt-spinner" aria-hidden="true"></span>Pyro wird noch geladen</p>
     </div>
@@ -64,6 +66,29 @@
     </div>
   </div>
 
+  <p class="pv-label">Filter unter 768 px — eine Zeile, die seitlich scrollt; der abgeschnittene Rand läuft aus, ein neuer Filter rückt ins Bild</p>
+  <div class="field field--phone">
+    <div class="map-top">
+      <div class="map-top__row">
+        <button type="button" class="btn btn-ghost is-filtered"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-filter"/></svg> <span>Filter</span> <span class="filter-count">9</span></button>
+      </div>
+      <div class="map-top__row map-top__row--chips" id="chips" role="group" aria-label="Aktive Filter">
+        <span class="filter-chip">Kauft Agricium <button type="button" class="filter-chip__remove" aria-label="Filter Kauft Agricium entfernen" title="Filter Kauft Agricium entfernen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-close"/></svg></button></span>
+        <span class="filter-chip">Raffinerie <button type="button" class="filter-chip__remove" aria-label="Filter Raffinerie entfernen" title="Filter Raffinerie entfernen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-close"/></svg></button></span>
+        <span class="filter-chip">Krankenhaus <button type="button" class="filter-chip__remove" aria-label="Filter Krankenhaus entfernen" title="Filter Krankenhaus entfernen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-close"/></svg></button></span>
+        <span class="filter-chip">Tanken <button type="button" class="filter-chip__remove" aria-label="Filter Tanken entfernen" title="Filter Tanken entfernen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-close"/></svg></button></span>
+        <span class="filter-chip">Frachtaufzug <button type="button" class="filter-chip__remove" aria-label="Filter Frachtaufzug entfernen" title="Filter Frachtaufzug entfernen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-close"/></svg></button></span>
+        <span class="filter-chip">Fahrzeugservice <button type="button" class="filter-chip__remove" aria-label="Filter Fahrzeugservice entfernen" title="Filter Fahrzeugservice entfernen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-close"/></svg></button></span>
+        <span class="filter-chip">Quelle: Einheitslager <button type="button" class="filter-chip__remove" aria-label="Filter Quelle: Einheitslager entfernen" title="Filter Quelle: Einheitslager entfernen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-close"/></svg></button></span>
+        <span class="filter-chip">Nur mit Bestand <button type="button" class="filter-chip__remove" aria-label="Filter Nur mit Bestand entfernen" title="Filter Nur mit Bestand entfernen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-close"/></svg></button></span>
+        <span class="filter-chip">5 von 9 Arten <button type="button" class="filter-chip__remove" aria-label="Filter 5 von 9 Arten entfernen" title="Filter 5 von 9 Arten entfernen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-close"/></svg></button></span>
+        <button type="button" class="filter-chips__reset">Zurücksetzen</button>
+      </div>
+      <p class="map-note" role="status">Zeigt nur Orte, die Agricium kaufen.</p>
+    </div>
+  </div>
+  <div><button type="button" class="btn btn-ghost" id="add">Filter „Reparatur“ setzen</button></div>
+
   <p class="pv-label">Hinweise auf der Karte — .alert in knapper Form, mit genau einer Aktion</p>
   <div class="notes">
     <p class="alert alert-danger map-note" role="alert">Pyro konnte nicht geladen werden. <button type="button" class="map-note__action">Erneut versuchen</button></p>
@@ -71,6 +96,37 @@
     <p class="alert alert-info map-note">Dieser Ort ist auf der Karte nicht mehr vorhanden. <button type="button" class="map-note__action">Zur Übersicht</button></p>
   </div>
 
-  <p class="pv-mono">.map-top › .map-top__row (.map-menu, Filterknopf, .filter-chip) + .map-note; .map-menu › .btn-ghost (layers + Name der Ansicht) + .map-menu__panel (.map-menu__title, .krt-segmented, .krt-switch). .map-controls › .btn-ghost.btn-icon 44 × 44, ohne Wirkung aria-disabled="true". .map-bottom › .krt-livesync-pill + .map-note (Text + .map-note__action); .alert.map-note als Hinweis, .krt-spinner beim Laden.</p>
+  <p class="pv-mono">.map-top › .map-top__row (.map-menu, Filterknopf) + .map-top__row--chips (.filter-chip, .filter-chips__reset; unter 768 px eine Zeile mit .is-clipped-start | -end) + .map-note; .map-menu › .btn-ghost (layers + Name der Ansicht) + .map-menu__panel (.map-menu__title, .krt-segmented, .krt-switch). .map-controls › .btn-ghost.btn-icon 44 × 44, ohne Wirkung aria-disabled="true". .map-bottom › .krt-livesync-pill + .map-note (Text + .map-note__action); .alert.map-note als Hinweis, .krt-spinner beim Laden.</p>
+
+  <script>
+    const row = document.getElementById('chips');
+    const markEdges = () => {
+      const hidden = row.scrollWidth - row.clientWidth;
+      row.classList.toggle('is-clipped-start', hidden > 1 && row.scrollLeft > 1);
+      row.classList.toggle('is-clipped-end', hidden > 1 && row.scrollLeft < hidden - 1);
+    };
+    const show = (part) => part.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
+    row.addEventListener('scroll', markEdges, { passive: true });
+    new ResizeObserver(markEdges).observe(row);
+    new MutationObserver(markEdges).observe(row, { childList: true });
+    document.fonts.ready.then(markEdges);
+    row.addEventListener('focusin', ({ target }) => {
+      if (!target.matches(':focus-visible')) return;
+      show(target.closest('.filter-chip') ?? target);
+      show(target);
+    });
+    row.addEventListener('click', ({ target }) => {
+      if (target.closest('.filter-chips__reset')) row.replaceChildren();
+      target.closest('.filter-chip__remove')?.parentElement.remove();
+    });
+    document.getElementById('add').addEventListener('click', () => {
+      row.querySelector('.is-added')?.remove();
+      const chip = document.getElementById('added').content.firstElementChild.cloneNode(true);
+      row.querySelector('.filter-chips__reset') ? row.lastElementChild.before(chip) : row.append(chip);
+      show(chip);
+    });
+  </script>
+  <template id="added"><span class="filter-chip is-added">Reparatur <button type="button" class="filter-chip__remove" aria-label="Filter Reparatur entfernen" title="Filter Reparatur entfernen"><svg class="krt-icon" aria-hidden="true"><use href="../../assets/krt-icons.svg#krt-icon-close"/></svg></button></span></template>
 </body>
 </html>
