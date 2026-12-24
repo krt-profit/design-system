@@ -39,7 +39,7 @@
   <p class="pv-label">Über Oberflächen — der dunkle Saum trägt das Symbol, auch über dem hellsten Eis; rechts ausgewählt</p>
   <div class="grounds" id="grounds"></div>
 
-  <p class="pv-label">Marker — normal, ausgewählt, Tastaturzeiger, mit Bestand, Gruppe; Namen, auch neben dem Schein eines Sterns, Führungslinie und Verbindungen</p>
+  <p class="pv-label">Marker — normal, ausgewählt, Tastaturzeiger, mit Bestand (Kiste an einer freien Ecke, im Schema zwischen Marker und Name), Gruppe; Namen, auch neben dem Schein eines Sterns, Führungslinie und Verbindungen</p>
   <div class="field">
     <svg viewBox="0 0 700 300" role="img" aria-label="Marker, Gruppen, Namen und Linien der Sternenkarte">
       <g class="map-starfield" id="stars" aria-hidden="true"></g>
@@ -50,20 +50,23 @@
       <g class="map-marker" transform="translate(188 82)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-station" x="-11" y="-11" width="22" height="22"/><text class="map-label" x="16" y="4">Everus Harbor</text></g>
       <g class="map-marker is-selected" transform="translate(320 60)"><circle class="map-marker__disc" r="14"/><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-landing" x="-11" y="-11" width="22" height="22"/><text class="map-label" x="20" y="4">Lorville</text></g>
       <g class="map-marker is-cursor" transform="translate(320 122)"><circle class="map-marker__cursor" r="16"/><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-outpost" x="-11" y="-11" width="22" height="22"/><text class="map-label" x="22" y="4">HDMS-Edmond</text></g>
-      <g class="map-marker" transform="translate(320 184)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-lagrange" x="-11" y="-11" width="22" height="22"/><use class="map-stock" href="../../assets/krt-map-symbols.svg#krt-map-stock-own" x="5" y="-18" width="15" height="15"/><use class="map-stock" href="../../assets/krt-map-symbols.svg#krt-map-stock-unit" x="18" y="-18" width="15" height="15"/><text class="map-label" x="16" y="9">HUR-L1</text></g>
-      <g class="map-marker" transform="translate(320 246)"><circle class="map-group__disc" r="12.5"/><text class="map-group__count">14</text><use class="map-stock" href="../../assets/krt-map-symbols.svg#krt-map-stock-unit" x="7" y="-21" width="15" height="15"/></g>
+      <g class="map-marker" transform="translate(320 184)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-lagrange" x="-11" y="-11" width="22" height="22"/><use class="map-stock" href="../../assets/krt-map-symbols.svg#krt-map-stock-own" x="7" y="-18" width="15" height="15"/><use class="map-stock" href="../../assets/krt-map-symbols.svg#krt-map-stock-unit" x="20" y="-18" width="15" height="15"/><text class="map-label" x="40" y="4">HUR-L1</text></g>
+      <g class="map-marker" transform="translate(320 246)"><circle class="map-group__disc" r="12.5"/><text class="map-group__count">14</text><use class="map-stock" href="../../assets/krt-map-symbols.svg#krt-map-stock-unit" x="8" y="-18" width="15" height="15"/></g>
+      <g class="map-marker" transform="translate(212 200)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-outpost" x="-11" y="-11" width="22" height="22"/><text class="map-label" x="16" y="4">HDMS-Hadley</text></g>
+      <g class="map-marker" transform="translate(188 222)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-outpost" x="-11" y="-11" width="22" height="22"/><use class="map-stock" href="../../assets/krt-map-symbols.svg#krt-map-stock-own" x="-22" y="-18" width="15" height="15"/><text class="map-label" x="16" y="4">HDMS-Oparei</text></g>
       <line class="map-leader" x1="470" y1="70" x2="510" y2="40"/><circle class="map-leader__dot" cx="470" cy="70" r="2"/><text class="map-label" x="514" y="44">Kudre Ore</text>
       <circle class="map-system" cx="500" cy="130" r="20"/><circle class="map-system" cx="650" cy="130" r="20"/><line class="map-jump" x1="524" y1="130" x2="626" y2="130"/>
       <text class="map-label map-label--body" x="500" y="168" text-anchor="middle">Stanton</text><text class="map-label map-label--body" x="650" y="168" text-anchor="middle">Pyro</text>
-      <path class="map-branch map-branch--trunk" d="M470 215H680"/><path class="map-branch" d="M520 215V240H560M610 215V240H650"/>
-      <use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-station" x="555" y="229" width="22" height="22"/><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-gateway" x="645" y="229" width="22" height="22"/>
+      <path class="map-branch map-branch--trunk" d="M470 205H680"/><path class="map-branch" d="M500 205V274H520M500 238H520"/>
+      <g class="map-marker" transform="translate(531 238)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-station" x="-11" y="-11" width="22" height="22"/><use class="map-stock" href="../../assets/krt-map-symbols.svg#krt-map-stock-own" x="13" y="-7.5" width="15" height="15"/><use class="map-stock" href="../../assets/krt-map-symbols.svg#krt-map-stock-unit" x="26" y="-7.5" width="15" height="15"/><text class="map-label" x="46" y="4">Port Tressler</text></g>
+      <g class="map-marker" transform="translate(531 274)"><use class="map-symbol" href="../../assets/krt-map-symbols.svg#krt-map-gateway" x="-11" y="-11" width="22" height="22"/><text class="map-label" x="16" y="4">Terra Gateway</text></g>
     </svg>
   </div>
 
   <p class="pv-label">Ohne Farbe — dieselben Zeichen in Graustufen</p>
   <div class="card legend legend--gray" id="gray"></div>
 
-  <p class="pv-mono">svg.map-symbol (22 px) › use #krt-map-&lt;art&gt; aus assets/krt-map-symbols.svg; auf der Karte use.map-symbol in g.map-marker (.is-selected | .is-cursor) mit .map-marker__disc (r 14) und .map-marker__cursor (r 16). .map-stock › #krt-map-stock-own | -unit oben rechts, 13 px versetzt. .map-group__disc + __count. .map-label (--body, __count), .map-leader + __dot, .map-orbit, .map-equator, .map-system, .map-jump, .map-branch (--trunk), .map-starfield.</p>
+  <p class="pv-mono">svg.map-symbol (22 px) › use #krt-map-&lt;art&gt; aus assets/krt-map-symbols.svg; auf der Karte use.map-symbol in g.map-marker (.is-selected | .is-cursor) mit .map-marker__disc (r 14) und .map-marker__cursor (r 16). .map-stock › #krt-map-stock-own | -unit an einer Ecke des Markers, zuerst oben rechts, oder daneben, wo sie nichts verdecken; im Schema zwischen Marker und Name; 13 px versetzt. Der Name beginnt 5 px hinter ihnen, wenn sie ihm im Weg stehen. .map-group__disc + __count. .map-label (--body, __count), .map-leader + __dot, .map-orbit, .map-equator, .map-system, .map-jump, .map-branch (--trunk), .map-starfield.</p>
 
   <script>
     const SPRITE = '../../assets/krt-map-symbols.svg#krt-map-';

@@ -735,9 +735,12 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   its name bold; `.is-cursor` shows the keyboard cursor `.map-marker__cursor` (radius 16), a dashed
   light ring, so the cursor and the selection never look alike. The marker nearest to a tap within
   22 px takes it, so every marker has a 44 px touch area.
-- **Stock signs** `.map-stock` — a small crate at the marker's top right, `#krt-map-stock-own` filled
-  for the member's own stock and `#krt-map-stock-unit` outlined for the org unit's, 13 px apart when
-  both show. No number. Groups and bodies carry the signs of what they hold.
+- **Stock signs** `.map-stock` — a small crate, `#krt-map-stock-own` filled for the member's own
+  stock and `#krt-map-stock-unit` outlined for the org unit's, 13 px apart when both show. No number.
+  Groups and bodies carry the signs of what they hold. Signs stand at a corner of their marker, the
+  upper right one first, or beside it, where they cover no other marker, sign or button; only where
+  nothing is free do they take the spot that covers least. In the Schema view they stand between
+  marker and name.
 - **Group** — markers that overlap stand as one `.map-group__disc` (radius 12.5) with their number
   as `.map-group__count`, **whatever their kinds**; so a group never names a kind. Stars, planets,
   moons, landing zones, gateways, stations and the selected place are never grouped, nor is whatever
@@ -749,7 +752,8 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   (dotted, between systems), `.map-branch` (`--trunk`) for the connectors of the Schema view. A name
   beside a mark starts 5 px beyond its outermost ring, so nothing touches its first letter: the glow
   of a star (6.5 px beyond the disc), the light edge of a painted body (4 px), the disc of a small
-  one; at a marker the 22 px symbol, its ring when it is selected or under the cursor.
+  one; at a marker the 22 px symbol, its ring when it is selected or under the cursor. A name keeps
+  clear of all signs, and where its own stand in its way it starts 5 px beyond them.
 - **Star field** `.map-starfield` — the one exception to the flat canvas: Grau 2 dots behind the
   map area only, one per about 5,200 px², radius 0.4–0.85 px, 18–48 % opacity, smaller and darker
   than any marker. It does not move by itself, is `aria-hidden`, absent under forced colours and can
@@ -838,7 +842,9 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 - **Count tiles** `ul.count-tiles` › `button.count-tile` — what a body or system holds, one tile per
   kind: the name left, the `.count-tile__count` right. A tile is a button that sets the matching
   filter (`aria-pressed`, selected like every control: tint, orange frame, 3 px underline), so a
-  count is never a dead number.
+  count is never a dead number. A tile holds its longest name and a three-digit number, on two lines
+  where it is narrow; the tiles of a row are equally high. Long German names carry soft hyphens
+  (`&shy;`), so they break between syllables.
 - **Flash and highlight** — a filter chip that a click elsewhere added carries `.is-added` and
   flashes orange three times in 1.8 s, so the reader sees what changed; under reduced motion it gets
   a steady orange outline instead. A row or tile whose value a live update changed carries
