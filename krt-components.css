@@ -4892,6 +4892,10 @@ th[aria-sort='descending'] .sort-header__mark::before {
     .map-top__row--chips {
         max-width: calc(100% - var(--touch-target));
     }
+
+    .map-top > .map-note {
+        max-width: min(34rem, 100% - var(--touch-target) - var(--space-2));
+    }
 }
 @container map-page (width < 768px) and (height < 520px) {
     .map-top {
