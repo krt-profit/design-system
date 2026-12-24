@@ -830,8 +830,9 @@ colour tells a kind of place. Everything drawn sits on the canvas.
   remove button 44 px on touch) with `.filter-chips__reset` last, then notes.
   `.map-bottom` holds messages left of the controls. Both let the pointer through between their
   parts, so the map under them stays draggable.
-- **Filter chips on a phone** — from 768 px of the page's own width the chips wrap. Below, they are
-  one line, 44 px high however many there are, that scrolls sideways without a scrollbar. A cut edge
+- **Filter chips on a phone** — on a page below 768 px width or below 520 px height, so on a phone
+  held either way, the chips are one line, 44 px high however many there are, that scrolls sideways
+  without a scrollbar; on a larger page they wrap. A cut edge
   fades like a `.tab-nav`: the script sets `.is-clipped-start` / `-end` from the scroll position,
   again when chips come or go. It brings an added chip into view, and a chip with keyboard focus
   (`:focus-visible`, so a tap never moves its target): first the chip, then its remove button, both
@@ -1235,7 +1236,7 @@ Specimens: `components/IconSet/preview.html`, `components/Iconography/preview.ht
   | Ultra-wide | 1600 px+ | text capped at 80ch; content column ≤ 1200 px |
 
 - **Scrolling sideways.** The page never does. Inside their own box these may: `.tab-nav`,
-  `.krt-segmented`, the path `.map-crumbs`, the filter chips on the map below 768 px, the fields of
+  `.krt-segmented`, the path `.map-crumbs`, the filter chips on the map on a phone, the fields of
   `.route-maps` up to 768 px, a wide table or log in `.hud-scroll.scroll-x` / `.scroll-both` and a
   code block in `.markdown-content`.
 - **i18n.** Every user-visible string comes from `messages*.properties` (German default,
