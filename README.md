@@ -348,9 +348,14 @@ Specimens: [`components/ListPanel/preview.html`](components/ListPanel/preview.ht
 | `.btn-success` | filled green | status change — Check-In |
 | `.btn-outline` | orange outline | emphasized secondary — Crew zuweisen |
 | `.btn-outline.btn-add-line` | orange outline, dashed → solid on hover, faint orange tint, full width | adds a row below a list built row by row — Material hinzufügen |
-| `.btn-ghost` | control fill + control border → orange on hover | routine repeated actions — Edit, Check-Out, Filter |
+| `.btn-ghost` | control fill + control border → lighter fill, white text on hover | routine repeated actions — Edit, Check-Out, Filter |
 | `.btn-quiet-danger` | control fill + border, muted text → red on hover | destructive — Delete |
 
+- **A button that stays on** (*Messen* on the map, *Anpassen*) carries `aria-pressed` and is a
+  `.btn-ghost` or `.btn-secondary`, never the filled CTA. Pressed it takes the selection of Rule 3 as a
+  `.krt-toggle` does: the orange tint over the control fill, orange frame, 3 px underline. Hover only
+  lifts the fill and focus only adds the ring outside the frame, so neither looks like *on*. The
+  favourite star is the exception: its filled icon tells the state.
 - **A list the user builds row by row** (the materials and items of an order, the goods of a
   refinery order, the entries of a Lager booking) offers its add action at both ends. Below the
   last row sits a full-width `.btn.btn-outline.btn-add-line`: the orange outline of
