@@ -835,8 +835,9 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 - **Filter chips on a phone** — on a page below 768 px width or below 520 px height, so on a phone
   held either way, the chips are one line, 44 px high however many there are, that scrolls sideways
   without a scrollbar; on a larger page they wrap. A mouse scrolls the line with Shift and the wheel.
-  The gaps let the map be dragged. A cut edge fades like a `.tab-nav`, over 24 px, and a chip is
-  never wider than the room between the two fades. Where the map controls form a column, the
+  The gaps let the map be dragged. A cut edge fades like a `.tab-nav`, over 24 px, and a chip with
+  neighbours is never wider than the room between the two fades. A lone chip takes the width of its
+  text, up to the whole line. Where the map controls form a column, the
   chips, their fade and the notes end 8 px before them, so nothing to press lies under a control.
   - **Edges:** the script sets `.is-clipped-start` / `-end` from the scroll position, again when
     chips come, go or change their text.

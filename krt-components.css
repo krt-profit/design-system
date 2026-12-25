@@ -1422,7 +1422,7 @@ a.page-eyebrow:hover {
 }
 
 .filter-chip {
-    display: inline-flex; align-items: center; gap: 0.45rem;
+    display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 0.45rem;
     min-height: 28px; padding: 0 0.3rem 0 0.6rem;
     background-color: rgba(231, 126, 35,0.10);
     border: 1px solid var(--color-primary); color: var(--color-primary);
@@ -4901,7 +4901,7 @@ th[aria-sort='descending'] .sort-header__mark::before {
         white-space: nowrap;
     }
 
-    .map-top__row--chips > .filter-chip {
+    .map-top__row--chips > .filter-chip:not(:only-child) {
         max-width: calc(100% + 2 * var(--space-2) - 2 * var(--clip-fade));
     }
 }
