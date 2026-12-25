@@ -351,11 +351,13 @@ Specimens: [`components/ListPanel/preview.html`](components/ListPanel/preview.ht
 | `.btn-ghost` | control fill + control border → lighter fill, white text on hover | routine repeated actions — Edit, Check-Out, Filter |
 | `.btn-quiet-danger` | control fill + border, muted text → red on hover | destructive — Delete |
 
-- **A button that stays on** (*Messen* on the map, *Anpassen*) carries `aria-pressed` and is a
+- **A button that stays on** (*Messen* on the map, *Bearbeiten* on a mission) carries `aria-pressed` and is a
   `.btn-ghost` or `.btn-secondary`, never the filled CTA. Pressed it takes the selection of Rule 3 as a
   `.krt-toggle` does: the orange tint over the control fill, orange frame, 3 px underline. Hover only
   lifts the fill and focus only adds the ring outside the frame, so neither looks like *on*. The
-  favourite star is the exception: its filled icon tells the state.
+  favourite star is the exception: its filled icon tells the state. The label names the thing and
+  stays the same in both states; a button whose label changes with the state („Anpassen" → „Fertig")
+  carries no `aria-pressed`, or it would tell the state twice and in contradiction.
 - **A list the user builds row by row** (the materials and items of an order, the goods of a
   refinery order, the entries of a Lager booking) offers its add action at both ends. Below the
   last row sits a full-width `.btn.btn-outline.btn-add-line`: the orange outline of
