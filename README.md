@@ -301,7 +301,7 @@ List-page building blocks (`krt-components.css`, block „LIST PAGE"):
 
 | Class | Purpose |
 | :-- | :-- |
-| `.page-head` (`__main`) + `.page-eyebrow` · `.page-title` · `.page-actions` | page head: area (or back link), title with favourite star / start-page toggle / count, one CTA; `.tab-nav` follows (see Navigation) |
+| `.page-head` (`__main`) + `.page-eyebrow` · `.page-title` · `.page-actions` | page head: area (or back link), title with favourite star (*„Lager“ als Favorit*) / start-page toggle (*Als Startseite*) / count, one CTA; both toggles carry `aria-pressed` and keep these labels in both states; `.tab-nav` follows (see Navigation) |
 | `.count-badge` | total next to the title — filled `#3A424D`, digits `#ECEEF0` |
 | `.list-panel` (`__toolbar`, `__search`, `__chips`, `__footer`) | working surface grouping toolbar, table, footer |
 | `.card.card--flush > table.data-table.data-table--stack` | the list table of every list page (see List table) |
@@ -351,8 +351,8 @@ Specimens: [`components/ListPanel/preview.html`](components/ListPanel/preview.ht
 | `.btn-ghost` | control fill + control border → lighter fill, white text on hover | routine repeated actions — Edit, Check-Out, Filter |
 | `.btn-quiet-danger` | control fill + border, muted text → red on hover | destructive — Delete |
 
-- **A button that stays on** (*Messen* on the map, *Bearbeiten* on a mission) carries `aria-pressed` and is a
-  `.btn-ghost` or `.btn-secondary`, never the filled CTA. Pressed it takes the selection of Rule 3 as a
+- **A button that stays on** (*Messen* on the map, *Bearbeiten* on a mission) carries
+  `aria-pressed` and is a `.btn-ghost` or `.btn-secondary`, never the filled CTA. Pressed it takes the selection of Rule 3 as a
   `.krt-toggle` does: the orange tint over the control fill, orange frame, 3 px underline. Hover only
   lifts the fill and focus only adds the ring outside the frame, so neither looks like *on*. The
   favourite star is the exception: its filled icon tells the state. The label names the thing and
@@ -457,8 +457,9 @@ on the server. Specimens: `components/AppHeader`, `components/NavDrawer`, `compo
   Schublade · Leiste · Angeheftet, stored per user): drawer ≥ 769 px · **icon rail** ≥ 1025 px
   (`.nav-rail` 64 px on `--surface-panel`, 48 px `.nav-rail-btn`s, one per group, `.is-current`
   orange + inset bar; `.nav-rail-flyout` 280 px, 3 px orange top, disclosure: hover ~200 ms /
-  click, closes ~300 ms after leave or on Esc; foot: shield = admin mode, avatar flyout = user,
-  unit, personal, shortcuts, „Anpassen", mode switch, language, logout) · **pinned sidebar**
+  click, closes ~300 ms after leave or on Esc; foot: shield = admin mode, with
+  `aria-pressed` and the label *Admin-Modus* in both states, avatar flyout = user, unit, personal,
+  shortcuts, „Anpassen", mode switch, language, logout) · **pinned sidebar**
   ≥ 1280 px (the drawer docked at 300 px, no head/close/scrim; 1025–1279 px renders the rail).
   Both set `--krt-nav-width`, `padding-inline-start` and `scroll-padding-inline-start`.
 - **Phone** (≤ 768 px): 56 px header (mark, title, `.header-search-btn`); fixed
