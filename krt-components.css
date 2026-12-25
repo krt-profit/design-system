@@ -1100,6 +1100,10 @@ body:not(.admin-mode) .admin-mode-chip { display: none; }
 
 .krt-footer-version { color: var(--color-gray-1); font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.75rem; }
 @media (width <= 768px) { .krt-footer { flex-direction: column; align-items: flex-start; } }
+@media (width <= 768px), (height <= 500px) {
+    :root { --krt-footer-height: 0px; }
+    .krt-footer { position: static; }
+}
 
 .krt-fankit-band { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-3); container: krt-fankit-band / inline-size; margin-top: var(--space-8); padding-top: var(--space-4); border-top: var(--border-hairline); font-size: var(--fs-sm); color: var(--color-gray-1); line-height: 1.4; }
 .krt-fankit-logo { width: 4lh; height: 4lh; }
