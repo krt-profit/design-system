@@ -1555,6 +1555,14 @@ a.page-eyebrow:hover {
     :is(.krt-toggle, .btn:not(.nav-star))[aria-pressed='true'] {
         border-bottom: 4px solid Highlight;
     }
+
+    .btn:not(.nav-star)[aria-pressed='true'] {
+        padding-bottom: calc(var(--space-2) - 3px);
+    }
+
+    :is(.krt-toggle, .btn-xs, .btn-icon:not(.nav-star))[aria-pressed='true'] {
+        padding-bottom: calc(var(--space-1) - 3px);
+    }
 }
 
 .btn.is-filtered { border-color: var(--color-primary); color: var(--color-accent-light); }
