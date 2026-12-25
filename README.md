@@ -1092,8 +1092,10 @@ Specimens: `components/KpiCard/preview.html`, `components/BankPatterns/preview.h
   and bell inside it (see Navigation); in admin mode (`body.admin-mode`) the rule is Zierfarbe
   dunkel and `.admin-mode-chip` names the context.
 - **Footer** `.krt-footer` (+ `-links/-meta/-github/-version`) — fixed, bar surface, one row;
-  legal links, Handbuch, Star-Citizen-Links, GitHub mark, build version. `<main>` reserves
-  `--krt-footer-height`. Hidden on phones while the tab bar shows.
+  legal links, Handbuch, Star-Citizen-Links, GitHub mark, build version. Up to 768 px wide or
+  500 px high (a phone held sideways) it follows the content instead. `--krt-footer-height` is what
+  it covers of the window's lower edge, so `0` where it follows the content; `<main>` reserves it.
+  Hidden on phones while the tab bar shows.
 - **Scroll reservation** — the root's `scroll-padding-block` keeps whatever a page scrolls
   into view, focuses or jumps to clear of the chrome: `--krt-header-height` at the top;
   `--krt-footer-height` + `--krt-tabbar-height` + `--krt-form-actions-height` (the tallest
@@ -1238,8 +1240,9 @@ Specimens: `components/IconSet/preview.html`, `components/Iconography/preview.ht
   suppressed. Wrap regions in `.hud-scroll` + `.scroll-y/-x/-both`; `.scroll-accent` for
   log/console panes. Firefox via `scrollbar-color`.
 - **Layout.** Sticky header; navigation as drawer (320 px), icon rail (64 px) or pinned
-  sidebar (300 px) on desktop and a tab bar on phones (see Navigation); fixed footer; the active
-  org unit is chosen in the drawer's context zone. Content ≤ 1200 px (`--content-max`), list
+  sidebar (300 px) on desktop and a tab bar on phones (see Navigation); fixed footer, in low
+  windows at the end of the content (see App chrome); the active org unit is chosen in the drawer's
+  context zone. Content ≤ 1200 px (`--content-max`), list
   pages up to 1600 px (`--content-max-data`), forms ≤ 760 px (`--content-max-form`), side gutter
   `--page-gutter`, paragraphs ≤ 80ch, touch targets ≥ 44 px.
 - **Logos.** The brand mark is the **wedge-through-ring** (planet ring + four-point star +
