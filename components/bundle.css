@@ -2224,8 +2224,7 @@ nav .logo-text {
 }
 
 .nav-star:hover:not(:disabled),
-.nav-star[aria-pressed='true'],
-.nav-start-page:hover:not(:disabled, [aria-pressed='true']) {
+.nav-star[aria-pressed='true'] {
     border-color: var(--color-primary);
     color: var(--color-primary);
 }
