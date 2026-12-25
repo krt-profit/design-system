@@ -262,9 +262,9 @@ Specimen: `components/SurfaceLadder/preview.html`.
 **Rule 2 — every control has a fill and a visible border.** `--control-bg` `#2F3640`,
 `--control-border` `#8F9399` (5.4 : 1 on a box, 5.8 : 1 on the bar), text
 `--control-fg` = Grau 1. Applies to `.btn-ghost`, `.btn-quiet-danger`, checkbox/radio,
-pagination, `.chip-select`, `.krt-segmented`, `.krt-switch`. Text fields and selects sink into
+pagination, `.chip-select`, `.krt-segmented`, `.krt-toggle`, `.krt-switch`. Text fields and selects sink into
 the bar fill `--surface-inset` `#14171C` (as on das-kartell.org) and keep the same border. A
-hovered button or segment fills to `--control-bg-hover` `#454E5A` with white text. The frame
+hovered button, segment or toggle fills to `--control-bg-hover` `#454E5A` with white text. The frame
 colour `#2A3038` is decoration only (rows, box frames), never a control border.
 
 **Rule 3 — selection is not a CTA.** A selected segment/view is never filled orange.
@@ -301,12 +301,13 @@ List-page building blocks (`krt-components.css`, block „LIST PAGE"):
 
 | Class | Purpose |
 | :-- | :-- |
-| `.page-head` (`__main`) + `.page-eyebrow` · `.page-title` · `.page-actions` | page head: area (or back link), title with favourite star / start-page toggle / count, one CTA; `.tab-nav` follows (see Navigation) |
+| `.page-head` (`__main`) + `.page-eyebrow` · `.page-title` · `.page-actions` | page head: area (or back link), title with favourite star (*„Lager“ als Favorit*) / start-page toggle (*Als Startseite*) / count, one CTA; both toggles carry `aria-pressed` and keep these labels in both states; `.tab-nav` follows (see Navigation) |
 | `.count-badge` | total next to the title — filled `#3A424D`, digits `#ECEEF0` |
 | `.list-panel` (`__toolbar`, `__search`, `__chips`, `__footer`) | working surface grouping toolbar, table, footer |
 | `.card.card--flush > table.data-table.data-table--stack` | the list table of every list page (see List table) |
 | `.krt-segmented` (`__item`, `__count`) | period/status/view switch; active via `aria-current` / `aria-pressed` / `aria-checked` |
 | `.krt-segmented--stack` | a setting of three or more options whose labels do not share one phone row (a row's setting in a table, a type's override): ≤ 768 px its segments stand in one column at the full width of their line, divided by the control border, so no segment is left alone on a wrapped line |
+| `.krt-toggles` › `.krt-toggle[aria-pressed]` | several choices that hold at once (star systems, commodity categories); see below |
 | `.btn.is-filtered` + `.filter-count` | filter button with active filters; square count badge |
 | `.filter-chip` (`__text`, `__remove`) | removable active filter; the text ends in an ellipsis where it does not fit and carries the full text in `title`. After two or more chips, `button.filter-chips__reset` („Alle zurücksetzen") takes them all away; with fewer it is not there |
 | `.krt-switch` | on/off switch (position + color); a `.count-badge.count-badge--sm` after the label counts the entries it adds |
@@ -316,8 +317,23 @@ the existing `.count-badge.count-badge--sm` after its label, with the number spe
 `title` („2 Loaner ausgeblendet"); at zero the badge carries `hidden`. There is no
 switch-specific badge.
 
+**Toggles for several choices.** A `.krt-segmented` holds exactly one choice; where several hold at
+once, `button.krt-toggle`s stand in a `.krt-toggles`, which is a `role="group"` with a name or sits
+in a `fieldset` with its `legend`. A press switches one on, a second press switches it off
+(`aria-pressed`), and the row wraps onto as many lines as it needs. A toggle also stands alone. The
+name is what it is called in the game or the catalog, so it is in sentence case, never uppercase; a
+name longer than the line breaks inside its toggle.
+
+- **At rest** control fill and border, bold, 44 px high; **hover** as in Rule 2; **focus** the 2 px
+  orange ring, 2 px outside the frame.
+- **On** the selection of Rule 3: the orange tint over the control fill, orange frame, 3 px underline.
+  The name is bold in both states, so a press never moves the toggles behind it. **Hover on** lifts
+  the fill and turns frame and underline to `#EEB64B`.
+- **`:disabled`** 45 % opacity, no hover; one that is on keeps its underline.
+- In forced colours the underline becomes a border, so the state stays visible.
+
 Specimens: [`components/ListPanel/preview.html`](components/ListPanel/preview.html),
-`components/ListEntryStates/preview.html`.
+`components/ListEntryStates/preview.html`, `components/Toggles/preview.html`.
 
 ---
 
@@ -332,9 +348,16 @@ Specimens: [`components/ListPanel/preview.html`](components/ListPanel/preview.ht
 | `.btn-success` | filled green | status change — Check-In |
 | `.btn-outline` | orange outline | emphasized secondary — Crew zuweisen |
 | `.btn-outline.btn-add-line` | orange outline, dashed → solid on hover, faint orange tint, full width | adds a row below a list built row by row — Material hinzufügen |
-| `.btn-ghost` | control fill + control border → orange on hover | routine repeated actions — Edit, Check-Out, Filter |
+| `.btn-ghost` | control fill + control border → lighter fill, white text on hover | routine repeated actions — Edit, Check-Out, Filter |
 | `.btn-quiet-danger` | control fill + border, muted text → red on hover | destructive — Delete |
 
+- **A button that stays on** (*Messen* on the map, *Bearbeiten* on a mission) carries
+  `aria-pressed` and is a `.btn-ghost` or `.btn-secondary`, never the filled CTA. Pressed it takes the selection of Rule 3 as a
+  `.krt-toggle` does: the orange tint over the control fill, orange frame, 3 px underline. Hover only
+  lifts the fill and focus only adds the ring outside the frame, so neither looks like *on*. The
+  favourite star is the exception: its filled icon tells the state. The label names the thing and
+  stays the same in both states; a button whose label changes with the state („Anpassen" → „Fertig")
+  carries no `aria-pressed`, or it would tell the state twice and in contradiction.
 - **A list the user builds row by row** (the materials and items of an order, the goods of a
   refinery order, the entries of a Lager booking) offers its add action at both ends. Below the
   last row sits a full-width `.btn.btn-outline.btn-add-line`: the orange outline of
@@ -434,8 +457,9 @@ on the server. Specimens: `components/AppHeader`, `components/NavDrawer`, `compo
   Schublade · Leiste · Angeheftet, stored per user): drawer ≥ 769 px · **icon rail** ≥ 1025 px
   (`.nav-rail` 64 px on `--surface-panel`, 48 px `.nav-rail-btn`s, one per group, `.is-current`
   orange + inset bar; `.nav-rail-flyout` 280 px, 3 px orange top, disclosure: hover ~200 ms /
-  click, closes ~300 ms after leave or on Esc; foot: shield = admin mode, avatar flyout = user,
-  unit, personal, shortcuts, „Anpassen", mode switch, language, logout) · **pinned sidebar**
+  click, closes ~300 ms after leave or on Esc; foot: shield = admin mode, with
+  `aria-pressed` and the label *Admin-Modus* in both states, avatar flyout = user, unit, personal,
+  shortcuts, „Anpassen", mode switch, language, logout) · **pinned sidebar**
   ≥ 1280 px (the drawer docked at 300 px, no head/close/scrim; 1025–1279 px renders the rail).
   Both set `--krt-nav-width`, `padding-inline-start` and `scroll-padding-inline-start`.
 - **Phone** (≤ 768 px): 56 px header (mark, title, `.header-search-btn`); fixed
@@ -835,8 +859,9 @@ colour tells a kind of place. Everything drawn sits on the canvas.
 - **Filter chips on a phone** — on a page below 768 px width or below 520 px height, so on a phone
   held either way, the chips are one line, 44 px high however many there are, that scrolls sideways
   without a scrollbar; on a larger page they wrap. A mouse scrolls the line with Shift and the wheel.
-  The gaps let the map be dragged. A cut edge fades like a `.tab-nav`, over 24 px, and a chip is
-  never wider than the room between the two fades. Where the map controls form a column, the
+  The gaps let the map be dragged. A cut edge fades like a `.tab-nav`, over 24 px, and a chip with
+  neighbours is never wider than the room between the two fades. A lone chip takes the width of its
+  text, up to the whole line. Where the map controls form a column, the
   chips, their fade and the notes end 8 px before them, so nothing to press lies under a control.
   - **Edges:** the script sets `.is-clipped-start` / `-end` from the scroll position, again when
     chips come, go or change their text.

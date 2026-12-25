@@ -1,0 +1,56 @@
+<!-- @dsCard group="Components" height=520 width=700 subtitle=".krt-toggles — mehrere zugleich wählbar, umbrechend: aus, an, gesperrt" -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../preview/_card.css">
+<link rel="stylesheet" href="../../krt-components.css">
+<style>
+  body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+  body > * { margin: 0; }
+  .states { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; }
+  .states > div { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+  .states span { color: var(--color-gray-2-text); font-size: var(--fs-2xs); }
+</style>
+</head>
+<body>
+  <p class="pv-label">Umschalter für mehrere Werte — drücken schaltet ein, noch einmal drücken aus</p>
+  <div class="krt-toggles" role="group" aria-label="Sternensysteme">
+    <button type="button" class="krt-toggle" aria-pressed="true">Stanton</button>
+    <button type="button" class="krt-toggle" aria-pressed="true">Pyro</button>
+    <button type="button" class="krt-toggle" aria-pressed="false">Nyx</button>
+  </div>
+
+  <p class="pv-label">Viele Werte brechen um — auf einer Box</p>
+  <div class="card">
+    <div class="krt-toggles" role="group" aria-label="Warenkategorien">
+      <button type="button" class="krt-toggle" aria-pressed="true">Metalle</button>
+      <button type="button" class="krt-toggle" aria-pressed="false">Mineralien</button>
+      <button type="button" class="krt-toggle" aria-pressed="false">Medizinische Güter</button>
+      <button type="button" class="krt-toggle" aria-pressed="true">Landwirtschaftliche Erzeugnisse</button>
+      <button type="button" class="krt-toggle" aria-pressed="false">Gase</button>
+      <button type="button" class="krt-toggle" aria-pressed="true">Halogene</button>
+      <button type="button" class="krt-toggle" aria-pressed="false">Verarbeitete Waren und Verbundwerkstoffe für den Schiffbau</button>
+      <button type="button" class="krt-toggle" aria-pressed="false">Schrott</button>
+    </div>
+  </div>
+
+  <p class="pv-label">Zustände — Hover und Fokus am lebenden Knopf</p>
+  <div class="states">
+    <div><button type="button" class="krt-toggle" aria-pressed="false">Station</button><span>aus</span></div>
+    <div><button type="button" class="krt-toggle" aria-pressed="true">Station</button><span>an</span></div>
+    <div><button type="button" class="krt-toggle" aria-pressed="false" disabled>Station</button><span>gesperrt, aus</span></div>
+    <div><button type="button" class="krt-toggle" aria-pressed="true" disabled>Station</button><span>gesperrt, an</span></div>
+  </div>
+
+  <p class="pv-mono">.krt-toggles (role="group" + Name oder fieldset › legend) › button.krt-toggle[aria-pressed]. An: Tönung, oranger Rahmen, 3 px Unterstrich; immer fett, damit nichts springt.</p>
+
+  <script>
+    document.addEventListener('click', ({ target }) => {
+      const toggle = target.closest('.krt-toggle');
+      toggle?.setAttribute('aria-pressed', String(toggle.getAttribute('aria-pressed') !== 'true'));
+    });
+  </script>
+</body>
+</html>
