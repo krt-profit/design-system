@@ -1059,9 +1059,10 @@ Specimens: `components/KpiCard/preview.html`, `components/BankPatterns/preview.h
 
 ### Feedback & presence
 
-- **Confirm dialog** — `showKrtConfirm` replaces `window.confirm()`: JS-generated overlay
+- **Confirm dialog** — `showKrtConfirm` replaces `window.confirm()`: a native dialog
   (`.krt-confirm-overlay/-dialog/-title/-message/-actions`, z-index 10000, column-reverse
-  on mobile). Specimen: `components/ConfirmDialog/preview.html`.
+  on mobile). It opens with the focus on the cancel button, so two quick presses of Enter
+  delete nothing; Escape cancels. Specimen: `components/ConfirmDialog/preview.html`.
 - **Toast** `.notification-toast` (+ `.error-toast`) — panel surface, corner brackets + bloom.
   Specimen: `components/Toast/preview.html`.
 - **Loading** `.krt-loading-indicator` + `.krt-spinner`; **presence** `.krt-presence-indicator`
